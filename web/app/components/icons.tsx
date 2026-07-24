@@ -149,6 +149,72 @@ export function ExternalLinkIcon({ className }: IconProps) {
   );
 }
 
+export function ClockIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </svg>
+  );
+}
+
+export function RobotIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <rect height="11" rx="2" width="16" x="4" y="8" />
+      <path d="M12 4v4M9 13h.01M15 13h.01M9 17h6M2 12v3M22 12v3" />
+    </svg>
+  );
+}
+
+export function ShieldIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M12 3l7 3v6c0 4.5-3 7.9-7 9-4-1.1-7-4.5-7-9V6l7-3Z" />
+    </svg>
+  );
+}
+
+export function ChipIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <rect height="12" rx="1.5" width="12" x="6" y="6" />
+      <path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4" />
+    </svg>
+  );
+}
+
+export function HubIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <circle cx="12" cy="12" r="3" />
+      <circle cx="12" cy="4" r="2" />
+      <circle cx="4" cy="18" r="2" />
+      <circle cx="20" cy="18" r="2" />
+      <path d="M12 9V6M9.7 13.6 5.6 16.3M14.3 13.6l4.1 2.7" />
+    </svg>
+  );
+}
+
+export function GroupsIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <circle cx="9" cy="8" r="3" />
+      <circle cx="17" cy="9" r="2.2" />
+      <path d="M3 19a6 6 0 0 1 12 0M16 14a5 5 0 0 1 5 5" />
+    </svg>
+  );
+}
+
+export function LocationIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </svg>
+  );
+}
+
 export function SendIcon({ className }: IconProps) {
   return (
     <svg {...base} className={className}>

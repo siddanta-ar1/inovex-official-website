@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { MenuIcon } from "./icons";
 
+/* Mirrors the six-item nav introduced in the later Stitch screens. */
 const NAV_LINKS = [
   { label: "Initiatives", href: "/initiatives" },
   { label: "Research", href: "/research" },
-  { label: "Community", href: "/#community" },
-  { label: "About Us", href: "/#about" },
+  { label: "Projects", href: "/projects" },
+  { label: "Career", href: "/career" },
+  { label: "Community", href: "/community" },
 ];
 
 /** `active` marks the current section so the nav mirrors the design's underline. */
@@ -14,18 +16,23 @@ export function SiteHeader({ active }: { active?: string }) {
   return (
     <nav className="sticky top-0 z-50 w-full border-b-2 border-on-surface bg-surface">
       <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-margin-mobile md:px-margin-desktop">
-        <Link className="flex items-center gap-4" href="/">
+        <Link aria-label="Inovex — home" className="flex items-center gap-3" href="/">
           <Image
             alt=""
-            className="size-10 rounded-sm object-cover"
-            height={240}
+            className="h-11 w-auto"
+            height={167}
             priority
             src="/inovex-mark.png"
-            width={240}
+            width={211}
           />
-          <span className="font-display text-headline-md text-on-surface">
-            Inovex
-          </span>
+          <Image
+            alt="Inovex"
+            className="h-9 w-auto"
+            height={93}
+            priority
+            src="/inovex-wordmark.png"
+            width={383}
+          />
         </Link>
 
         <ul className="hidden items-center gap-gutter md:flex">

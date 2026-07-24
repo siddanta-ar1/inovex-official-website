@@ -20,10 +20,30 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
+const TITLE = "Inovex — Empowering Youth Through Technology";
+const DESCRIPTION =
+  "Inovex bridges grassroots community initiatives and professional tech ecosystems — career guidance, research, startups, and community-driven IT programs.";
+
+/* `app/opengraph-image.png` and `app/icon.png` are picked up by file convention,
+ * so the brand lockup is what surfaces in tabs and social cards. */
 export const metadata: Metadata = {
-  title: "Inovex — Empowering Youth Through Technology",
-  description:
-    "Inovex bridges grassroots community initiatives and professional tech ecosystems — career guidance, research, startups, and community-driven IT programs.",
+  /* Absolute base for social image URLs; without it they resolve to localhost. */
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://inovex-official-website.vercel.app",
+  ),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    siteName: "Inovex",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description: DESCRIPTION,
+  },
 };
 
 export default function RootLayout({

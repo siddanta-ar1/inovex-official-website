@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 const FOOTER_COLUMNS = [
   {
     heading: "Links",
@@ -9,9 +11,9 @@ const FOOTER_COLUMNS = [
   {
     heading: "Connect",
     links: [
-      { label: "Contact Us", href: "#contact" },
-      { label: "Careers", href: "#careers" },
-      { label: "Research Lab", href: "#research" },
+      { label: "Events & Sessions", href: "/events" },
+      { label: "Team & Mentors", href: "/team" },
+      { label: "Research Lab", href: "/research" },
     ],
   },
 ];
@@ -21,9 +23,13 @@ export function SiteFooter() {
     <footer className="mt-auto w-full border-t-2 border-on-surface bg-on-background">
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-gutter px-margin-mobile py-section-gap md:grid-cols-3 md:px-margin-desktop">
         <div className="space-y-4">
-          <span className="block font-display text-headline-md text-paper-white">
-            Inovex
-          </span>
+          <Image
+            alt="Inovex — Learn, Innovate, Code, Hack"
+            className="h-auto w-48"
+            height={286}
+            src="/inovex-lockup-light.png"
+            width={383}
+          />
           <p className="max-w-xs text-body-md text-surface-variant">
             Empowering the next generation of tech leaders.
           </p>
