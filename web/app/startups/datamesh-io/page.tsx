@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: "DataMesh.io — Inovex Startup Profile",
   description:
     "DataMesh is building decentralized infrastructure so independent researchers can access, process, and collaborate on massive datasets.",
+  openGraph: { title: "DataMesh.io — Inovex Startup Profile", description: "DataMesh is building decentralized infrastructure so independent researchers can access, process, and collaborate on massive datasets." },
 };
 
 const METRICS = [
@@ -40,9 +41,9 @@ const MILESTONES = [
 export default function DataMeshProfilePage() {
   return (
     <>
-      <SiteHeader active="Projects" />
+      <SiteHeader />
 
-      <main className="grid-pattern grow">
+      <main id="main" className="grid-pattern grow">
         <FadeIn delay={0.1}>
           <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
           <nav aria-label="Breadcrumb" className="mb-6">
@@ -85,12 +86,14 @@ export default function DataMeshProfilePage() {
                   </span>
                 ))}
               </div>
-              <a
+              {/* Was href="#dashboard" — no such element, so it jumped to the
+                * top of the page. Inert until the real dashboard URL exists. */}
+              <button
                 className="brutalist-border brutalist-shadow inline-flex w-fit items-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
-                href="#dashboard"
+                type="button"
               >
                 Live Dashboard <ExternalLinkIcon className="size-4" />
-              </a>
+              </button>
             </div>
 
             <div className="brutalist-border relative min-h-[280px] overflow-hidden bg-paper-white p-4">
@@ -99,6 +102,7 @@ export default function DataMeshProfilePage() {
                 className="size-full object-cover colorful-image"
                 height={279}
                 priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 src="/datamesh-hero.jpg"
                 width={512}
               />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import { SmoothScroller } from "./components/smooth-scroller";
 import { MouseFollower } from "./components/mouse-follower";
+import { SITE_URL } from "./lib/site-url";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -30,9 +31,7 @@ const DESCRIPTION =
  * so the brand lockup is what surfaces in tabs and social cards. */
 export const metadata: Metadata = {
   /* Absolute base for social image URLs; without it they resolve to localhost. */
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://inovex-official-website.vercel.app",
-  ),
+  metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
   openGraph: {
@@ -58,10 +57,13 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <head>
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-      </head>
-      <body className="noise-bg flex min-h-screen flex-col pt-24 md:pt-32">
+      <body className="noise-bg flex min-h-screen flex-col">
+        <a
+          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:brutalist-border focus-visible:bg-paper-white focus-visible:px-4 focus-visible:py-2 focus-visible:font-display focus-visible:text-button focus-visible:text-ink-black"
+          href="#main"
+        >
+          Skip to main content
+        </a>
         <MouseFollower />
         <SmoothScroller />
         {children}

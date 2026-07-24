@@ -10,11 +10,11 @@ export const metadata: Metadata = {
 export default function AdminSettingsPage() {
   return (
     <FadeIn delay={0.1}>
-      <main className="flex grow flex-col p-4 md:p-8">
+      <main id="main" className="flex grow flex-col p-4 md:p-8">
         <header className="mb-8">
-          <h2 className="mb-2 font-display text-headline-md text-ink-black flex items-center gap-2">
+          <h1 className="mb-2 flex items-center gap-2 font-display text-headline-md text-ink-black">
             <TerminalIcon className="size-6 text-primary" /> System Settings
-          </h2>
+          </h1>
           <p className="text-body-md text-on-surface-variant">
             Global configurations for the Inovex hub.
           </p>

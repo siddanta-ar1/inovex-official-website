@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { FadeIn } from "../../../components/fade-in";
 import { ActionButton } from "../../../components/action-button";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  MoreVerticalIcon,
+  PlusIcon,
+  SchoolIcon,
+  SearchIcon,
+} from "../../../components/icons";
 
 export const metadata: Metadata = {
   title: "Incubator Management — Inovex Admin",
@@ -8,7 +16,8 @@ export const metadata: Metadata = {
 
 export default function AdminApplicationsPage() {
   return (
-    <FadeIn delay={0.1} className="flex-grow w-full px-4 md:px-8 py-8">
+    <FadeIn delay={0.1} className="flex-grow w-full">
+      <main className="w-full px-4 py-8 md:px-8" id="main">
       {/* Header Section */}
       <header className="mb-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
@@ -20,8 +29,8 @@ export default function AdminApplicationsPage() {
               Incubator Management
             </h1>
           </div>
-          <div className="flex gap-4">
-            <div className="bg-surface-container-lowest border-2 border-ink-black p-4 min-w-[140px] brutalist-shadow">
+          <div className="flex w-full gap-4 md:w-auto">
+            <div className="brutalist-shadow min-w-0 flex-1 border-2 border-ink-black bg-surface-container-lowest p-4 md:min-w-[140px] md:flex-none">
               <div className="font-code text-label-code text-on-surface-variant mb-1">
                 Total Apps
               </div>
@@ -29,7 +38,7 @@ export default function AdminApplicationsPage() {
                 1,248
               </div>
             </div>
-            <div className="bg-surface-container-lowest border-2 border-ink-black p-4 min-w-[140px] brutalist-shadow">
+            <div className="brutalist-shadow min-w-0 flex-1 border-2 border-ink-black bg-surface-container-lowest p-4 md:min-w-[140px] md:flex-none">
               <div className="font-code text-label-code text-on-surface-variant mb-1">
                 Active
               </div>
@@ -45,9 +54,7 @@ export default function AdminApplicationsPage() {
           <div className="flex items-center gap-4 w-full md:w-auto">
             {/* Search */}
             <div className="relative flex-grow md:w-64">
-              <span className="material-symbols-outlined absolute left-0 top-1/2 -translate-y-1/2 text-on-surface-variant ml-2">
-                search
-              </span>
+              <SearchIcon className="absolute left-0 top-1/2 ml-2 size-5 -translate-y-1/2 text-on-surface-variant" />
               <input
                 className="w-full bg-transparent border-0 border-b-2 border-ink-black focus:border-primary focus:bg-paper-white focus:ring-0 py-2 pl-10 pr-4 font-code text-label-code text-ink-black placeholder:text-on-surface-variant transition-colors outline-none"
                 placeholder="Search startups..."
@@ -76,7 +83,7 @@ export default function AdminApplicationsPage() {
               title="New Entry"
               actionText="Are you sure you want to create a new entry?"
             >
-              <span className="material-symbols-outlined text-[18px]">add</span>
+              <PlusIcon className="size-[18px]" />
               New Entry
             </ActionButton>
           </div>
@@ -106,7 +113,7 @@ export default function AdminApplicationsPage() {
                 </th>
               </tr>
             </thead>
-            <tbody className="font-body-md text-body-md text-ink-black divide-y-2 divide-outline-variant">
+            <tbody className="text-body-md text-ink-black divide-y-2 divide-outline-variant">
               {/* Row 1: Active */}
               <tr className="hover:bg-surface-container-low transition-colors group">
                 <td className="p-4 font-display text-button font-bold">Nexus Core</td>
@@ -124,11 +131,12 @@ export default function AdminApplicationsPage() {
                 </td>
                 <td className="p-4 text-right">
                   <ActionButton 
+                    aria-label="Manage Nexus Core"
                     className="text-on-surface-variant hover:text-ink-black p-1 border-2 border-transparent hover:border-ink-black transition-all rounded-sm"
                     title="Manage Application"
                     actionText="Do you want to manage this application?"
                   >
-                    <span className="material-symbols-outlined">more_vert</span>
+                    <MoreVerticalIcon className="size-6" />
                   </ActionButton>
                 </td>
               </tr>
@@ -148,8 +156,8 @@ export default function AdminApplicationsPage() {
                   </div>
                 </td>
                 <td className="p-4 text-right">
-                  <button className="text-on-surface-variant hover:text-ink-black p-1 border-2 border-transparent hover:border-ink-black transition-all rounded-sm">
-                    <span className="material-symbols-outlined">more_vert</span>
+                  <button aria-label="Manage Vault Ledger" className="text-on-surface-variant hover:text-ink-black p-1 border-2 border-transparent hover:border-ink-black transition-all rounded-sm" type="button">
+                    <MoreVerticalIcon className="size-6" />
                   </button>
                 </td>
               </tr>
@@ -169,8 +177,8 @@ export default function AdminApplicationsPage() {
                   </div>
                 </td>
                 <td className="p-4 text-right">
-                  <button className="text-on-surface-variant hover:text-ink-black p-1 border-2 border-transparent hover:border-ink-black transition-all rounded-sm">
-                    <span className="material-symbols-outlined">more_vert</span>
+                  <button aria-label="Manage SynthNet" className="text-on-surface-variant hover:text-ink-black p-1 border-2 border-transparent hover:border-ink-black transition-all rounded-sm" type="button">
+                    <MoreVerticalIcon className="size-6" />
                   </button>
                 </td>
               </tr>
@@ -185,13 +193,13 @@ export default function AdminApplicationsPage() {
                 </td>
                 <td className="p-4">
                   <div className="inline-flex items-center gap-2 bg-transparent text-outline px-3 py-1 border-2 border-outline border-dashed font-code text-[12px] rounded-full">
-                    <span className="material-symbols-outlined text-[14px]">school</span>
+                    <SchoolIcon className="size-3.5" />
                     Alumni
                   </div>
                 </td>
                 <td className="p-4 text-right">
-                  <button className="text-on-surface-variant hover:text-ink-black p-1 border-2 border-transparent hover:border-ink-black transition-all rounded-sm">
-                    <span className="material-symbols-outlined">more_vert</span>
+                  <button aria-label="Manage Oculus Vision" className="text-on-surface-variant hover:text-ink-black p-1 border-2 border-transparent hover:border-ink-black transition-all rounded-sm" type="button">
+                    <MoreVerticalIcon className="size-6" />
                   </button>
                 </td>
               </tr>
@@ -204,15 +212,16 @@ export default function AdminApplicationsPage() {
             Showing 1-4 of 1,248
           </span>
           <div className="flex gap-2">
-            <button className="p-2 border-2 border-ink-black hover:bg-surface-container text-ink-black transition-colors" disabled>
-              <span className="material-symbols-outlined">chevron_left</span>
+            <button aria-label="Previous page" className="p-2 border-2 border-ink-black text-ink-black transition-colors hover:bg-surface-container disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent" disabled type="button">
+              <ChevronLeftIcon className="size-6" />
             </button>
-            <button className="p-2 border-2 border-ink-black hover:bg-surface-container text-ink-black transition-colors">
-              <span className="material-symbols-outlined">chevron_right</span>
+            <button aria-label="Next page" className="p-2 border-2 border-ink-black text-ink-black transition-colors hover:bg-surface-container" type="button">
+              <ChevronRightIcon className="size-6" />
             </button>
           </div>
         </div>
       </div>
+      </main>
     </FadeIn>
   );
 }

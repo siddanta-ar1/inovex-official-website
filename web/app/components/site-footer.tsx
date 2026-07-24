@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ExternalLinkIcon } from "./icons";
 
 type FooterLink = {
   label: string;
@@ -70,6 +71,13 @@ export function SiteFooter() {
                     rel={link.external ? "noopener noreferrer" : undefined}
                   >
                     {link.label}
+                    {/* Announce the new tab; the visual cue is the icon. */}
+                    {link.external ? (
+                      <>
+                        <ExternalLinkIcon className="ml-1 inline size-3 align-baseline" />
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </>
+                    ) : null}
                   </Link>
                 </li>
               ))}
@@ -80,7 +88,7 @@ export function SiteFooter() {
 
       <div className="border-t border-surface-variant/20 px-margin-mobile py-6 text-center md:px-margin-desktop">
         <p className="text-sm text-surface-variant/60">
-          InoVex
+          &copy; {new Date().getFullYear()} Inovex. All rights reserved.
         </p>
       </div>
     </footer>

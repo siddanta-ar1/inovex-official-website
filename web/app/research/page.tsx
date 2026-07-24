@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   title: "Research & Startup Hub — Inovex",
   description:
     "Whitepapers, technical research, and the startups incubated within the Inovex ecosystem — bridging academic theory and market-ready innovation.",
+  openGraph: { title: "Research & Startup Hub — Inovex", description: "Whitepapers, technical research, and the startups incubated within the Inovex ecosystem — bridging academic theory and market-ready innovation." },
 };
 
 const PAPERS = [
@@ -75,9 +76,9 @@ const STARTUPS = [
 export default function ResearchPage() {
   return (
     <>
-      <SiteHeader active="Research" />
+      <SiteHeader />
 
-      <main className="mx-auto w-full max-w-7xl grow px-margin-mobile py-section-gap md:px-margin-desktop">
+      <main id="main" className="mx-auto w-full max-w-7xl grow px-margin-mobile py-section-gap md:px-margin-desktop">
         <section className="mb-section-gap grid grid-cols-1 gap-gutter md:grid-cols-12">
           <div className="flex flex-col justify-center md:col-span-8">
             <p className="brutalist-border mb-4 self-start bg-ink-black px-3 py-1 font-code text-label-code text-white">
@@ -114,6 +115,7 @@ export default function ResearchPage() {
                 className="absolute inset-0 size-full object-cover opacity-80"
                 height={279}
                 priority
+                sizes="(min-width: 768px) 33vw, 100vw"
                 src="/research-hero.jpg"
                 width={512}
               />
@@ -132,18 +134,16 @@ export default function ResearchPage() {
                 Latest technical publications and ongoing projects.
               </p>
             </div>
-            <a
-              className="flex items-center gap-1 font-display text-button text-accent-electric hover:underline"
-              href="#lab"
-            >
-              View All <ArrowRightIcon className="size-4" />
-            </a>
+            {/* A "View All" link lived here pointing at #lab — the section it
+              * sits inside, so it scrolled to itself. Every paper is already
+              * on screen, so there is nothing to link to until an archive
+              * route exists. */}
           </div>
 
           <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
             {PAPERS.map((paper) => (
               <article
-                className="brutalist-shadow flex h-full flex-col border border-ink-black bg-paper-white p-8"
+                className="brutalist-border brutalist-shadow flex h-full flex-col bg-paper-white p-8"
                 key={paper.title}
               >
                 <span className="mb-4 self-start bg-surface-container px-2 py-1 font-code text-label-code text-on-surface">
@@ -160,12 +160,12 @@ export default function ResearchPage() {
                     <paper.MetaIcon className="size-4" />
                     <span className="font-code text-xs">{paper.meta}</span>
                   </div>
-                  <a
+                  <button
                     className="flex items-center gap-1 font-display text-sm text-primary hover:underline"
-                    href="#lab"
+                    type="button"
                   >
                     {paper.cta} <paper.CtaIcon className="size-4" />
-                  </a>
+                  </button>
                 </div>
               </article>
             ))}
@@ -185,7 +185,7 @@ export default function ResearchPage() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {STARTUPS.map((startup) => (
               <div
-                className="brutalist-shadow group flex flex-col overflow-hidden border border-ink-black bg-paper-white md:flex-row"
+                className="brutalist-border brutalist-shadow group flex flex-col overflow-hidden bg-paper-white md:flex-row"
                 key={startup.name}
               >
                 <div className="relative min-h-[200px] border-b border-ink-black md:w-2/5 md:border-b-0 md:border-r">
@@ -193,6 +193,7 @@ export default function ResearchPage() {
                     alt={startup.alt}
                     className="absolute inset-0 size-full object-cover colorful-image"
                     height={279}
+                    sizes="(min-width: 768px) 20vw, 100vw"
                     src={startup.image}
                     width={512}
                   />
@@ -240,6 +241,7 @@ export default function ResearchPage() {
                   alt="Portrait of Dr. Elena Rostova."
                   className="size-full object-cover"
                   height={256}
+                  sizes="96px"
                   src="/mentor-rostova-sq.jpg"
                   width={256}
                 />

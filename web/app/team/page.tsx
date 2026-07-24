@@ -4,14 +4,27 @@ import Link from "next/link";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { RocketIcon } from "../components/icons";
+import { initials } from "../lib/site-data";
 
 export const metadata: Metadata = {
   title: "Team & Mentors — Inovex",
   description:
     "The minds behind Inovex: researchers, mentors, and community builders driving the hub forward.",
+  openGraph: { title: "Team & Mentors — Inovex", description: "The minds behind Inovex: researchers, mentors, and community builders driving the hub forward." },
 };
 
-const PEOPLE = [
+/*
+ * `image: null` renders an initials monogram instead. Two members previously
+ * reused a colleague's portrait file, which showed the wrong person's face
+ * next to their name.
+ */
+const PEOPLE: {
+  name: string;
+  role: string;
+  body: string;
+  tags: string[];
+  image: string | null;
+}[] = [
   {
     name: "Aashutosh Devkota",
     role: "Founder",
@@ -45,26 +58,26 @@ const PEOPLE = [
     role: "Founding Member",
     body: "Spearheading tech initiatives and mentorship.",
     tags: ["#mentorship", "#tech"],
-    image: "/team-1.jpg",
+    image: null,
   },
   {
     name: "Neerajan Subedi",
     role: "Founding Member",
     body: "Building scalable infrastructure and systems.",
     tags: ["#infrastructure", "#systems"],
-    image: "/team-2.jpg",
+    image: null,
   },
 ];
 
 export default function TeamPage() {
   return (
     <>
-      <SiteHeader active="Community" />
+      <SiteHeader />
 
-      <main className="grid-pattern grow">
+      <main id="main" className="grid-pattern grow">
         <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
           <header className="mb-12 border-b-2 border-ink-black pb-4">
-            <h1 className="mb-4 font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">
+            <h1 className="mb-4 font-display text-headline-lg-mobile md:text-display text-ink-black">
               Meet the Innovators
             </h1>
             <p className="max-w-3xl text-body-lg text-on-surface-variant">
@@ -80,13 +93,23 @@ export default function TeamPage() {
                 key={person.name}
               >
                 <div className="relative aspect-square overflow-hidden border-b-2 border-ink-black">
-                  <Image
-                    alt={`Portrait of ${person.name}.`}
-                    className="size-full object-cover colorful-image"
-                    height={512}
-                    src={person.image}
-                    width={412}
-                  />
+                  {person.image ? (
+                    <Image
+                      alt={`Portrait of ${person.name}.`}
+                      className="size-full object-cover colorful-image"
+                      height={512}
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      src={person.image}
+                      width={512}
+                    />
+                  ) : (
+                    <div
+                      aria-hidden
+                      className="flex size-full items-center justify-center bg-ink-black font-display text-[64px] font-bold text-paper-white"
+                    >
+                      {initials(person.name)}
+                    </div>
+                  )}
                 </div>
                 <div className="flex grow flex-col p-6">
                   <span className="mb-3 self-start bg-primary-fixed px-2 py-1 font-code text-xs text-on-primary-fixed">

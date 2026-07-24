@@ -3,15 +3,23 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRightIcon } from "../../components/icons";
 import { FadeIn } from "../../components/fade-in";
+import { login } from "./actions";
 
 export const metadata: Metadata = {
   title: "Admin Login — Inovex",
   description: "Secure login portal for Inovex administrators.",
+  robots: { index: false, follow: false },
 };
 
-export default function AdminLoginPage() {
+export default async function AdminLoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ error?: string; next?: string }>;
+}) {
+  const { error, next } = await searchParams;
+
   return (
-    <main className="grid-pattern flex min-h-screen items-center justify-center p-4">
+    <main id="main" className="grid-pattern flex min-h-screen items-center justify-center p-4">
       <FadeIn delay={0.1}>
         <div className="w-full max-w-md">
           <div className="mb-8 text-center">
@@ -21,7 +29,7 @@ export default function AdminLoginPage() {
             </Link>
           </div>
 
-          <div className="brutalist-border brutalist-shadow bg-paper-white p-8">
+          <div className="brutalist-border brutalist-shadow relative bg-paper-white p-8">
             <p className="brutalist-border absolute -left-4 -top-4 bg-accent-electric px-3 py-1 font-code text-label-code text-white">
               ADMIN PORTAL
             </p>
@@ -33,7 +41,17 @@ export default function AdminLoginPage() {
               Enter your credentials to access the internal dashboard.
             </p>
 
-            <form className="space-y-6">
+            {error ? (
+              <p
+                className="brutalist-border mb-6 bg-error-container px-4 py-3 font-code text-sm text-on-error-container"
+                role="alert"
+              >
+                Incorrect email or password.
+              </p>
+            ) : null}
+
+            <form action={login} className="space-y-6">
+              <input name="next" type="hidden" value={next ?? ""} />
               <div>
                 <label
                   className="mb-1 block font-code text-sm text-secondary"
@@ -42,10 +60,12 @@ export default function AdminLoginPage() {
                   Administrator Email
                 </label>
                 <input
+                  autoComplete="username"
                   className="input-line w-full py-2"
                   id="email"
                   name="email"
                   placeholder="admin@inovex.com"
+                  required
                   type="email"
                 />
               </div>
@@ -58,23 +78,23 @@ export default function AdminLoginPage() {
                   Password
                 </label>
                 <input
+                  autoComplete="current-password"
                   className="input-line w-full py-2"
                   id="password"
                   name="password"
                   placeholder="••••••••"
+                  required
                   type="password"
                 />
               </div>
 
               <div className="pt-4">
-                <Link href="/admin/dashboard" className="block">
-                  <button
-                    className="brutalist-shadow flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary transition-transform active:translate-y-1 active:shadow-none"
-                    type="button"
-                  >
-                    Authenticate <ArrowRightIcon className="size-5" />
-                  </button>
-                </Link>
+                <button
+                  className="brutalist-shadow flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary transition-transform active:translate-y-1 active:shadow-none"
+                  type="submit"
+                >
+                  Authenticate <ArrowRightIcon className="size-5" />
+                </button>
               </div>
             </form>
           </div>
