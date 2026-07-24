@@ -1,0 +1,353 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { SiteFooter } from "../components/site-footer";
+import { SiteHeader } from "../components/site-header";
+import {
+  AnalyticsIcon,
+  ArrowRightIcon,
+  BiotechIcon,
+  CalendarIcon,
+  CodeIcon,
+  DownloadIcon,
+  ExternalLinkIcon,
+  RocketIcon,
+  ScienceIcon,
+  SendIcon,
+} from "../components/icons";
+
+export const metadata: Metadata = {
+  title: "Research & Startup Hub — Inovex",
+  description:
+    "Whitepapers, technical research, and the startups incubated within the Inovex ecosystem — bridging academic theory and market-ready innovation.",
+};
+
+const PAPERS = [
+  {
+    tag: "WHITEPAPER",
+    title: "Decentralized Machine Learning for Edge Devices",
+    body: "An exploration into federated learning protocols enabling secure, distributed AI model training across low-power IoT networks.",
+    meta: "Oct 2023",
+    MetaIcon: CalendarIcon,
+    cta: "Download",
+    CtaIcon: DownloadIcon,
+  },
+  {
+    tag: "PROJECT REPO",
+    title: "Quantum-Resistant Cryptography Implementations",
+    body: "Open-source libraries analyzing the efficiency of lattice-based cryptographic algorithms on legacy hardware.",
+    meta: "Rust",
+    MetaIcon: CodeIcon,
+    cta: "View Repo",
+    CtaIcon: ExternalLinkIcon,
+  },
+  {
+    tag: "CASE STUDY",
+    title: "Optimizing Cloud Resource Allocation via Predictive Analytics",
+    body: "A study conducted with local startups detailing a 30% reduction in AWS costs using custom predictive scaling models.",
+    meta: "Data Eng",
+    MetaIcon: AnalyticsIcon,
+    cta: "Read More",
+    CtaIcon: ArrowRightIcon,
+  },
+];
+
+const STARTUPS = [
+  {
+    name: "DataMesh.io",
+    status: "Active",
+    statusClass: "bg-accent-electric text-white",
+    body: "Building unified data infrastructure for enterprise AI deployments. Simplifying the pipeline from data lake to model training.",
+    tags: ["#AI", "#Infrastructure"],
+    image: "/startup-datamesh.jpg",
+    alt: "Abstract network graph representing data flow and connectivity.",
+  },
+  {
+    name: "SecurApp",
+    status: "Alumni",
+    statusClass: "border border-ink-black bg-surface-variant text-on-surface",
+    body: "Automated vulnerability scanning and remediation tools for CI/CD pipelines. Acquired late 2023.",
+    tags: ["#CyberSec", "#DevOps"],
+    image: "/startup-securapp.jpg",
+    alt: "Stylized padlock morphing into digital code blocks.",
+  },
+];
+
+export default function ResearchPage() {
+  return (
+    <>
+      <SiteHeader active="Research" />
+
+      <main className="mx-auto w-full max-w-7xl grow px-margin-mobile py-section-gap md:px-margin-desktop">
+        <section className="mb-section-gap grid grid-cols-1 gap-gutter md:grid-cols-12">
+          <div className="flex flex-col justify-center md:col-span-8">
+            <p className="brutalist-border mb-4 self-start bg-ink-black px-3 py-1 font-code text-label-code text-white">
+              #R&amp;D_LAB
+            </p>
+            <h1 className="mb-6 font-display text-headline-lg-mobile text-ink-black md:text-display">
+              Where Curiosity Meets Execution.
+            </h1>
+            <p className="mb-8 max-w-2xl text-body-lg text-on-surface-variant">
+              Explore our latest whitepapers, technical research, and the
+              startups incubated within the Inovex ecosystem. We bridge the gap
+              between academic theory and market-ready innovation.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <a
+                className="brutalist-border brutalist-shadow inline-flex items-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
+                href="#lab"
+              >
+                Explore Lab <ScienceIcon className="size-5" />
+              </a>
+              <a
+                className="brutalist-border inline-flex items-center gap-2 rounded-sm bg-transparent px-8 py-4 font-display text-button text-ink-black transition-colors hover:bg-surface-container"
+                href="#incubator"
+              >
+                View Startups <RocketIcon className="size-5" />
+              </a>
+            </div>
+          </div>
+
+          <div className="hidden md:col-span-4 md:block">
+            <div className="brutalist-border relative flex h-full min-h-[400px] w-full items-center justify-center overflow-hidden bg-white p-4">
+              <Image
+                alt="Technical illustration of a laboratory beaker transforming into a circuit board."
+                className="absolute inset-0 size-full object-cover opacity-80"
+                height={279}
+                priority
+                src="/research-hero.jpg"
+                width={512}
+              />
+              <BiotechIcon className="z-10 size-16 text-accent-electric" />
+            </div>
+          </div>
+        </section>
+
+        <section className="mb-section-gap scroll-mt-24" id="lab">
+          <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink-black pb-4">
+            <div>
+              <h2 className="font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">
+                Research Lab
+              </h2>
+              <p className="mt-2 text-body-md text-on-surface-variant">
+                Latest technical publications and ongoing projects.
+              </p>
+            </div>
+            <a
+              className="flex items-center gap-1 font-display text-button text-accent-electric hover:underline"
+              href="#lab"
+            >
+              View All <ArrowRightIcon className="size-4" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
+            {PAPERS.map((paper) => (
+              <article
+                className="brutalist-shadow flex h-full flex-col border border-ink-black bg-paper-white p-8"
+                key={paper.title}
+              >
+                <span className="mb-4 self-start bg-surface-container px-2 py-1 font-code text-label-code text-on-surface">
+                  {paper.tag}
+                </span>
+                <h3 className="mb-4 grow font-display text-headline-md text-ink-black">
+                  {paper.title}
+                </h3>
+                <p className="mb-6 text-body-md text-on-surface-variant">
+                  {paper.body}
+                </p>
+                <div className="flex items-center justify-between border-t border-outline-variant pt-4">
+                  <div className="flex items-center gap-2 text-outline">
+                    <paper.MetaIcon className="size-4" />
+                    <span className="font-code text-xs">{paper.meta}</span>
+                  </div>
+                  <a
+                    className="flex items-center gap-1 font-display text-sm text-primary hover:underline"
+                    href="#lab"
+                  >
+                    {paper.cta} <paper.CtaIcon className="size-4" />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="mb-section-gap scroll-mt-24" id="incubator">
+          <div className="mb-12 border-b-2 border-ink-black pb-4">
+            <h2 className="font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">
+              Startup Incubator
+            </h2>
+            <p className="mt-2 text-body-md text-on-surface-variant">
+              Portfolio companies building the next generation of tech.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            {STARTUPS.map((startup) => (
+              <div
+                className="brutalist-shadow group flex flex-col overflow-hidden border border-ink-black bg-paper-white md:flex-row"
+                key={startup.name}
+              >
+                <div className="relative min-h-[200px] border-b border-ink-black md:w-2/5 md:border-b-0 md:border-r">
+                  <Image
+                    alt={startup.alt}
+                    className="absolute inset-0 size-full object-cover grayscale transition-all duration-300 group-hover:grayscale-0"
+                    height={279}
+                    src={startup.image}
+                    width={512}
+                  />
+                </div>
+                <div className="flex flex-col justify-between p-6 md:w-3/5">
+                  <div>
+                    <div className="mb-2 flex items-start justify-between gap-2">
+                      <h3 className="font-display text-xl text-ink-black">
+                        {startup.name}
+                      </h3>
+                      <span
+                        className={`px-2 py-0.5 font-code text-[10px] uppercase tracking-wider ${startup.statusClass}`}
+                      >
+                        {startup.status}
+                      </span>
+                    </div>
+                    <p className="mb-4 text-sm text-on-surface-variant">
+                      {startup.body}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {startup.tags.map((tag) => (
+                      <span
+                        className="bg-surface-container px-2 py-1 font-code text-xs"
+                        key={tag}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="grid grid-cols-1 items-start gap-16 md:grid-cols-2">
+          <div className="brutalist-border relative bg-paper-white p-8">
+            <p className="brutalist-border absolute -left-4 -top-4 bg-accent-electric px-3 py-1 font-code text-label-code text-white">
+              MENTOR SPOTLIGHT
+            </p>
+            <div className="mb-6 mt-4 flex items-center gap-6">
+              <div className="brutalist-border size-24 shrink-0 overflow-hidden rounded-full bg-surface-variant">
+                <Image
+                  alt="Portrait of Dr. Elena Rostova."
+                  className="size-full object-cover"
+                  height={256}
+                  src="/mentor-rostova-sq.jpg"
+                  width={256}
+                />
+              </div>
+              <div>
+                <h3 className="font-display text-xl text-ink-black">
+                  Dr. Elena Rostova
+                </h3>
+                <p className="font-code text-sm text-accent-electric">
+                  Ex-VP Engineering, TechNova
+                </p>
+              </div>
+            </div>
+            <blockquote className="mb-4 border-l-4 border-ink-black pl-4 text-body-md italic text-on-surface-variant">
+              &ldquo;The raw technical talent within the Inovex community is
+              astounding. My role isn&rsquo;t to teach them how to code, but to
+              help them structure their brilliant ideas into scalable, viable
+              businesses.&rdquo;
+            </blockquote>
+            <div className="flex flex-wrap gap-2">
+              {["System Architecture", "Fundraising"].map((tag) => (
+                <span
+                  className="rounded-sm border border-outline px-2 py-1 font-code text-xs"
+                  key={tag}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="brutalist-border bg-surface-container-low p-8">
+            <h3 className="mb-2 font-display text-headline-md text-ink-black">
+              Apply to Incubator
+            </h3>
+            <p className="mb-8 text-sm text-on-surface-variant">
+              We accept rolling applications for early-stage tech ventures.
+            </p>
+            {/* Presentational only — no submit handler or endpoint is wired up yet. */}
+            <form className="space-y-6">
+              <div>
+                <label
+                  className="mb-1 block font-code text-sm"
+                  htmlFor="startup-name"
+                >
+                  Startup / Project Name
+                </label>
+                <input
+                  className="input-line w-full py-2"
+                  id="startup-name"
+                  name="startup-name"
+                  placeholder="e.g. NextGen Compute"
+                  type="text"
+                />
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    className="mb-1 block font-code text-sm"
+                    htmlFor="founder-name"
+                  >
+                    Founder Name
+                  </label>
+                  <input
+                    className="input-line w-full py-2"
+                    id="founder-name"
+                    name="founder-name"
+                    placeholder="Jane Doe"
+                    type="text"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-code text-sm" htmlFor="email">
+                    Email
+                  </label>
+                  <input
+                    className="input-line w-full py-2"
+                    id="email"
+                    name="email"
+                    placeholder="hello@example.com"
+                    type="email"
+                  />
+                </div>
+              </div>
+              <div>
+                <label className="mb-1 block font-code text-sm" htmlFor="pitch">
+                  One-Sentence Pitch
+                </label>
+                <textarea
+                  className="input-line w-full resize-none py-2"
+                  id="pitch"
+                  name="pitch"
+                  placeholder="What are you building?"
+                  rows={2}
+                />
+              </div>
+              <button
+                className="brutalist-border brutalist-shadow mt-4 flex w-full items-center justify-center gap-2 bg-ink-black py-4 font-display text-button text-white transition-colors hover:bg-on-background"
+                type="button"
+              >
+                Submit Application <SendIcon className="size-4" />
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </>
+  );
+}

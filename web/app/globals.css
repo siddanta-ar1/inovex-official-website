@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+/*
+ * Inovex — "Kinetic Innovation" design system.
+ * Tokens mirror the Stitch project (projects/6941239387403731510).
+ * Corporate Modern base with Brutalist accents: hard borders, offset
+ * shadows, paper texture — echoing the hand-drawn brushstroke logo.
+ */
+@theme {
+  /* Core brand */
+  --color-primary: #002a81;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #003eb3;
+  --color-on-primary-container: #a2b6ff;
+  --color-primary-fixed: #dce1ff;
+  --color-primary-fixed-dim: #b5c4ff;
+  --color-inverse-primary: #b5c4ff;
+
+  --color-ink-black: #0a0a0b;
+  --color-paper-white: #fdfdfd;
+  --color-accent-electric: #0052ff;
+
+  /* Surfaces */
+  --color-background: #faf8ff;
+  --color-on-background: #1a1b22;
+  --color-surface: #faf8ff;
+  --color-surface-bright: #faf8ff;
+  --color-surface-dim: #d9d9e3;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f3f3fd;
+  --color-surface-container: #eeedf7;
+  --color-surface-container-high: #e8e7f1;
+  --color-surface-container-highest: #e2e1ec;
+  --color-surface-variant: #e2e1ec;
+  --color-surface-tint: #2a55c9;
+  --color-on-surface: #1a1b22;
+  --color-on-surface-variant: #434653;
+  --color-inverse-surface: #2f3038;
+  --color-inverse-on-surface: #f0f0fa;
+
+  /* Secondary / tertiary */
+  --color-secondary: #5f5e61;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #e4e1e6;
+  --color-on-secondary-container: #656467;
+  --color-tertiary: #631700;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #8a2501;
+  --color-on-tertiary-container: #ffa185;
+
+  /* Outlines & status */
+  --color-outline: #747685;
+  --color-outline-variant: #c4c5d6;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-status-critical: #d32f2f;
+
+  /* Type families — wired to next/font in layout.tsx */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-headline: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-hanken-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-code: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Type scale */
+  --text-display: 64px;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 1.2;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 32px;
+  --text-headline-lg-mobile--line-height: 1.2;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 1.3;
+  --text-headline-md--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.6;
+  --text-body-md--font-weight: 400;
+
+  --text-label-code: 14px;
+  --text-label-code--line-height: 1.4;
+  --text-label-code--letter-spacing: 0.05em;
+  --text-label-code--font-weight: 500;
+
+  --text-button: 16px;
+  --text-button--line-height: 1;
+  --text-button--letter-spacing: 0.02em;
+  --text-button--font-weight: 600;
+
+  /* 8px rhythm */
+  --spacing-base: 8px;
+  --spacing-gutter: 24px;
+  --spacing-margin-mobile: 16px;
+  --spacing-margin-desktop: 64px;
+  --spacing-section-gap: 120px;
+
+  /* Shape — sharp and disciplined, never bubbly */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+}
+
+/* The page sits on a light gray so paper-white cards read as raised. */
+body {
+  background-color: #f4f4f5;
+  color: var(--color-on-background);
+  font-family: var(--font-body);
+}
+
+/*
+ * Depth comes from tonal layers and hard borders, not Material shadows.
+ * The hover offset gives buttons and cards a tactile "press" feel.
+ */
+@utility brutalist-border {
+  border: 2px solid var(--color-ink-black);
+}
+
+@utility brutalist-shadow {
+  box-shadow: 4px 4px 0 0 var(--color-ink-black);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    box-shadow: 6px 6px 0 0 var(--color-ink-black);
+    transform: translate(-2px, -2px);
+  }
+}
+
+/* Subtle paper grain — the "workshop/lab" texture from the logo. */
+@utility noise-bg {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* Blueprint grid — the "technical schematic" backdrop for lab-facing pages. */
+@utility grid-pattern {
+  background-image:
+    linear-gradient(to right, rgb(10 10 11 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 10 11 / 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/*
+ * Inputs read like a technical form or lab log: a bottom rule at rest
+ * that resolves into a full charcoal box on focus.
+ */
+@utility input-line {
+  border: 2px solid transparent;
+  border-bottom-color: var(--color-outline);
+  background-color: transparent;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+
+  &::placeholder {
+    color: var(--color-outline);
+  }
+
+  &:focus {
+    border-color: var(--color-ink-black);
+    background-color: var(--color-surface-container-lowest);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brutalist-shadow {
+    transition: none;
+  }
+  .brutalist-shadow:hover {
+    transform: none;
+  }
+}
