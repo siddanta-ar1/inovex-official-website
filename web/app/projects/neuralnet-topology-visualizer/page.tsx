@@ -9,6 +9,7 @@ import {
   ScienceIcon,
   TerminalIcon,
 } from "../../components/icons";
+import { FadeIn } from "../../components/fade-in";
 
 export const metadata: Metadata = {
   title: "NeuralNet Topology Visualizer — Inovex",
@@ -73,7 +74,8 @@ export default function NeuralNetProjectPage() {
       <SiteHeader active="Projects" />
 
       <main className="grid-pattern grow">
-        <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
+        <FadeIn delay={0.1}>
+          <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
           <nav aria-label="Breadcrumb" className="mb-6">
             <p className="font-code text-label-code text-on-surface-variant">
               <Link className="hover:text-primary" href="/">
@@ -166,14 +168,14 @@ export default function NeuralNetProjectPage() {
                 <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Image
                     alt="Visualization of a neural network topology graph."
-                    className="brutalist-border w-full object-cover"
+                    className="brutalist-border w-full object-cover colorful-image"
                     height={512}
                     src="/neuralnet-detail-a.jpg"
                     width={512}
                   />
                   <Image
                     alt="Detail view of sparse activation pathways."
-                    className="brutalist-border w-full object-cover"
+                    className="brutalist-border w-full object-cover colorful-image"
                     height={286}
                     src="/neuralnet-detail-b.jpg"
                     width={512}
@@ -243,7 +245,8 @@ export default function NeuralNetProjectPage() {
               </a>
             </aside>
           </div>
-        </div>
+          </div>
+        </FadeIn>
       </main>
 
       <SiteFooter />

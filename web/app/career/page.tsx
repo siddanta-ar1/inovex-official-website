@@ -7,6 +7,7 @@ import {
   PsychologyIcon,
   ShieldIcon,
 } from "../components/icons";
+import { FadeIn } from "../components/fade-in";
 
 export const metadata: Metadata = {
   title: "Start Learning — Inovex",
@@ -89,7 +90,8 @@ export default function CareerPage() {
       <SiteHeader active="Career" />
 
       <main className="grid-pattern grow">
-        <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
+        <FadeIn delay={0.1}>
+          <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
           <header className="mb-16">
             <p className="brutalist-border mb-6 inline-block bg-ink-black px-3 py-1 font-code text-label-code uppercase tracking-widest text-paper-white">
               #CURRICULUM_MAP
@@ -164,7 +166,8 @@ export default function CareerPage() {
               </article>
             ))}
           </div>
-        </div>
+          </div>
+        </FadeIn>
       </main>
 
       <SiteFooter />

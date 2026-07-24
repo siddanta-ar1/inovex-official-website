@@ -91,15 +91,15 @@ export default function ResearchPage() {
               startups incubated within the Inovex ecosystem. We bridge the gap
               between academic theory and market-ready innovation.
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
               <a
-                className="brutalist-border brutalist-shadow inline-flex items-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
+                className="brutalist-border brutalist-shadow flex sm:inline-flex justify-center items-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary w-full sm:w-auto"
                 href="#lab"
               >
                 Explore Lab <ScienceIcon className="size-5" />
               </a>
               <a
-                className="brutalist-border inline-flex items-center gap-2 rounded-sm bg-transparent px-8 py-4 font-display text-button text-ink-black transition-colors hover:bg-surface-container"
+                className="brutalist-border flex sm:inline-flex justify-center items-center gap-2 rounded-sm bg-transparent px-8 py-4 font-display text-button text-ink-black transition-colors hover:bg-surface-container w-full sm:w-auto"
                 href="#incubator"
               >
                 View Startups <RocketIcon className="size-5" />
@@ -191,7 +191,7 @@ export default function ResearchPage() {
                 <div className="relative min-h-[200px] border-b border-ink-black md:w-2/5 md:border-b-0 md:border-r">
                   <Image
                     alt={startup.alt}
-                    className="absolute inset-0 size-full object-cover grayscale transition-all duration-300 group-hover:grayscale-0"
+                    className="absolute inset-0 size-full object-cover colorful-image"
                     height={279}
                     src={startup.image}
                     width={512}

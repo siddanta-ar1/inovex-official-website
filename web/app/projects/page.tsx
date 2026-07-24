@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
+import { FadeIn } from "../components/fade-in";
 
 export const metadata: Metadata = {
   title: "Projects — Inovex",
@@ -49,7 +50,8 @@ export default function ProjectsPage() {
       <SiteHeader active="Projects" />
 
       <main className="grid-pattern grow">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-gutter px-margin-mobile py-section-gap md:flex-row md:px-margin-desktop">
+        <FadeIn delay={0.1}>
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-gutter px-margin-mobile py-section-gap md:flex-row md:px-margin-desktop">
           <aside className="shrink-0 md:w-64">
             <div className="brutalist-border bg-paper-white p-6">
               <h2 className="mb-4 font-display text-headline-md text-ink-black">
@@ -86,7 +88,7 @@ export default function ProjectsPage() {
                 <div className="relative aspect-video overflow-hidden border-b-2 border-ink-black">
                   <Image
                     alt={`Preview of ${project.title}.`}
-                    className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="size-full object-cover colorful-image transition-transform duration-500 group-hover:scale-105"
                     height={279}
                     src={project.image}
                     width={512}
@@ -127,7 +129,8 @@ export default function ProjectsPage() {
               </article>
             ))}
           </div>
-        </div>
+          </div>
+        </FadeIn>
       </main>
 
       <SiteFooter />

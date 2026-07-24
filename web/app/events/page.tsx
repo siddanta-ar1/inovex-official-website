@@ -3,6 +3,7 @@ import Image from "next/image";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { ClockIcon } from "../components/icons";
+import { FadeIn } from "../components/fade-in";
 
 export const metadata: Metadata = {
   title: "Events & Sessions — Inovex",
@@ -76,7 +77,8 @@ export default function EventsPage() {
       <SiteHeader active="Community" />
 
       <main className="grid-pattern grow">
-        <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
+        <FadeIn delay={0.1}>
+          <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
           <header className="mb-12">
             <h1 className="mb-4 font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">
               Events &amp; Sessions
@@ -135,7 +137,7 @@ export default function EventsPage() {
                       <div className="flex items-center gap-3" key={speaker.name}>
                         <Image
                           alt=""
-                          className="brutalist-border size-10 rounded-full object-cover"
+                          className="brutalist-border size-10 rounded-full object-cover colorful-image"
                           height={512}
                           src={speaker.image}
                           width={512}
@@ -164,7 +166,8 @@ export default function EventsPage() {
               </article>
             ))}
           </div>
-        </div>
+          </div>
+        </FadeIn>
       </main>
 
       <SiteFooter />

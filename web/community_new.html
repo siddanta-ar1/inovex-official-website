@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Join Community - Inovex</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#dce1ff",
+                        "inverse-on-surface": "#f0f0fa",
+                        "surface-tint": "#2a55c9",
+                        "accent-electric": "#0052FF",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "on-tertiary-container": "#ffa185",
+                        "surface-container-high": "#e8e7f1",
+                        "tertiary": "#631700",
+                        "secondary-fixed": "#e4e1e6",
+                        "background": "#faf8ff",
+                        "outline": "#747685",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#00164e",
+                        "secondary": "#5f5e61",
+                        "on-surface": "#1a1b22",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "on-surface-variant": "#434653",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "on-primary-fixed-variant": "#003cad",
+                        "on-background": "#1a1b22",
+                        "surface-container": "#eeedf7",
+                        "surface-container-highest": "#e2e1ec",
+                        "error": "#ba1a1a",
+                        "on-secondary-container": "#656467",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#003eb3",
+                        "inverse-surface": "#2f3038",
+                        "on-primary-container": "#a2b6ff",
+                        "ink-black": "#0A0A0B",
+                        "surface-variant": "#e2e1ec",
+                        "primary": "#002a81",
+                        "surface-bright": "#faf8ff",
+                        "secondary-fixed-dim": "#c8c5ca",
+                        "on-secondary-fixed-variant": "#47464a",
+                        "paper-white": "#FDFDFD",
+                        "outline-variant": "#c4c5d6",
+                        "inverse-primary": "#b5c4ff",
+                        "on-secondary": "#ffffff",
+                        "status-critical": "#D32F2F",
+                        "surface-container-low": "#f3f3fd",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#d9d9e3",
+                        "surface": "#faf8ff",
+                        "secondary-container": "#e4e1e6",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdbd1",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#1b1b1e",
+                        "tertiary-container": "#8a2501"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "section-gap": "120px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "margin-mobile": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Space Grotesk"],
+                        "display": ["Space Grotesk"],
+                        "label-code": ["JetBrains Mono"],
+                        "headline-md": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "button": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "display": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-code": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "button": ["16px", { "lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .shimmer-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        .shimmer-effect::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.3) 50%,
+                rgba(255,255,255,0) 100%
+            );
+            transform: rotate(30deg);
+            animation: shimmer 3s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col font-body-md text-body-md">
+<!-- TopNavBar (Shared Component, Supressed based on intent rules - transaction/linear logic) -->
+<!-- Note: Top nav is hidden for a focused transactional page based on rules, keeping a simplified version if needed, but for "Join Community" which is an onboarding/signup flow, it should be focused. We'll provide a minimal brand header. -->
+<header class="w-full bg-paper-white border-b-2 border-on-surface flex justify-between items-center px-margin-desktop py-4 max-w-[1280px] mx-auto sticky top-0 z-50">
+<div class="font-headline-md text-headline-md font-bold text-ink-black tracking-tight">HUB.INNOVATE</div>
+<!-- Minimal actions for focus -->
+<a class="font-button text-button text-secondary hover:text-ink-black transition-colors" href="#">Back to Main</a>
+</header>
+<main class="flex-grow w-full max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-2 min-h-[calc(100vh-80px)] bg-surface-container-low border-x-2 border-ink-black">
+<!-- Left Side: Application Form -->
+<section class="p-margin-mobile md:p-margin-desktop bg-paper-white flex flex-col justify-center border-b-2 md:border-b-0 md:border-r-2 border-ink-black relative">
+<div class="max-w-md w-full mx-auto">
+<span class="inline-block px-3 py-1 bg-ink-black text-paper-white font-label-code text-label-code rounded-sm mb-6">#APPLICATION</span>
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-2 text-ink-black">Join the Hub</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10">We're looking for driven individuals to build the next generation of tech solutions. Apply now to get access to our resources.</p>
+<form class="space-y-6">
+<div>
+<label class="block font-label-code text-label-code text-ink-black mb-2" for="fullName">FULL_NAME</label>
+<input class="w-full bg-transparent border-0 border-b-2 border-outline focus:border-ink-black focus:ring-0 px-0 py-2 transition-colors font-body-md text-body-md text-ink-black placeholder-outline" id="fullName" placeholder="Jane Doe" type="text"/>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-ink-black mb-2" for="email">EMAIL_ADDRESS</label>
+<input class="w-full bg-transparent border-0 border-b-2 border-outline focus:border-ink-black focus:ring-0 px-0 py-2 transition-colors font-body-md text-body-md text-ink-black placeholder-outline" id="email" placeholder="jane@example.com" type="email"/>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-ink-black mb-2" for="skillset">PRIMARY_SKILLSET</label>
+<select class="w-full bg-transparent border-0 border-b-2 border-outline focus:border-ink-black focus:ring-0 px-0 py-2 transition-colors font-body-md text-body-md text-ink-black" id="skillset">
+<option value="">Select Domain</option>
+<option value="web">Web Development</option>
+<option value="ai">AI / Machine Learning</option>
+<option value="cyber">Cybersecurity</option>
+<option value="hw">Hardware / Robotics</option>
+</select>
+</div>
+<div>
+<label class="block font-label-code text-label-code text-ink-black mb-2" for="reason">STATEMENT_OF_INTENT</label>
+<textarea class="w-full bg-transparent border-2 border-outline focus:border-ink-black focus:ring-0 p-3 transition-colors font-body-md text-body-md text-ink-black resize-none" id="reason" placeholder="Why do you want to join?" rows="4"></textarea>
+</div>
+<button class="w-full bg-primary text-paper-white font-button text-button py-4 px-6 rounded-DEFAULT shimmer-effect hover:bg-primary-container hover:shadow-[4px_4px_0px_0px_#18181B] transition-all active:translate-y-0.5 active:shadow-[2px_2px_0px_0px_#18181B]" type="submit">
+                        Submit Application
+                    </button>
+</form>
+</div>
+</section>
+<!-- Right Side: Member Benefits & Imagery -->
+<section class="p-margin-mobile md:p-margin-desktop bg-surface-container-low flex flex-col justify-between relative overflow-hidden">
+<!-- Decorative background pattern (CSS driven) -->
+<div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#18181B 1px, transparent 1px); background-size: 24px 24px;"></div>
+<div class="z-10 h-full flex flex-col justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md text-ink-black mb-8 border-l-4 border-accent-electric pl-4">Member Benefits</h2>
+<div class="space-y-6">
+<!-- Benefit 1 -->
+<div class="flex items-start gap-4 p-6 bg-paper-white border border-ink-black hover:shadow-[4px_4px_0px_0px_#18181B] transition-shadow">
+<div class="w-12 h-12 bg-primary-fixed flex items-center justify-center border border-ink-black rounded-DEFAULT shrink-0">
+<span class="material-symbols-outlined text-on-primary-fixed" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-ink-black text-lg mb-1">Networking</h3>
+<p class="text-on-surface-variant font-body-md">Connect with industry leaders, founders, and technical experts in our weekly community meetups.</p>
+</div>
+</div>
+<!-- Benefit 2 -->
+<div class="flex items-start gap-4 p-6 bg-paper-white border border-ink-black hover:shadow-[4px_4px_0px_0px_#18181B] transition-shadow">
+<div class="w-12 h-12 bg-tertiary-fixed flex items-center justify-center border border-ink-black rounded-DEFAULT shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-fixed" style="font-variation-settings: 'FILL' 1;">emoji_objects</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-ink-black text-lg mb-1">Mentorship</h3>
+<p class="text-on-surface-variant font-body-md">Get 1-on-1 guidance from senior engineers and researchers to accelerate your project development.</p>
+</div>
+</div>
+<!-- Benefit 3 -->
+<div class="flex items-start gap-4 p-6 bg-paper-white border border-ink-black hover:shadow-[4px_4px_0px_0px_#18181B] transition-shadow">
+<div class="w-12 h-12 bg-error-container flex items-center justify-center border border-ink-black rounded-DEFAULT shrink-0">
+<span class="material-symbols-outlined text-on-error-container" style="font-variation-settings: 'FILL' 1;">science</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-ink-black text-lg mb-1">Lab Access</h3>
+<p class="text-on-surface-variant font-body-md">24/7 access to our hardware labs, high-performance compute clusters, and collaborative workspaces.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 h-48 w-full border-2 border-ink-black bg-surface-variant relative overflow-hidden group">
+<img class="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-500" data-alt="A modern, high-contrast photograph of a collaborative technology workshop space. The room is filled with bright, natural white light filtering through large windows. Several diverse young professionals are huddled around a large wooden table covered in schematics, laptops, and hardware prototypes. The aesthetic is clean, energetic, and industrial-modern, with a palette dominated by stark whites, deep charcoals, and bright blue accents reflecting an innovation hub environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_rNRNc3ePI4hzH5fWwM31qjolSs4uwMNGZHANaBP4WnTvoxKo9BuoxpSJcTWZ3TTMW7AH3F_rUUpcFJJd1v05LcoD-3LKG9KQiq5SOYbZIfA-kO4zu9NDLYM3BKMhlFLUumFOYSvAdiNz2fhOKvKiWo_jNyqC9mSsfEeKFaDbcAJE-yQ-jnIh1e-7OrfowUN9b9hR2oaAve43iKESNm-08IJVWgw3T3lpYV_EwIg0MLSbKNhFGr8Cdc62sTkS2Ot1KaRnSb14MsE"/>
+<div class="absolute bottom-2 left-2 bg-ink-black text-paper-white px-2 py-1 font-label-code text-xs">IMG_REF_01_LAB</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-section-gap bg-ink-black flex flex-col md:flex-row justify-between items-start px-margin-desktop gap-gutter border-t-2 border-on-surface">
+<div>
+<div class="font-headline-lg text-headline-lg text-paper-white mb-4">HUB.INNOVATE</div>
+<p class="font-body-md text-body-md text-secondary-fixed-dim max-w-sm">© 2024 Hub Innovate. Built for the next generation of tech leaders.</p>
+</div>
+<div class="flex flex-col gap-2">
+<a class="font-body-md text-body-md text-secondary-fixed-dim hover:text-paper-white transition-opacity" href="#">Mission</a>
+<a class="font-body-md text-body-md text-secondary-fixed-dim hover:text-paper-white transition-opacity" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-secondary-fixed-dim hover:text-paper-white transition-opacity" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-secondary-fixed-dim hover:text-paper-white transition-opacity" href="#">Contact Support</a>
+</div>
+</footer>
+</body></html>
