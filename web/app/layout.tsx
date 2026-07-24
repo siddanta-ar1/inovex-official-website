@@ -24,7 +24,6 @@ export const metadata: Metadata = {
   title: "Inovex — Empowering Youth Through Technology",
   description:
     "Inovex bridges grassroots community initiatives and professional tech ecosystems — career guidance, research, startups, and community-driven IT programs.",
-  icons: { icon: "/inovex-logo.png" },
 };
 
 export default function RootLayout({

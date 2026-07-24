@@ -63,3 +63,96 @@ export function MenuIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function ArrowDownIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M12 5v14M6 13l6 6 6-6" />
+    </svg>
+  );
+}
+
+export function GlobeIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z" />
+    </svg>
+  );
+}
+
+export function PsychologyIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M13 21v-2.5a2 2 0 0 1 .8-1.6l1.6-1.2a6.5 6.5 0 1 0-9.9-6.9L3.3 12a.8.8 0 0 0 .6 1.2H6v2.3A2.5 2.5 0 0 0 8.5 18H10" />
+      <path d="M12 8.5a1.8 1.8 0 1 0-1.8 1.8h1.8v1.8" />
+    </svg>
+  );
+}
+
+export function RocketIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M13.5 3.5c3 1 6 4 7 7-2.5 4-6 6.5-9.5 8L8 15.5 4.5 13c1.5-3.5 4-7 9-9.5Z" />
+      <circle cx="14.5" cy="9.5" r="1.8" />
+      <path d="M6.5 15.5 3 21l5.5-3.5" />
+    </svg>
+  );
+}
+
+export function BiotechIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M6 3v6a6 6 0 0 0 12 0V3M6 6h12M9 21h6M12 15v6" />
+    </svg>
+  );
+}
+
+export function CalendarIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <rect height="16" rx="1.5" width="18" x="3" y="5" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+    </svg>
+  );
+}
+
+export function CodeIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="m8 7-5 5 5 5M16 7l5 5-5 5" />
+    </svg>
+  );
+}
+
+export function AnalyticsIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M3 21h18M7 21v-7M12 21V6M17 21v-11" />
+    </svg>
+  );
+}
+
+export function DownloadIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M12 3v11M8 10l4 4 4-4M4 19h16" />
+    </svg>
+  );
+}
+
+export function ExternalLinkIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+    </svg>
+  );
+}
+
+export function SendIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M21 3 3 10.5l7 3 3 7L21 3Z" />
+    </svg>
+  );
+}
