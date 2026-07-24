@@ -1,41 +1,62 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 const WORDS = ["Youth", "Innovators", "Founders", "Hackers", "Visionaries"];
 
 export function HeroHeadline() {
+  const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    // An indefinitely cycling word is auto-updating content; hold it still
+    // for reduced-motion users rather than swapping every 2.5s forever.
+    if (reduceMotion) return;
+
     const interval = setInterval(() => {
       setIndex((prev) => (prev + 1) % WORDS.length);
     }, 2500);
     return () => clearInterval(interval);
-  }, []);
+  }, [reduceMotion]);
 
   return (
-    <h1 className="font-display text-headline-lg-mobile md:text-display text-ink-black leading-tight mb-6">
-      Empowering <br />
-      <div className="flex flex-wrap items-end gap-x-4 mt-2">
-        <span className="text-primary relative inline-block">
-          <AnimatePresence mode="popLayout">
-            <motion.span
-              key={WORDS[index]}
-              initial={{ y: 30, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -30, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="inline-block whitespace-nowrap"
-            >
-              {WORDS[index]}
-              <span className="absolute bottom-[10%] left-[-2%] w-[104%] h-[30%] bg-primary/20 -z-10 transform -skew-x-12"></span>
-            </motion.span>
-          </AnimatePresence>
+    <h1 className="mb-6 font-display text-headline-lg-mobile leading-tight text-ink-black md:text-display">
+      {/*
+       * `span`, not `div` — <h1> only accepts phrasing content, and a block
+       * child made the heading invalid HTML.
+       *
+       * aria-live is deliberately absent and the whole rotator is hidden from
+       * assistive tech in favour of one stable accessible name below, so the
+       * heading isn't re-announced every 2.5 seconds.
+       */}
+      <span aria-hidden className="block">
+        Empowering <br />
+        <span className="mt-2 flex flex-wrap items-end gap-x-4">
+          <span className="relative inline-block text-primary">
+            <AnimatePresence mode="popLayout">
+              <motion.span
+                key={WORDS[index]}
+                initial={reduceMotion ? false : { y: 30, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={reduceMotion ? { opacity: 0 } : { y: -30, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                className="relative inline-block whitespace-nowrap"
+              >
+                {WORDS[index]}
+                {/* `relative` on the parent above pins this highlight to the
+                  * word itself. Without it the containing block flipped
+                  * between the word and the outer wrapper depending on
+                  * whether framer-motion had a transform applied, so the bar
+                  * shifted mid-transition. */}
+                <span className="absolute bottom-[10%] left-[-2%] -z-10 h-[30%] w-[104%] -skew-x-12 bg-primary/20" />
+              </motion.span>
+            </AnimatePresence>
+          </span>
+          <span className="inline-block">Through Technology</span>
         </span>
-        <span className="inline-block">Through Technology</span>
-      </div>
+      </span>
+      <span className="sr-only">Empowering Youth Through Technology</span>
     </h1>
   );
 }

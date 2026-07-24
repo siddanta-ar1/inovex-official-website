@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Projects — Inovex",
   description:
     "A gallery of research tools, open-source work, and incubator startups built inside the Inovex hub.",
+  openGraph: { title: "Projects — Inovex", description: "A gallery of research tools, open-source work, and incubator startups built inside the Inovex hub." },
 };
 
 const FILTERS = [
@@ -40,18 +41,31 @@ const PROJECTS = [
     image: "/project-ecochain.jpg",
     cta: "Live Demo",
     ctaClass: "bg-primary text-on-primary brutalist-border",
-    href: "/startups/datamesh-io",
+    /* No EcoChain detail route exists yet. This previously pointed at
+     * /startups/datamesh-io — a different company's profile. Left without a
+     * destination until the real page lands. */
+    href: null,
   },
 ];
 
 export default function ProjectsPage() {
   return (
     <>
-      <SiteHeader active="Projects" />
+      <SiteHeader />
 
-      <main className="grid-pattern grow">
+      <main id="main" className="grid-pattern grow">
         <FadeIn delay={0.1}>
-          <div className="mx-auto flex w-full max-w-7xl flex-col gap-gutter px-margin-mobile py-section-gap md:flex-row md:px-margin-desktop">
+          <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
+          <header className="mb-12">
+            <h1 className={`mb-4 font-display ${"text-headline-lg-mobile md:text-display"} text-ink-black`}>
+              Projects
+            </h1>
+            <p className="max-w-3xl text-body-lg text-on-surface-variant">
+              Research tools, open-source work, and incubator startups built
+              inside the Inovex hub.
+            </p>
+          </header>
+          <div className="flex flex-col gap-gutter md:flex-row">
           <aside className="shrink-0 md:w-64">
             <div className="brutalist-border bg-paper-white p-6">
               <h2 className="mb-4 font-display text-headline-md text-ink-black">
@@ -90,6 +104,7 @@ export default function ProjectsPage() {
                     alt={`Preview of ${project.title}.`}
                     className="size-full object-cover colorful-image transition-transform duration-500 group-hover:scale-105"
                     height={279}
+                    sizes="(min-width: 1024px) 50vw, 100vw"
                     src={project.image}
                     width={512}
                   />
@@ -119,15 +134,25 @@ export default function ProjectsPage() {
                     ))}
                   </div>
 
-                  <Link
-                    className={`block rounded-sm px-6 py-3 text-center font-display text-button transition-colors ${project.ctaClass}`}
-                    href={project.href}
-                  >
-                    {project.cta}
-                  </Link>
+                  {project.href ? (
+                    <Link
+                      className={`block rounded-sm px-6 py-3 text-center font-display text-button transition-colors ${project.ctaClass}`}
+                      href={project.href}
+                    >
+                      {project.cta}
+                    </Link>
+                  ) : (
+                    <button
+                      className={`block w-full rounded-sm px-6 py-3 text-center font-display text-button transition-colors ${project.ctaClass}`}
+                      type="button"
+                    >
+                      {project.cta}
+                    </button>
+                  )}
                 </div>
               </article>
             ))}
+          </div>
           </div>
           </div>
         </FadeIn>

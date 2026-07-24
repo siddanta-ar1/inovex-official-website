@@ -14,14 +14,15 @@ export const metadata: Metadata = {
   title: "Initiatives & Career Guidance — Inovex",
   description:
     "Specialized tracks that take you from learner to innovator: full-stack web development, cybersecurity, AI research, and startup incubation.",
+  openGraph: { title: "Initiatives & Career Guidance — Inovex", description: "Specialized tracks that take you from learner to innovator: full-stack web development, cybersecurity, AI research, and startup incubation." },
 };
 
 export default function InitiativesPage() {
   return (
     <>
-      <SiteHeader active="Initiatives" />
+      <SiteHeader />
 
-      <main className="grow">
+      <main id="main" className="grow">
         <section className="mx-auto max-w-7xl px-margin-mobile py-16 md:px-margin-desktop md:py-24">
           <div className="grid grid-cols-1 items-center gap-gutter lg:grid-cols-2">
             <div>
@@ -50,6 +51,7 @@ export default function InitiativesPage() {
                 className="size-full border border-ink-black object-cover colorful-image"
                 height={279}
                 priority
+                sizes="(min-width: 1024px) 50vw, 1px"
                 src="/initiatives-hero.jpg"
                 width={512}
               />

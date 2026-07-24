@@ -30,7 +30,16 @@ const RECENT_ACTIVITY = [
 export default function AdminDashboardPage() {
   return (
     <FadeIn delay={0.1}>
-      <main className="flex grow flex-col p-4 md:p-8">
+      <main id="main" className="flex grow flex-col p-4 md:p-8">
+        <header className="mb-8">
+          <h1 className="mb-2 font-display text-headline-md text-ink-black">
+            Dashboard Overview
+          </h1>
+          <p className="text-body-md text-on-surface-variant">
+            Platform activity at a glance.
+          </p>
+        </header>
+
         <div className="mb-8 grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-4">
           {STATS.map((stat) => (
             <div key={stat.label} className="brutalist-border brutalist-shadow flex flex-col bg-paper-white p-6">

@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: "NeuralNet Topology Visualizer — Inovex",
   description:
     "Interactive WebGL visualization tool for mapping neural network architectures and sparse activation pathways in real time.",
+  openGraph: { title: "NeuralNet Topology Visualizer — Inovex", description: "Interactive WebGL visualization tool for mapping neural network architectures and sparse activation pathways in real time." },
 };
 
 const STATS = [
@@ -71,9 +72,9 @@ renderer.start()`;
 export default function NeuralNetProjectPage() {
   return (
     <>
-      <SiteHeader active="Projects" />
+      <SiteHeader />
 
-      <main className="grid-pattern grow">
+      <main id="main" className="grid-pattern grow">
         <FadeIn delay={0.1}>
           <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
           <nav aria-label="Breadcrumb" className="mb-6">
@@ -170,6 +171,7 @@ export default function NeuralNetProjectPage() {
                     alt="Visualization of a neural network topology graph."
                     className="brutalist-border w-full object-cover colorful-image"
                     height={512}
+                    sizes="(min-width: 640px) 33vw, 100vw"
                     src="/neuralnet-detail-a.jpg"
                     width={512}
                   />
@@ -177,6 +179,7 @@ export default function NeuralNetProjectPage() {
                     alt="Detail view of sparse activation pathways."
                     className="brutalist-border w-full object-cover colorful-image"
                     height={286}
+                    sizes="(min-width: 640px) 33vw, 100vw"
                     src="/neuralnet-detail-b.jpg"
                     width={512}
                   />
@@ -237,12 +240,14 @@ export default function NeuralNetProjectPage() {
                 </ul>
               </section>
 
-              <a
-                className="brutalist-border brutalist-shadow flex items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 font-display text-button text-on-primary"
-                href="#repository"
+              {/* Was href="#repository" — no such element, so it jumped to the
+                * top of the page. Inert until the real repo URL is wired in. */}
+              <button
+                className="brutalist-border brutalist-shadow flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 font-display text-button text-on-primary"
+                type="button"
               >
                 Repository <ExternalLinkIcon className="size-4" />
-              </a>
+              </button>
             </aside>
           </div>
           </div>

@@ -17,12 +17,12 @@ const USERS = [
 export default function AdminUsersPage() {
   return (
     <FadeIn delay={0.1}>
-      <main className="flex grow flex-col p-4 md:p-8">
+      <main id="main" className="flex grow flex-col p-4 md:p-8">
         <header className="mb-8 flex items-center justify-between">
           <div>
-            <h2 className="mb-2 font-display text-headline-md text-ink-black flex items-center gap-2">
+            <h1 className="mb-2 flex items-center gap-2 font-display text-headline-md text-ink-black">
               <GroupsIcon className="size-6 text-primary" /> User Management
-            </h2>
+            </h1>
             <p className="text-body-md text-on-surface-variant">
               Manage system access and roles across the platform.
             </p>

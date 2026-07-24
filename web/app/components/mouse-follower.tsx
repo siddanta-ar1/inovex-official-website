@@ -1,45 +1,53 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 
 export function MouseFollower() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHoveringButton, setIsHoveringButton] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  // Motion values are written outside React's render cycle. The previous
+  // version called setState on every mousemove, re-rendering the component
+  // at pointer sample rate (often 120Hz+).
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const springX = useSpring(x, { stiffness: 150, damping: 15, mass: 0.1 });
+  const springY = useSpring(y, { stiffness: 150, damping: 15, mass: 0.1 });
+
+  const [isHoveringTarget, setIsHoveringTarget] = useState(false);
 
   useEffect(() => {
-    const updateMousePosition = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-      
-      const target = e.target as HTMLElement;
-      if (target.closest('button, a, input, [role="button"]')) {
-        setIsHoveringButton(true);
-      } else {
-        setIsHoveringButton(false);
-      }
+    if (reduceMotion) return;
+
+    const updateMousePosition = (event: MouseEvent) => {
+      x.set(event.clientX - 8);
+      y.set(event.clientY - 8);
+
+      const target = event.target as HTMLElement | null;
+      // Only a state write when the answer actually changes.
+      setIsHoveringTarget(
+        Boolean(target?.closest('button, a, input, select, textarea, [role="button"]')),
+      );
     };
 
-    window.addEventListener("mousemove", updateMousePosition);
+    window.addEventListener("mousemove", updateMousePosition, { passive: true });
     return () => window.removeEventListener("mousemove", updateMousePosition);
-  }, []);
+  }, [reduceMotion, x, y]);
+
+  // A trailing cursor is pure decoration; don't render it at all when the
+  // user has asked for less motion.
+  if (reduceMotion) return null;
 
   return (
-    <>
-      <motion.div
-        className="fixed top-0 left-0 w-4 h-4 bg-primary rounded-full pointer-events-none z-[100] mix-blend-difference hidden md:block"
-        animate={{
-          x: mousePosition.x - 8,
-          y: mousePosition.y - 8,
-          scale: isHoveringButton ? 2.5 : 1,
-          opacity: isHoveringButton ? 0.5 : 1,
-        }}
-        transition={{
-          type: "spring",
-          stiffness: 150,
-          damping: 15,
-          mass: 0.1,
-        }}
-      />
-    </>
+    <motion.div
+      animate={{
+        scale: isHoveringTarget ? 2.5 : 1,
+        opacity: isHoveringTarget ? 0.5 : 1,
+      }}
+      aria-hidden
+      className="pointer-events-none fixed left-0 top-0 z-[100] hidden size-4 rounded-full bg-primary mix-blend-difference md:block"
+      style={{ x: springX, y: springY }}
+      transition={{ duration: 0.2 }}
+    />
   );
 }

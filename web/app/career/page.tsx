@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: "Start Learning — Inovex",
   description:
     "Structured career tracks from foundations to professional placement: software engineering, cybersecurity, and machine learning.",
+  openGraph: { title: "Start Learning — Inovex", description: "Structured career tracks from foundations to professional placement: software engineering, cybersecurity, and machine learning." },
 };
 
 const TRACKS = [
@@ -87,9 +88,9 @@ const TRACKS = [
 export default function CareerPage() {
   return (
     <>
-      <SiteHeader active="Career" />
+      <SiteHeader />
 
-      <main className="grid-pattern grow">
+      <main id="main" className="grid-pattern grow">
         <FadeIn delay={0.1}>
           <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
           <header className="mb-16">

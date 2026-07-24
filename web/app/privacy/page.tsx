@@ -3,24 +3,36 @@ import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { FadeIn } from "../components/fade-in";
 
+/*
+ * Fixed, not `new Date()`. This page is statically prerendered, so a live date
+ * rendered the build timestamp — every unrelated deploy silently restamped the
+ * policy as freshly updated. Bump these by hand when the text actually changes.
+ */
+const LAST_UPDATED = "2026-07-25";
+const LAST_UPDATED_LABEL = "July 25, 2026";
+
 export const metadata: Metadata = {
   title: "Privacy Policy — Inovex",
-  description: "Privacy policy for Inovex Innovation Hub.",
+  description:
+    "Privacy policy for Inovex Innovation Hub.",
+  openGraph: { title: "Privacy Policy — Inovex", description: "Privacy policy for Inovex Innovation Hub." },
 };
 
 export default function PrivacyPage() {
   return (
     <>
       <SiteHeader />
-      <main className="grid-pattern flex-grow py-section-gap">
+      <main id="main" className="grid-pattern flex-grow py-section-gap">
         <FadeIn>
           <div className="mx-auto w-full max-w-4xl px-margin-mobile md:px-margin-desktop">
             <article className="brutalist-border brutalist-shadow bg-paper-white p-8 md:p-12">
               <span className="bg-primary-fixed text-on-primary-fixed-variant font-code text-xs px-2 py-1 rounded-sm mb-6 inline-block">LEGAL</span>
-              <h1 className="font-display text-headline-lg text-ink-black mb-8">Privacy Policy</h1>
+              <h1 className="mb-8 font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">Privacy Policy</h1>
               
-              <div className="space-y-6 font-body-md text-on-surface-variant prose prose-p:text-body-md prose-h2:font-display prose-h2:text-headline-sm prose-h2:text-ink-black prose-h2:mt-10 prose-h2:mb-4">
-                <p>Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+              <div className="space-y-6 text-on-surface-variant prose prose-p:text-body-md prose-h2:font-display prose-h2:text-headline-sm prose-h2:text-ink-black prose-h2:mt-10 prose-h2:mb-4">
+                <p>
+                  Last updated: <time dateTime={LAST_UPDATED}>{LAST_UPDATED_LABEL}</time>
+                </p>
                 
                 <p>At Inovex Innovation Hub, we take your privacy seriously. This policy describes what personal information we collect and how we use it.</p>
                 
