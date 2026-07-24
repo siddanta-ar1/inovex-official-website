@@ -37,7 +37,7 @@ export default function InitiativesPage() {
                 Cybersecurity, AI Research, and more.
               </p>
               <a
-                className="brutalist-border brutalist-shadow inline-flex items-center gap-2 bg-primary px-8 py-4 font-display text-button text-on-primary"
+                className="brutalist-border brutalist-shadow flex sm:inline-flex justify-center items-center gap-2 bg-primary px-8 py-4 font-display text-button text-on-primary w-full sm:w-auto"
                 href="#tracks"
               >
                 Explore Tracks <ArrowDownIcon className="size-4" />
@@ -47,7 +47,7 @@ export default function InitiativesPage() {
             <div className="brutalist-border relative hidden h-[400px] w-full bg-paper-white p-4 lg:block">
               <Image
                 alt="Illustration of students working with floating code brackets, gears, and a lightbulb in a workshop setting."
-                className="size-full border border-ink-black object-cover grayscale transition-all duration-500 hover:grayscale-0"
+                className="size-full border border-ink-black object-cover colorful-image"
                 height={279}
                 priority
                 src="/initiatives-hero.jpg"

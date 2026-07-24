@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inovex Admin - Incubator Management</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom Hard Shadow for Brutalist accent */
+        .hard-shadow:hover {
+            box-shadow: 4px 4px 0px 0px #1a1b22;
+            transform: translate(-2px, -2px);
+            transition: all 0.2s ease;
+        }
+        /* Minimalist Input */
+        .tech-input {
+            border-bottom: 2px solid #1a1b22;
+            transition: all 0.2s;
+        }
+        .tech-input:focus {
+            outline: none;
+            border: 2px solid #1a1b22;
+            background-color: #ffffff;
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "ink-black": "#0A0A0B",
+                        "tertiary-fixed": "#ffdbd1",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "tertiary": "#631700",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59f",
+                        "on-surface": "#1a1b22",
+                        "primary-fixed": "#dce1ff",
+                        "inverse-on-surface": "#f0f0fa",
+                        "on-background": "#1a1b22",
+                        "surface": "#faf8ff",
+                        "background": "#faf8ff",
+                        "on-primary-container": "#a2b6ff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#c8c5ca",
+                        "surface-bright": "#faf8ff",
+                        "on-tertiary-fixed": "#3a0a00",
+                        "surface-tint": "#2a55c9",
+                        "status-critical": "#D32F2F",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d9d9e3",
+                        "secondary": "#5f5e61",
+                        "on-tertiary-fixed-variant": "#862300",
+                        "surface-container-highest": "#e2e1ec",
+                        "on-surface-variant": "#434653",
+                        "secondary-fixed": "#e4e1e6",
+                        "outline": "#747685",
+                        "on-secondary-fixed-variant": "#47464a",
+                        "primary-container": "#003eb3",
+                        "surface-container-high": "#e8e7f1",
+                        "surface-variant": "#e2e1ec",
+                        "on-primary-fixed": "#00164e",
+                        "tertiary-container": "#8a2501",
+                        "on-secondary-container": "#656467",
+                        "inverse-surface": "#2f3038",
+                        "outline-variant": "#c4c5d6",
+                        "paper-white": "#FDFDFD",
+                        "accent-electric": "#0052FF",
+                        "on-primary-fixed-variant": "#003cad",
+                        "on-tertiary-container": "#ffa185",
+                        "surface-container-low": "#f3f3fd",
+                        "secondary-container": "#e4e1e6",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#b5c4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#002a81",
+                        "surface-container": "#eeedf7",
+                        "on-secondary-fixed": "#1b1b1e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "section-gap": "120px",
+                        "margin-mobile": "16px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "label-code": ["JetBrains Mono"],
+                        "display": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"],
+                        "body-md": ["Hanken Grotesk"],
+                        "headline-md": ["Space Grotesk"],
+                        "button": ["Space Grotesk"],
+                        "body-lg": ["Hanken Grotesk"],
+                        "headline-lg-mobile": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "label-code": ["14px", { "lineHeight": "1.4", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "display": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["40px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "button": ["16px", { "lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col">
+<!-- TopNavBar (From JSON) -->
+<nav class="bg-surface flex justify-between items-center w-full px-margin-desktop h-20 max-w-7xl mx-auto border-b border-on-surface relative z-50">
+<div class="font-display text-headline-md font-bold text-on-surface tracking-tight">
+            Inovex
+        </div>
+<div class="hidden md:flex items-center space-x-8">
+<!-- Active State Navigation -->
+<a class="font-button text-button text-primary border-b-2 border-primary pb-1 flex flex-col items-center" href="#">
+                Initiatives
+            </a>
+<a class="font-button text-button text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-200 px-3 py-2 rounded-DEFAULT" href="#">
+                Research
+            </a>
+<a class="font-button text-button text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-200 px-3 py-2 rounded-DEFAULT" href="#">
+                Community
+            </a>
+<a class="font-button text-button text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors duration-200 px-3 py-2 rounded-DEFAULT" href="#">
+                About Us
+            </a>
+</div>
+<div class="hidden md:flex items-center">
+<button class="bg-primary text-on-primary font-button text-button px-6 py-3 border border-on-surface hard-shadow flex items-center gap-2">
+                Join Community
+                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-7xl mx-auto px-margin-desktop py-section-gap">
+<!-- Header Section -->
+<header class="mb-gutter">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div>
+<span class="font-label-code text-label-code text-primary mb-2 block uppercase tracking-wider">Workspace / Admin</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Incubator Management</h1>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container-lowest border border-on-surface p-4 min-w-[140px]">
+<div class="font-label-code text-label-code text-on-surface-variant mb-1">Total Apps</div>
+<div class="font-headline-md text-headline-md text-on-surface">1,248</div>
+</div>
+<div class="bg-surface-container-lowest border border-on-surface p-4 min-w-[140px]">
+<div class="font-label-code text-label-code text-on-surface-variant mb-1">Active</div>
+<div class="font-headline-md text-headline-md text-primary">34</div>
+</div>
+</div>
+</div>
+<!-- Filter & Action Bar -->
+<div class="flex flex-col md:flex-row justify-between items-center bg-surface-container p-4 border border-on-surface gap-4">
+<div class="flex items-center gap-4 w-full md:w-auto">
+<!-- Search (Minimalist form) -->
+<div class="relative flex-grow md:w-64">
+<span class="material-symbols-outlined absolute left-0 top-1/2 -translate-y-1/2 text-on-surface-variant ml-2">search</span>
+<input class="w-full bg-transparent border-0 tech-input py-2 pl-10 pr-4 font-label-code text-label-code text-on-surface placeholder:text-on-surface-variant" placeholder="Search startups..." type="text"/>
+</div>
+<!-- Industry Filters (Brutalist Chips) -->
+<div class="hidden md:flex gap-2 border-l-2 border-on-surface pl-4">
+<button class="bg-on-surface text-on-primary font-label-code text-label-code px-3 py-1 border border-on-surface hover:bg-surface-container hover:text-on-surface transition-colors">
+                            All
+                        </button>
+<button class="bg-surface text-on-surface font-label-code text-label-code px-3 py-1 border border-on-surface hover:bg-surface-container transition-colors">
+                            AI
+                        </button>
+<button class="bg-surface text-on-surface font-label-code text-label-code px-3 py-1 border border-on-surface hover:bg-surface-container transition-colors">
+                            Security
+                        </button>
+<button class="bg-surface text-on-surface font-label-code text-label-code px-3 py-1 border border-on-surface hover:bg-surface-container transition-colors">
+                            Web3
+                        </button>
+</div>
+</div>
+<div>
+<button class="bg-surface text-on-surface font-button text-button px-4 py-2 border-2 border-on-surface hard-shadow flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                        New Entry
+                    </button>
+</div>
+</div>
+</header>
+<!-- Data Table (Bento/Card-like structure wrapping a technical table) -->
+<div class="border border-on-surface bg-surface-container-lowest overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container border-b-2 border-on-surface">
+<th class="font-label-code text-label-code text-on-surface p-4 uppercase tracking-wider">Startup Name</th>
+<th class="font-label-code text-label-code text-on-surface p-4 uppercase tracking-wider">Founder</th>
+<th class="font-label-code text-label-code text-on-surface p-4 uppercase tracking-wider">Industry</th>
+<th class="font-label-code text-label-code text-on-surface p-4 uppercase tracking-wider">Status</th>
+<th class="font-label-code text-label-code text-on-surface p-4 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface divide-y divide-outline-variant">
+<!-- Row 1: Active -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4 font-button text-button">Nexus Core</td>
+<td class="p-4">Elena Rostova</td>
+<td class="p-4">
+<span class="bg-surface-dim px-2 py-1 border border-on-surface font-label-code text-[12px]">AI</span>
+</td>
+<td class="p-4">
+<div class="inline-flex items-center gap-2 bg-primary-fixed text-on-primary-fixed-variant px-3 py-1 border border-primary font-label-code text-[12px] rounded-full">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                                    Active
+                                </div>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-on-surface p-1 border border-transparent hover:border-on-surface transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Interviewing -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4 font-button text-button">Vault Ledger</td>
+<td class="p-4">Marcus Chen</td>
+<td class="p-4">
+<span class="bg-surface-dim px-2 py-1 border border-on-surface font-label-code text-[12px]">Web3</span>
+</td>
+<td class="p-4">
+<div class="inline-flex items-center gap-2 bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 border border-tertiary font-label-code text-[12px] rounded-full">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                                    Interviewing
+                                </div>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-on-surface p-1 border border-transparent hover:border-on-surface transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Applied -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="p-4 font-button text-button">SynthNet</td>
+<td class="p-4">Sarah Jenkins</td>
+<td class="p-4">
+<span class="bg-surface-dim px-2 py-1 border border-on-surface font-label-code text-[12px]">Security</span>
+</td>
+<td class="p-4">
+<div class="inline-flex items-center gap-2 bg-surface-container-highest text-on-surface px-3 py-1 border border-on-surface-variant font-label-code text-[12px] rounded-full">
+<span class="w-2 h-2 rounded-full bg-on-surface-variant"></span>
+                                    Applied
+                                </div>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-on-surface p-1 border border-transparent hover:border-on-surface transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Alumni -->
+<tr class="hover:bg-surface-container-low transition-colors group opacity-70">
+<td class="p-4 font-button text-button">Oculus Vision</td>
+<td class="p-4">David Kim</td>
+<td class="p-4">
+<span class="bg-surface-dim px-2 py-1 border border-on-surface font-label-code text-[12px]">AI</span>
+</td>
+<td class="p-4">
+<div class="inline-flex items-center gap-2 bg-transparent text-outline px-3 py-1 border border-outline border-dashed font-label-code text-[12px] rounded-full">
+<span class="material-symbols-outlined text-[14px]">school</span>
+                                    Alumni
+                                </div>
+</td>
+<td class="p-4 text-right">
+<button class="text-on-surface-variant hover:text-on-surface p-1 border border-transparent hover:border-on-surface transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="bg-surface border-t border-on-surface p-4 flex justify-between items-center">
+<span class="font-label-code text-label-code text-on-surface-variant">Showing 1-4 of 1,248</span>
+<div class="flex gap-2">
+<button class="p-2 border border-on-surface hover:bg-surface-container text-on-surface transition-colors" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 border border-on-surface hover:bg-surface-container text-on-surface transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer (From JSON) -->
+<footer class="bg-on-background w-full border-t-2 border-on-surface mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-desktop py-section-gap w-full max-w-7xl mx-auto">
+<!-- Brand / Copyright -->
+<div class="flex flex-col gap-4">
+<div class="font-display text-headline-md font-bold text-paper-white">
+                    Inovex
+                </div>
+<p class="font-body-md text-body-md text-surface-variant">
+                    © 2024 Inovex Innovation Hub. Empowering the next generation of tech leaders.
+                </p>
+</div>
+<!-- Links Column 1 -->
+<div class="flex flex-col gap-3">
+<a class="font-body-md text-body-md text-surface-variant hover:text-primary-fixed transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-surface-variant hover:text-primary-fixed transition-colors duration-200" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-surface-variant hover:text-primary-fixed transition-colors duration-200" href="#">Contact Us</a>
+</div>
+<!-- Links Column 2 -->
+<div class="flex flex-col gap-3">
+<a class="font-body-md text-body-md text-surface-variant hover:text-primary-fixed transition-colors duration-200" href="#">Careers</a>
+<a class="font-body-md text-body-md text-surface-variant hover:text-primary-fixed transition-colors duration-200" href="#">Research Lab</a>
+</div>
+</div>
+</footer>
+</body></html>

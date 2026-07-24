@@ -3,15 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
+import { FadeIn } from "../components/fade-in";
 import {
-  ArrowRightIcon,
-  BiotechIcon,
-  ChipIcon,
-  GlobeIcon,
-  GroupsIcon,
   HubIcon,
-  RobotIcon,
-  ShieldIcon,
+  ScienceIcon,
+  BiotechIcon,
+  GroupsIcon
 } from "../components/icons";
 
 export const metadata: Metadata = {
@@ -20,28 +17,27 @@ export const metadata: Metadata = {
     "Register for access to Inovex lab resources, mentorship programs, and a network of innovators.",
 };
 
-const SKILLSETS = [
-  { value: "web", label: "Web", Icon: GlobeIcon },
-  { value: "ai", label: "AI/ML", Icon: RobotIcon },
-  { value: "cyber", label: "Cyber", Icon: ShieldIcon },
-  { value: "hardware", label: "H/W", Icon: ChipIcon },
-];
-
 const BENEFITS = [
   {
     Icon: HubIcon,
     title: "Networking",
-    body: "Connect with like-minded peers, industry professionals, and potential co-founders in a high-energy environment.",
+    body: "Connect with industry leaders, founders, and technical experts in our weekly community meetups.",
+    bgClass: "bg-primary-fixed",
+    textClass: "text-on-primary-fixed"
   },
   {
-    Icon: GroupsIcon,
+    Icon: BiotechIcon, // using BiotechIcon as proxy for emoji_objects or similar
     title: "Mentorship",
-    body: "Gain guidance from experienced seniors and alumni who have successfully navigated the tech ecosystem.",
+    body: "Get 1-on-1 guidance from senior engineers and researchers to accelerate your project development.",
+    bgClass: "bg-tertiary-fixed",
+    textClass: "text-on-tertiary-fixed"
   },
   {
-    Icon: BiotechIcon,
+    Icon: ScienceIcon,
     title: "Lab Access",
-    body: "Utilize our shared hardware, cloud credits, and specialized software tools to bring your ideas to life.",
+    body: "24/7 access to our hardware labs, high-performance compute clusters, and collaborative workspaces.",
+    bgClass: "bg-error-container",
+    textClass: "text-on-error-container"
   },
 ];
 
@@ -50,164 +46,130 @@ export default function CommunityPage() {
     <>
       <SiteHeader active="Community" />
 
-      <main className="relative flex grow flex-col md:flex-row">
-        <div
-          aria-hidden
-          className="grid-pattern pointer-events-none absolute inset-0 z-0 opacity-50"
-        />
-
-        <section className="relative z-10 w-full border-ink-black bg-paper-white p-margin-mobile md:w-3/5 md:border-r-2 md:p-margin-desktop">
-          <div className="mx-auto mt-8 max-w-2xl">
-            <header className="mb-12">
-              <p className="mb-4 inline-block rounded-sm bg-ink-black px-3 py-1 font-code text-label-code uppercase tracking-widest text-paper-white">
-                #Join_The_Movement
-              </p>
-              <h1 className="mb-4 font-display text-headline-lg-mobile uppercase tracking-tighter text-ink-black md:text-display">
-                Build
-                <br />
-                The Future.
+      <main className="grow w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 min-h-[calc(100vh-80px)] bg-surface-container-low border-x-2 border-ink-black">
+        {/* Left Side: Application Form */}
+        <section className="p-margin-mobile md:p-margin-desktop bg-paper-white flex flex-col justify-center border-b-2 md:border-b-0 md:border-r-2 border-ink-black relative">
+          <FadeIn delay={0.1}>
+            <div className="max-w-md w-full mx-auto">
+              <span className="inline-block px-3 py-1 bg-ink-black text-paper-white font-code text-label-code rounded-sm mb-6">
+                #APPLICATION
+              </span>
+              <h1 className="font-display text-headline-lg-mobile md:text-headline-lg mb-2 text-ink-black">
+                Join the Hub
               </h1>
-              <p className="max-w-xl border-l-4 border-primary pl-4 text-body-lg text-secondary">
-                Register to access lab resources, mentorship programs, and a
-                network of innovators pushing the boundaries of technology.
+              <p className="font-body-lg text-body-lg text-on-surface-variant mb-10">
+                We're looking for driven individuals to build the next generation of tech solutions. Apply now to get access to our resources.
               </p>
-            </header>
 
-            {/* Presentational only — no endpoint or submit handler is wired up. */}
-            <form className="space-y-6">
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <form className="space-y-6">
                 <div>
-                  <label
-                    className="mb-2 block font-code text-label-code text-secondary"
-                    htmlFor="name"
-                  >
-                    Full Name
+                  <label className="block font-code text-label-code text-ink-black mb-2" htmlFor="fullName">
+                    FULL_NAME
                   </label>
                   <input
-                    className="input-line w-full py-2"
-                    id="name"
-                    name="name"
+                    className="w-full bg-transparent border-0 border-b-2 border-outline focus:border-ink-black focus:ring-0 px-0 py-2 transition-colors font-code text-body-md text-ink-black placeholder-outline"
+                    id="fullName"
                     placeholder="Jane Doe"
                     type="text"
                   />
                 </div>
                 <div>
-                  <label
-                    className="mb-2 block font-code text-label-code text-secondary"
-                    htmlFor="email"
-                  >
-                    Email Address
+                  <label className="block font-code text-label-code text-ink-black mb-2" htmlFor="email">
+                    EMAIL_ADDRESS
                   </label>
                   <input
-                    className="input-line w-full py-2"
+                    className="w-full bg-transparent border-0 border-b-2 border-outline focus:border-ink-black focus:ring-0 px-0 py-2 transition-colors font-code text-body-md text-ink-black placeholder-outline"
                     id="email"
-                    name="email"
-                    placeholder="jane@university.edu"
+                    placeholder="jane@example.com"
                     type="email"
                   />
                 </div>
-              </div>
-
-              <fieldset>
-                <legend className="mb-4 block font-code text-label-code text-secondary">
-                  Primary Skillset
-                </legend>
-                <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                  {SKILLSETS.map((skill) => (
-                    <label className="cursor-pointer" key={skill.value}>
-                      <input
-                        className="peer sr-only"
-                        name="skillset"
-                        type="radio"
-                        value={skill.value}
-                      />
-                      <div className="rounded-sm border-2 border-ink-black p-4 text-center font-display text-button transition-colors hover:bg-surface-container-low peer-checked:border-primary peer-checked:bg-primary peer-checked:text-paper-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-primary">
-                        <skill.Icon className="mx-auto mb-2 size-6" />
-                        {skill.label}
-                      </div>
-                    </label>
-                  ))}
+                <div>
+                  <label className="block font-code text-label-code text-ink-black mb-2" htmlFor="skillset">
+                    PRIMARY_SKILLSET
+                  </label>
+                  <select
+                    className="w-full bg-transparent border-0 border-b-2 border-outline focus:border-ink-black focus:ring-0 px-0 py-2 transition-colors font-code text-body-md text-ink-black"
+                    id="skillset"
+                  >
+                    <option value="">Select Domain</option>
+                    <option value="web">Web Development</option>
+                    <option value="ai">AI / Machine Learning</option>
+                    <option value="cyber">Cybersecurity</option>
+                    <option value="hw">Hardware / Robotics</option>
+                  </select>
                 </div>
-              </fieldset>
-
-              <div className="pt-4">
-                <label
-                  className="mb-2 block font-code text-label-code text-secondary"
-                  htmlFor="motivation"
-                >
-                  Why do you want to join?
-                </label>
-                <textarea
-                  className="w-full resize-none rounded-sm border-2 border-ink-black bg-transparent p-4 text-body-md transition-colors focus:border-primary focus:bg-surface-container-low focus:outline-none"
-                  id="motivation"
-                  name="motivation"
-                  placeholder="Tell us about your projects or goals..."
-                  rows={4}
-                />
-              </div>
-
-              <div className="pt-6">
+                <div>
+                  <label className="block font-code text-label-code text-ink-black mb-2" htmlFor="reason">
+                    STATEMENT_OF_INTENT
+                  </label>
+                  <textarea
+                    className="w-full bg-transparent border-2 border-outline focus:border-ink-black focus:ring-0 p-3 transition-colors font-body-md text-body-md text-ink-black resize-none"
+                    id="reason"
+                    placeholder="Why do you want to join?"
+                    rows={4}
+                  ></textarea>
+                </div>
                 <button
-                  className="brutalist-shadow flex w-full items-center justify-center gap-2 rounded-sm border-2 border-ink-black bg-primary px-8 py-4 font-display text-button uppercase tracking-wider text-on-primary"
+                  className="w-full bg-primary text-paper-white font-display text-button py-4 px-6 rounded-sm relative overflow-hidden group hover:bg-primary-container hover:shadow-[4px_4px_0px_0px_#18181B] transition-all active:translate-y-0.5 active:shadow-[2px_2px_0px_0px_#18181B]"
                   type="button"
                 >
-                  Submit Application <ArrowRightIcon className="size-5" />
+                  <span className="relative z-10">Submit Application</span>
+                  <div className="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-[linear-gradient(to_right,transparent_0%,rgba(255,255,255,0.3)_50%,transparent_100%)] rotate-[30deg] animate-[shimmer_3s_infinite_linear]"></div>
                 </button>
-              </div>
-            </form>
-          </div>
+              </form>
+            </div>
+          </FadeIn>
         </section>
 
-        <aside className="relative z-10 flex w-full flex-col justify-center border-t-2 border-ink-black bg-surface-container p-margin-mobile md:w-2/5 md:border-t-0 md:p-margin-desktop">
-          <div className="mx-auto max-w-md">
-            <h2 className="mb-12 font-display text-headline-lg-mobile uppercase tracking-tight text-ink-black md:text-headline-lg">
-              Member
-              <br />
-              Benefits
-            </h2>
-
-            <div className="space-y-8">
-              {BENEFITS.map((benefit) => (
-                <div className="group flex items-start gap-6" key={benefit.title}>
-                  <div className="brutalist-shadow flex size-14 shrink-0 items-center justify-center rounded-sm border-2 border-ink-black bg-paper-white text-primary transition-transform group-hover:-translate-y-1">
-                    <benefit.Icon className="size-7" />
+        {/* Right Side: Member Benefits & Imagery */}
+        <section className="p-margin-mobile md:p-margin-desktop bg-surface-container-low flex flex-col justify-between relative overflow-hidden">
+          {/* Decorative background pattern (CSS driven) */}
+          <div
+            className="absolute inset-0 opacity-[0.05] pointer-events-none"
+            style={{
+              backgroundImage: "radial-gradient(#18181B 1px, transparent 1px)",
+              backgroundSize: "24px 24px"
+            }}
+          ></div>
+          <FadeIn delay={0.2} className="z-10 h-full flex flex-col justify-between">
+            <div>
+              <h2 className="font-display text-headline-md text-ink-black mb-8 border-l-4 border-accent-electric pl-4">
+                Member Benefits
+              </h2>
+              <div className="space-y-6">
+                {BENEFITS.map((benefit, i) => (
+                  <div key={i} className="flex items-start gap-4 p-6 bg-paper-white border-2 border-ink-black transition-shadow hover:shadow-[4px_4px_0px_0px_#18181B]">
+                    <div className={`w-12 h-12 ${benefit.bgClass} flex items-center justify-center border-2 border-ink-black rounded-sm shrink-0`}>
+                      <benefit.Icon className={`size-6 ${benefit.textClass}`} />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-headline-md text-ink-black text-lg mb-1">
+                        {benefit.title}
+                      </h3>
+                      <p className="text-on-surface-variant font-body-md">
+                        {benefit.body}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="mb-2 font-display text-headline-md text-ink-black">
-                      {benefit.title}
-                    </h3>
-                    <p className="text-body-md text-secondary">{benefit.body}</p>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
 
-            <div className="relative mt-16 h-48 overflow-hidden rounded-sm border-2 border-ink-black">
+            <div className="mt-12 h-48 w-full border-2 border-ink-black bg-surface-variant relative overflow-hidden group">
               <Image
-                alt="High-contrast black and white photograph of a busy technology innovation lab."
-                className="size-full object-cover opacity-80 contrast-125 grayscale"
-                height={279}
+                alt="A modern, high-contrast photograph of a collaborative technology workshop space."
+                className="object-cover w-full h-full grayscale group-hover:grayscale-0 transition-all duration-500 colorful-image"
                 src="/community-lab.jpg"
+                height={286}
                 width={512}
               />
+              <div className="absolute bottom-2 left-2 bg-ink-black text-paper-white px-2 py-1 font-code text-xs">
+                IMG_REF_01_LAB
+              </div>
             </div>
-
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                className="brutalist-border rounded-sm px-4 py-2 font-code text-label-code text-ink-black transition-colors hover:bg-paper-white"
-                href="/events"
-              >
-                Events &amp; Sessions
-              </Link>
-              <Link
-                className="brutalist-border rounded-sm px-4 py-2 font-code text-label-code text-ink-black transition-colors hover:bg-paper-white"
-                href="/team"
-              >
-                Team &amp; Mentors
-              </Link>
-            </div>
-          </div>
-        </aside>
+          </FadeIn>
+        </section>
       </main>
 
       <SiteFooter />

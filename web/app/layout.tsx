@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { SmoothScroller } from "./components/smooth-scroller";
+import { MouseFollower } from "./components/mouse-follower";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -56,7 +58,14 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="noise-bg flex min-h-full flex-col">{children}</body>
+      <head>
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+      </head>
+      <body className="noise-bg flex min-h-screen flex-col pt-24 md:pt-32">
+        <MouseFollower />
+        <SmoothScroller />
+        {children}
+      </body>
     </html>
   );
 }

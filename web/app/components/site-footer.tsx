@@ -1,11 +1,23 @@
 import Image from "next/image";
+import Link from "next/link";
 
-const FOOTER_COLUMNS = [
+type FooterLink = {
+  label: string;
+  href: string;
+  external?: boolean;
+};
+
+type FooterColumn = {
+  heading: string;
+  links: FooterLink[];
+};
+
+const FOOTER_COLUMNS: FooterColumn[] = [
   {
     heading: "Links",
     links: [
-      { label: "Privacy Policy", href: "#privacy" },
-      { label: "Terms of Service", href: "#terms" },
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of Service", href: "/terms" },
     ],
   },
   {
@@ -16,12 +28,20 @@ const FOOTER_COLUMNS = [
       { label: "Research Lab", href: "/research" },
     ],
   },
+  {
+    heading: "Social",
+    links: [
+      { label: "GitHub", href: "https://github.com/inovex-ar1", external: true },
+      { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61592215359202", external: true },
+      { label: "Instagram", href: "https://www.instagram.com/inovexofficial/", external: true },
+    ],
+  },
 ];
 
 export function SiteFooter() {
   return (
     <footer className="mt-auto w-full border-t-2 border-on-surface bg-on-background">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-gutter px-margin-mobile py-section-gap md:grid-cols-3 md:px-margin-desktop">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-gutter px-margin-mobile py-section-gap md:grid-cols-4 md:px-margin-desktop">
         <div className="space-y-4">
           <Image
             alt="Inovex — Learn, Innovate, Code, Hack"
@@ -43,12 +63,14 @@ export function SiteFooter() {
             <ul className="space-y-2">
               {column.links.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     className="block text-body-md text-surface-variant transition-colors duration-200 hover:text-primary-fixed"
                     href={link.href}
+                    target={link.external ? "_blank" : undefined}
+                    rel={link.external ? "noopener noreferrer" : undefined}
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -58,8 +80,7 @@ export function SiteFooter() {
 
       <div className="border-t border-surface-variant/20 px-margin-mobile py-6 text-center md:px-margin-desktop">
         <p className="text-sm text-surface-variant/60">
-          © {new Date().getFullYear()} Inovex Innovation Hub. All rights
-          reserved.
+          InoVex
         </p>
       </div>
     </footer>

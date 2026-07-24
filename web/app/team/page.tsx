@@ -13,32 +13,46 @@ export const metadata: Metadata = {
 
 const PEOPLE = [
   {
-    name: "Dr. Elena Rostova",
-    role: "Research Lead",
-    body: "Quantum Computing & Cryptography Specialist.",
-    tags: ["#quantum", "#crypto"],
+    name: "Aashutosh Devkota",
+    role: "Founder",
+    body: "Leading the vision and strategy for Inovex Innovation Hub.",
+    tags: ["#vision", "#leadership"],
     image: "/team-1.jpg",
   },
   {
-    name: "Marcus Vance",
-    role: "Tech Mentor",
-    body: "Former CTO, advising on scalable AI architectures.",
-    tags: ["#ai-scaling", "#sys-arch"],
+    name: "Siddanta Sodari",
+    role: "Founding Member",
+    body: "Core contributor and early stage architect.",
+    tags: ["#core", "#architecture"],
     image: "/team-2.jpg",
   },
   {
-    name: "Julian Kim",
-    role: "Core Dev",
-    body: "Full-stack engineer building community tools.",
-    tags: ["#react", "#node"],
+    name: "Dipesh Timilsina",
+    role: "Founding Member",
+    body: "Driving the engineering and development ecosystem.",
+    tags: ["#engineering", "#dev"],
     image: "/team-3.jpg",
   },
   {
-    name: "Sarah Jenkins",
-    role: "Industry Mentor",
-    body: "Data Ethics and Machine Learning fairness advocate.",
-    tags: ["#ml-ethics", "#data"],
+    name: "Bibhid Dawadi",
+    role: "Founding Member",
+    body: "Managing operations and community growth.",
+    tags: ["#operations", "#community"],
     image: "/team-4.jpg",
+  },
+  {
+    name: "Alok Shrestha",
+    role: "Founding Member",
+    body: "Spearheading tech initiatives and mentorship.",
+    tags: ["#mentorship", "#tech"],
+    image: "/team-1.jpg",
+  },
+  {
+    name: "Neerajan Subedi",
+    role: "Founding Member",
+    body: "Building scalable infrastructure and systems.",
+    tags: ["#infrastructure", "#systems"],
+    image: "/team-2.jpg",
   },
 ];
 
@@ -68,7 +82,7 @@ export default function TeamPage() {
                 <div className="relative aspect-square overflow-hidden border-b-2 border-ink-black">
                   <Image
                     alt={`Portrait of ${person.name}.`}
-                    className="size-full object-cover grayscale transition-all duration-300 group-hover:grayscale-0"
+                    className="size-full object-cover colorful-image"
                     height={512}
                     src={person.image}
                     width={412}
@@ -109,7 +123,7 @@ export default function TeamPage() {
               </p>
             </div>
             <Link
-              className="inline-flex shrink-0 items-center gap-2 rounded-sm border border-outline-variant bg-primary px-6 py-3 font-display text-button text-paper-white transition-colors hover:bg-surface-tint"
+              className="flex shrink-0 w-full md:w-auto justify-center md:inline-flex items-center gap-2 rounded-sm border border-outline-variant bg-primary px-6 py-3 font-display text-button text-paper-white transition-colors hover:bg-surface-tint"
               href="/community"
             >
               Apply <RocketIcon className="size-4" />

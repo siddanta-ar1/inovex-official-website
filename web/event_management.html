@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inovex Content Management</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;family=Space+Grotesk:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "ink-black": "#0A0A0B",
+                      "tertiary-fixed": "#ffdbd1",
+                      "error-container": "#ffdad6",
+                      "error": "#ba1a1a",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#b5c4ff",
+                      "tertiary": "#631700",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb59f",
+                      "on-surface": "#1a1b22",
+                      "primary-fixed": "#dce1ff",
+                      "inverse-on-surface": "#f0f0fa",
+                      "on-background": "#1a1b22",
+                      "surface": "#faf8ff",
+                      "background": "#faf8ff",
+                      "on-primary-container": "#a2b6ff",
+                      "on-primary": "#ffffff",
+                      "secondary-fixed-dim": "#c8c5ca",
+                      "surface-bright": "#faf8ff",
+                      "on-tertiary-fixed": "#3a0a00",
+                      "surface-tint": "#2a55c9",
+                      "status-critical": "#D32F2F",
+                      "on-error": "#ffffff",
+                      "surface-dim": "#d9d9e3",
+                      "secondary": "#5f5e61",
+                      "on-tertiary-fixed-variant": "#862300",
+                      "surface-container-highest": "#e2e1ec",
+                      "on-surface-variant": "#434653",
+                      "secondary-fixed": "#e4e1e6",
+                      "outline": "#747685",
+                      "on-secondary-fixed-variant": "#47464a",
+                      "primary-container": "#003eb3",
+                      "surface-container-high": "#e8e7f1",
+                      "surface-variant": "#e2e1ec",
+                      "on-primary-fixed": "#00164e",
+                      "tertiary-container": "#8a2501",
+                      "on-secondary-container": "#656467",
+                      "inverse-surface": "#2f3038",
+                      "outline-variant": "#c4c5d6",
+                      "paper-white": "#FDFDFD",
+                      "accent-electric": "#0052FF",
+                      "on-primary-fixed-variant": "#003cad",
+                      "on-tertiary-container": "#ffa185",
+                      "surface-container-low": "#f3f3fd",
+                      "secondary-container": "#e4e1e6",
+                      "on-secondary": "#ffffff",
+                      "inverse-primary": "#b5c4ff",
+                      "surface-container-lowest": "#ffffff",
+                      "primary": "#002a81",
+                      "surface-container": "#eeedf7",
+                      "on-secondary-fixed": "#1b1b1e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "margin-desktop": "64px",
+                      "section-gap": "120px",
+                      "margin-mobile": "16px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "label-code": [
+                              "JetBrains Mono"
+                      ],
+                      "display": [
+                              "Space Grotesk"
+                      ],
+                      "headline-lg": [
+                              "Space Grotesk"
+                      ],
+                      "body-md": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-md": [
+                              "Space Grotesk"
+                      ],
+                      "button": [
+                              "Space Grotesk"
+                      ],
+                      "body-lg": [
+                              "Hanken Grotesk"
+                      ],
+                      "headline-lg-mobile": [
+                              "Space Grotesk"
+                      ]
+              },
+              "fontSize": {
+                      "label-code": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display": [
+                              "64px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "headline-lg": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "button": [
+                              "16px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        /* Custom Utilities for the Corporate Modern / Brutalist aesthetic */
+        .brutalist-border {
+            border: 2px solid #18181B; /* Charcoal */
+        }
+        .brutalist-border-thin {
+            border: 1px solid #18181B; /* Charcoal */
+        }
+        .hard-shadow {
+            box-shadow: 4px 4px 0px 0px #18181B; /* Charcoal */
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .hard-shadow:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px 0px #18181B;
+        }
+        .texture-bg {
+            background-color: #F4F4F5;
+            background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col texture-bg">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-ink-black sticky top-0 z-50 border-b border-on-surface dark:border-outline-variant transition-colors duration-200">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-20 max-w-7xl mx-auto">
+<!-- Brand -->
+<a class="font-display text-headline-md font-bold text-on-surface dark:text-surface-bright flex items-center gap-2 group" href="#">
+<div class="w-8 h-8 bg-primary rounded-sm flex items-center justify-center transform group-hover:rotate-12 transition-transform">
+<span class="material-symbols-outlined text-white text-xl" style="font-variation-settings: 'FILL' 1;">hexagon</span>
+</div>
+                Inovex
+            </a>
+<!-- Navigation Links (Hidden on Mobile) -->
+<nav class="hidden md:flex items-center gap-8">
+<!-- Highlight 'Research' as active intent for a content management screen focused on whitepapers/projects -->
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-on-surface dark:hover:text-surface-bright font-button text-button transition-colors duration-200 py-2" href="#">Initiatives</a>
+<a class="text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1 font-button text-button transition-colors duration-200 py-2 flex items-center gap-1" href="#">
+                    Research <span class="material-symbols-outlined text-[18px]">verified</span>
+</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-on-surface dark:hover:text-surface-bright font-button text-button transition-colors duration-200 py-2" href="#">Community</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-on-surface dark:hover:text-surface-bright font-button text-button transition-colors duration-200 py-2" href="#">About Us</a>
+</nav>
+<!-- Trailing Action -->
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center gap-2 bg-primary text-on-primary font-button text-button px-6 py-3 rounded-DEFAULT hard-shadow hover:bg-on-primary-fixed-variant transition-colors">
+                    Join Community
+                </button>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden text-on-surface p-2 hover:bg-surface-container rounded-DEFAULT transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-12 flex flex-col gap-12">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b-2 border-on-surface pb-6">
+<div>
+<span class="font-label-code text-label-code text-primary mb-2 block uppercase tracking-wider">Lab Administration</span>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Content Management</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-2 max-w-2xl">Manage whitepapers, project repositories, and event schedules for the research lab.</p>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto">
+<button class="flex-1 md:flex-none flex items-center justify-center gap-2 bg-ink-black text-white font-button text-button px-6 py-3 rounded-DEFAULT hard-shadow hover:bg-on-surface-variant transition-all">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                    Create New
+                </button>
+</div>
+</div>
+<!-- Utility Bar: Search & Filters -->
+<div class="flex flex-col md:flex-row gap-4 items-center bg-paper-white p-4 brutalist-border-thin rounded-DEFAULT">
+<!-- Search Input -->
+<div class="relative w-full md:flex-1">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-ink-black focus:ring-0 pl-12 pr-4 py-3 font-body-md text-body-md text-on-surface placeholder-on-surface-variant transition-colors rounded-none outline-none" placeholder="Search technical data, projects, or events..." type="text"/>
+</div>
+<!-- Filters -->
+<div class="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
+<button class="flex-shrink-0 flex items-center gap-2 bg-surface-container-low border border-outline-variant hover:border-ink-black px-4 py-2 rounded-full font-label-code text-label-code text-on-surface transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span> All Types
+                </button>
+<button class="flex-shrink-0 bg-primary text-on-primary px-4 py-2 rounded-full font-label-code text-label-code transition-colors">
+                    Whitepapers
+                </button>
+<button class="flex-shrink-0 bg-surface-container-low border border-outline-variant hover:border-ink-black px-4 py-2 rounded-full font-label-code text-label-code text-on-surface transition-colors">
+                    Events
+                </button>
+<button class="flex-shrink-0 bg-surface-container-low border border-outline-variant hover:border-ink-black px-4 py-2 rounded-full font-label-code text-label-code text-on-surface transition-colors">
+                    Projects
+                </button>
+</div>
+</div>
+<!-- Content Grid (Bento Style Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Primary Content Area: Recent Whitepapers List -->
+<div class="md:col-span-8 flex flex-col gap-6">
+<h2 class="font-headline-md text-headline-md flex items-center gap-2">
+<span class="material-symbols-outlined">description</span> Recent Publications
+                </h2>
+<div class="bg-paper-white brutalist-border rounded-lg overflow-hidden flex flex-col">
+<!-- List Item 1 -->
+<div class="group flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 border-b border-outline-variant hover:bg-surface-container-lowest transition-colors relative">
+<div class="flex-1 pr-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-ink-black text-white px-2 py-0.5 rounded-sm font-label-code text-[12px] uppercase">Whitepaper</span>
+<span class="text-outline font-label-code text-[12px]">Published 2h ago</span>
+</div>
+<h3 class="font-headline-md text-[20px] leading-tight mb-1 group-hover:text-primary transition-colors">Quantum State Entanglement Protocols</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1">Analysis of multi-node quantum network synchronization techniques.</p>
+</div>
+<div class="mt-4 sm:mt-0 flex items-center gap-3 shrink-0">
+<button class="text-on-surface-variant hover:text-primary p-2 rounded-full hover:bg-surface-container transition-colors" title="Edit">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-status-critical p-2 rounded-full hover:bg-error-container transition-colors" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+<!-- List Item 2 -->
+<div class="group flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 border-b border-outline-variant hover:bg-surface-container-lowest transition-colors relative">
+<div class="flex-1 pr-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary text-white px-2 py-0.5 rounded-sm font-label-code text-[12px] uppercase">Project Repo</span>
+<span class="text-outline font-label-code text-[12px]">Updated 1d ago</span>
+</div>
+<h3 class="font-headline-md text-[20px] leading-tight mb-1 group-hover:text-primary transition-colors">Neural Mesh V2 Core</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1">Distributed training architecture for LLMs on edge devices.</p>
+</div>
+<div class="mt-4 sm:mt-0 flex items-center gap-3 shrink-0">
+<button class="text-on-surface-variant hover:text-primary p-2 rounded-full hover:bg-surface-container transition-colors" title="Edit">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-status-critical p-2 rounded-full hover:bg-error-container transition-colors" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+<!-- List Item 3 -->
+<div class="group flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 hover:bg-surface-container-lowest transition-colors relative">
+<div class="flex-1 pr-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-ink-black text-white px-2 py-0.5 rounded-sm font-label-code text-[12px] uppercase">Whitepaper</span>
+<span class="text-outline font-label-code text-[12px]">Draft</span>
+</div>
+<h3 class="font-headline-md text-[20px] leading-tight mb-1 text-outline group-hover:text-primary transition-colors">Ethical Guidelines for AI Automation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-1">Internal review draft pending legal approval.</p>
+</div>
+<div class="mt-4 sm:mt-0 flex items-center gap-3 shrink-0">
+<button class="text-on-surface-variant hover:text-primary p-2 rounded-full hover:bg-surface-container transition-colors" title="Edit">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="text-on-surface-variant hover:text-status-critical p-2 rounded-full hover:bg-error-container transition-colors" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex justify-center mt-4">
+<button class="font-button text-button text-primary hover:text-on-primary-fixed-variant flex items-center gap-2 transition-colors">
+                        View All Publications <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Secondary Content Area: Upcoming Events & Stats -->
+<div class="md:col-span-4 flex flex-col gap-8">
+<!-- Events Widget -->
+<div class="bg-paper-white brutalist-border p-6 rounded-lg relative overflow-hidden">
+<!-- Subtle background element -->
+<div class="absolute -right-10 -top-10 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[160px]">event</span>
+</div>
+<div class="flex justify-between items-center mb-6 relative z-10">
+<h2 class="font-headline-md text-[20px] flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">calendar_month</span> Events
+                        </h2>
+<button class="text-primary hover:bg-surface-container p-1 rounded transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<div class="flex flex-col gap-4 relative z-10">
+<!-- Event Item -->
+<div class="flex gap-4 p-3 hover:bg-surface-container-lowest rounded border border-transparent hover:border-outline-variant transition-all cursor-pointer">
+<div class="bg-surface-container text-center rounded p-2 min-w-[60px] flex flex-col items-center justify-center">
+<span class="font-label-code text-error text-[12px] uppercase font-bold">Oct</span>
+<span class="font-headline-md text-on-surface">24</span>
+</div>
+<div>
+<h4 class="font-button text-button text-on-surface leading-tight">AI Symposium 2024</h4>
+<span class="font-body-md text-[14px] text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 09:00 AM
+                                </span>
+</div>
+</div>
+<!-- Event Item -->
+<div class="flex gap-4 p-3 hover:bg-surface-container-lowest rounded border border-transparent hover:border-outline-variant transition-all cursor-pointer">
+<div class="bg-surface-container text-center rounded p-2 min-w-[60px] flex flex-col items-center justify-center">
+<span class="font-label-code text-error text-[12px] uppercase font-bold">Nov</span>
+<span class="font-headline-md text-on-surface">02</span>
+</div>
+<div>
+<h4 class="font-button text-button text-on-surface leading-tight">Open Source Hackathon</h4>
+<span class="font-body-md text-[14px] text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 10:00 AM
+                                </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Stats Widget -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-ink-black text-white p-5 rounded-lg hard-shadow flex flex-col justify-between">
+<span class="material-symbols-outlined text-primary-fixed mb-4">folder_open</span>
+<div>
+<div class="font-display text-[32px] font-bold leading-none mb-1">142</div>
+<div class="font-label-code text-[12px] text-outline-variant uppercase">Active Repos</div>
+</div>
+</div>
+<div class="bg-primary text-white p-5 rounded-lg hard-shadow flex flex-col justify-between">
+<span class="material-symbols-outlined text-primary-fixed mb-4">group</span>
+<div>
+<div class="font-display text-[32px] font-bold leading-none mb-1">89</div>
+<div class="font-label-code text-[12px] text-primary-fixed-dim uppercase">Contributors</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-on-background dark:bg-ink-black mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop py-section-gap w-full max-w-7xl mx-auto border-t-2 border-on-surface dark:border-outline">
+<!-- Brand / Copyright -->
+<div class="flex flex-col gap-4">
+<span class="font-display text-headline-md font-bold text-paper-white">Inovex</span>
+<p class="font-body-md text-body-md text-surface-bright dark:text-surface-variant max-w-xs">
+                    © 2024 Inovex Innovation Hub. Empowering the next generation of tech leaders.
+                </p>
+</div>
+<!-- Links Group 1 -->
+<div class="flex flex-col gap-3">
+<a class="font-body-md text-body-md text-surface-variant dark:text-outline-variant hover:text-primary-fixed transition-colors duration-200" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-surface-variant dark:text-outline-variant hover:text-primary-fixed transition-colors duration-200" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-surface-variant dark:text-outline-variant hover:text-primary-fixed transition-colors duration-200" href="#">Contact Us</a>
+</div>
+<!-- Links Group 2 -->
+<div class="flex flex-col gap-3">
+<a class="font-body-md text-body-md text-surface-variant dark:text-outline-variant hover:text-primary-fixed transition-colors duration-200" href="#">Careers</a>
+<a class="font-body-md text-body-md text-primary-fixed font-bold hover:text-primary-fixed transition-colors duration-200 hover:-translate-y-[2px] transform" href="#">Research Lab</a>
+</div>
+</div>
+</footer>
+</body></html>

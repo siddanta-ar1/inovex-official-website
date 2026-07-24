@@ -9,6 +9,7 @@ import {
   RocketIcon,
   TerminalIcon,
 } from "../../components/icons";
+import { FadeIn } from "../../components/fade-in";
 
 export const metadata: Metadata = {
   title: "DataMesh.io — Inovex Startup Profile",
@@ -42,7 +43,8 @@ export default function DataMeshProfilePage() {
       <SiteHeader active="Projects" />
 
       <main className="grid-pattern grow">
-        <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
+        <FadeIn delay={0.1}>
+          <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
           <nav aria-label="Breadcrumb" className="mb-6">
             <p className="font-code text-label-code text-on-surface-variant">
               <Link className="hover:text-primary" href="/">
@@ -94,7 +96,7 @@ export default function DataMeshProfilePage() {
             <div className="brutalist-border relative min-h-[280px] overflow-hidden bg-paper-white p-4">
               <Image
                 alt="Abstract visualization of a distributed data network."
-                className="size-full object-cover"
+                className="size-full object-cover colorful-image"
                 height={279}
                 priority
                 src="/datamesh-hero.jpg"
@@ -154,7 +156,8 @@ export default function DataMeshProfilePage() {
               </article>
             ))}
           </section>
-        </div>
+          </div>
+        </FadeIn>
       </main>
 
       <SiteFooter />
