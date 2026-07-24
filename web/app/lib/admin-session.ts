@@ -57,7 +57,20 @@ export function safeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
-export async function createSessionToken(): Promise<string> {
+/*
+ * Two roles share one gate. `demo` exists so the public login page can prefill
+ * a throwaway credential without ever putting the real ADMIN_PASSWORD into the
+ * HTML. Both currently see the same screens — every admin action is an inert
+ * stub — but the role travels in the signed token so that once anything here
+ * actually writes, it can be gated on `role === "admin"` rather than
+ * retrofitting a distinction that was never recorded.
+ */
+export type SessionRole = "admin" | "demo";
+
+const ROLES: readonly SessionRole[] = ["admin", "demo"];
+
+/** Token layout: `<expiry>.<role>.<signature>` — role is inside the MAC. */
+export async function createSessionToken(role: SessionRole): Promise<string> {
   const secret = getSecret();
   if (!secret) {
     throw new Error(
@@ -65,26 +78,30 @@ export async function createSessionToken(): Promise<string> {
     );
   }
   const expiresAt = String(Date.now() + SESSION_TTL_MS);
-  return `${expiresAt}.${await sign(expiresAt, secret)}`;
+  const payload = `${expiresAt}.${role}`;
+  return `${payload}.${await sign(payload, secret)}`;
 }
 
+/** Returns the role for a valid token, or null. Never throws. */
 export async function verifySessionToken(
   token: string | undefined,
-): Promise<boolean> {
-  if (!token) return false;
+): Promise<SessionRole | null> {
+  if (!token) return null;
   const secret = getSecret();
-  if (!secret) return false;
+  if (!secret) return null;
 
-  const separator = token.indexOf(".");
-  if (separator < 1) return false;
+  // Signatures are base64url, which never contains ".", so exactly 3 parts.
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  const [expiresAt, role, signature] = parts;
 
-  const expiresAt = token.slice(0, separator);
-  const signature = token.slice(separator + 1);
+  if (!ROLES.includes(role as SessionRole)) return null;
 
   const expiry = Number(expiresAt);
-  if (!Number.isFinite(expiry) || expiry <= Date.now()) return false;
+  if (!Number.isFinite(expiry) || expiry <= Date.now()) return null;
 
-  return safeEqual(signature, await sign(expiresAt, secret));
+  const expected = await sign(`${expiresAt}.${role}`, secret);
+  return safeEqual(signature, expected) ? (role as SessionRole) : null;
 }
 
 export const SESSION_COOKIE_OPTIONS = {
