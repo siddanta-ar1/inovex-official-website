@@ -152,7 +152,15 @@ export function HeroCanvas() {
       gl.deleteProgram(program);
       gl.deleteShader(vertexShader);
       gl.deleteShader(fragmentShader);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      // Only release the context when the canvas is actually going away.
+      // StrictMode's dev-only remount reuses this same element, and
+      // getContext() hands back the very context we just killed — a lost
+      // context cannot be revived, so every later shader compile fails with a
+      // null info log. On a real unmount React has already detached the node
+      // by the time this cleanup runs.
+      if (!canvas.isConnected) {
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
+      }
     };
   }, []);
 
