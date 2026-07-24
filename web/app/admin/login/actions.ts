@@ -7,7 +7,9 @@ import {
   SESSION_COOKIE_OPTIONS,
   createSessionToken,
   safeEqual,
+  type SessionRole,
 } from "../../lib/admin-session";
+import { DEMO_PASSWORD } from "../../lib/demo-access";
 
 /**
  * Only allow bouncing back to an in-app admin path. Rejecting `//host` and
@@ -22,25 +24,37 @@ function safeNextPath(raw: FormDataEntryValue | null): string {
   return raw;
 }
 
+/**
+ * Both checks always run — no early return — so a wrong password takes the
+ * same time whether or not a demo credential is configured.
+ */
+function resolveRole(submitted: string): SessionRole | null {
+  const admin = process.env.ADMIN_PASSWORD;
+  // Fail closed: an unset password matches nothing rather than everything.
+  const isAdmin =
+    typeof admin === "string" && admin.length > 0 && safeEqual(submitted, admin);
+  const isDemo =
+    typeof DEMO_PASSWORD === "string" &&
+    DEMO_PASSWORD.length > 0 &&
+    safeEqual(submitted, DEMO_PASSWORD);
+
+  if (isAdmin) return "admin";
+  if (isDemo) return "demo";
+  return null;
+}
+
 export async function login(formData: FormData) {
   const submitted = formData.get("password");
-  const expected = process.env.ADMIN_PASSWORD;
   const destination = safeNextPath(formData.get("next"));
+  const role = typeof submitted === "string" ? resolveRole(submitted) : null;
 
-  // Fail closed: an unset password locks the area instead of opening it.
-  const ok =
-    typeof submitted === "string" &&
-    typeof expected === "string" &&
-    expected.length > 0 &&
-    safeEqual(submitted, expected);
-
-  if (!ok) {
+  if (role === null) {
     redirect("/admin/login?error=1");
   }
 
   (await cookies()).set(
     ADMIN_COOKIE,
-    await createSessionToken(),
+    await createSessionToken(role),
     SESSION_COOKIE_OPTIONS,
   );
 

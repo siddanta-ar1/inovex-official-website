@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRightIcon } from "../../components/icons";
 import { FadeIn } from "../../components/fade-in";
 import { login } from "./actions";
+import { DEMO_EMAIL, DEMO_PASSWORD, isDemoEnabled } from "../../lib/demo-access";
 
 export const metadata: Metadata = {
   title: "Admin Login — Inovex",
@@ -17,6 +18,7 @@ export default async function AdminLoginPage({
   searchParams: Promise<{ error?: string; next?: string }>;
 }) {
   const { error, next } = await searchParams;
+  const demo = isDemoEnabled();
 
   return (
     <main id="main" className="grid-pattern flex min-h-screen items-center justify-center p-4">
@@ -50,6 +52,19 @@ export default async function AdminLoginPage({
               </p>
             ) : null}
 
+            {demo ? (
+              <div className="brutalist-border mb-6 bg-primary-fixed px-4 py-3">
+                <p className="font-code text-sm font-bold text-on-primary-fixed">
+                  DEMO ACCESS
+                </p>
+                <p className="mt-1 text-sm text-on-primary-fixed-variant">
+                  The fields below are pre-filled with a public walkthrough
+                  account. Just press Authenticate — the dashboard is populated
+                  with sample data and no action changes anything.
+                </p>
+              </div>
+            ) : null}
+
             <form action={login} className="space-y-6">
               <input name="next" type="hidden" value={next ?? ""} />
               <div>
@@ -62,6 +77,7 @@ export default async function AdminLoginPage({
                 <input
                   autoComplete="username"
                   className="input-line w-full py-2"
+                  defaultValue={demo ? DEMO_EMAIL : undefined}
                   id="email"
                   name="email"
                   placeholder="admin@inovex.com"
@@ -80,6 +96,9 @@ export default async function AdminLoginPage({
                 <input
                   autoComplete="current-password"
                   className="input-line w-full py-2"
+                  /* Public by design — this is DEMO_PASSWORD, never
+                   * ADMIN_PASSWORD, which is not readable from this page. */
+                  defaultValue={demo ? (DEMO_PASSWORD ?? undefined) : undefined}
                   id="password"
                   name="password"
                   placeholder="••••••••"

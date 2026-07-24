@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { AdminShell } from "./admin-shell";
+import { ADMIN_COOKIE, verifySessionToken } from "../../lib/admin-session";
 
 /*
  * Server component purely so this segment can opt out of static generation —
@@ -13,10 +15,16 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <AdminShell>{children}</AdminShell>;
+  /* Middleware has already rejected anything unauthenticated, so this is only
+   * read to label the session — not to gate it. */
+  const role =
+    (await verifySessionToken((await cookies()).get(ADMIN_COOKIE)?.value)) ??
+    "demo";
+
+  return <AdminShell role={role}>{children}</AdminShell>;
 }

@@ -10,9 +10,11 @@ export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
   const isLogin = pathname === "/admin/login";
-  const hasSession = await verifySessionToken(
-    request.cookies.get(ADMIN_COOKIE)?.value,
-  );
+  // Either role opens the gate; the distinction only matters once something
+  // in here actually mutates state.
+  const hasSession =
+    (await verifySessionToken(request.cookies.get(ADMIN_COOKIE)?.value)) !==
+    null;
 
   if (isLogin) {
     // Already signed in — skip the form.

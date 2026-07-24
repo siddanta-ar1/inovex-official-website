@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { MenuIcon, CloseIcon } from "../../components/icons";
 import { logout } from "../login/actions";
+import type { SessionRole } from "../../lib/admin-session";
 
 const LINKS = [
   { href: "/admin/dashboard", label: "Dashboard Overview" },
@@ -15,7 +16,14 @@ const LINKS = [
   { href: "/admin/settings", label: "System Settings" },
 ];
 
-export function AdminShell({ children }: { children: React.ReactNode }) {
+export function AdminShell({
+  children,
+  role,
+}: {
+  children: React.ReactNode;
+  role: SessionRole;
+}) {
+  const isDemo = role === "demo";
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -101,15 +109,24 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             {LINKS.find((l) => l.href === pathname)?.label ?? "Dashboard"}
           </p>
           <div className="flex items-center gap-4">
+            {isDemo ? (
+              <span className="brutalist-border bg-primary-fixed px-3 py-1 font-code text-xs font-bold uppercase tracking-wider text-on-primary-fixed">
+                Demo session
+              </span>
+            ) : null}
             <div className="flex flex-col text-right">
               <span className="font-code text-sm font-bold text-ink-black">
-                Admin User
+                {isDemo ? "Demo Visitor" : "Admin User"}
               </span>
               <span className="font-code text-xs text-outline">
-                admin@inovex.com
+                {isDemo ? "demo@inovex.com" : "admin@inovex.com"}
               </span>
             </div>
-            <div className="brutalist-border size-10 bg-primary shrink-0" />
+            <div
+              className={`brutalist-border size-10 shrink-0 ${
+                isDemo ? "bg-primary-fixed-dim" : "bg-primary"
+              }`}
+            />
           </div>
         </header>
 
