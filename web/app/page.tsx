@@ -123,7 +123,7 @@ export default function Home() {
                 <p className="text-body-lg text-on-surface-variant max-w-md">Structured mentorship and skill-building programs designed to transition passion into professional tech careers.</p>
               </div>
               <div className="flex justify-end relative z-10">
-                <Link aria-label="Explore Career Development" href="/career" className="w-12 h-12 rounded-full border-2 border-ink-black flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-colors duration-300">
+                <Link aria-label="Explore Career Development" href="/career" className="w-12 h-12 rounded-full border border-card-border flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-colors duration-300">
                   <ArrowOutwardIcon className="size-6" />
                 </Link>
               </div>
@@ -337,7 +337,7 @@ export default function Home() {
         </section>
 
         {/* Partner Showcase — second full-bleed band, warm and light against the dark one. */}
-        <section className="mb-section-gap w-full bg-surface-warm border-y-2 border-ink-black py-16 fade-in-up">
+        <section className="mb-section-gap w-full bg-surface-warm border-y border-card-border py-16 fade-in-up">
           <div className="text-center mb-8">
             <h3 className="font-code text-sm text-tertiary uppercase tracking-widest">Supported By Industry Leaders</h3>
           </div>
@@ -424,11 +424,11 @@ export default function Home() {
 
         {/* Tech Stack & Resources */}
         <section className={`${CONTAINER} fade-in-up anim-delay-200`}>
-          <div className="blueprint-grid brutalist-border relative flex min-h-[300px] flex-col justify-center overflow-hidden rounded-sm bg-surface-blueprint p-6 shadow-[6px_6px_0_0_var(--color-ink-black)] md:p-12">
+          <div className="blueprint-grid brutalist-border relative flex min-h-[300px] flex-col justify-center overflow-hidden rounded-sm bg-surface-blueprint p-6 shadow-[var(--shadow-3)] md:p-12">
             <div className="relative z-10 w-full">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-10 gap-4">
                 <h2 className="font-display text-headline-lg font-bold text-ink-black">Tech Stack &amp; Resources</h2>
-                <span className="font-code text-[11px] text-ink-black bg-paper-white px-3 py-1 border-[1.5px] border-ink-black uppercase tracking-widest">SYS.ENV.ACTIVE</span>
+                <span className="font-code text-[11px] text-ink-black bg-paper-white px-3 py-1 border border-card-border uppercase tracking-widest">SYS.ENV.ACTIVE</span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-0 border-l border-t border-ink-black bg-paper-white w-full">
                 {/* Stack Item 1 */}

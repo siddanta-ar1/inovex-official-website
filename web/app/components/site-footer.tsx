@@ -63,7 +63,7 @@ const FOOTER_COLUMNS = [...NAV_COLUMNS, ...EXTRA_COLUMNS];
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto w-full border-t-2 border-ink-black bg-footer">
+    <footer className="mt-auto w-full border-t border-card-border bg-footer">
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-gutter px-margin-mobile py-section-gap lg:grid-cols-12 md:px-margin-desktop">
         <div className="space-y-4 lg:col-span-3">
           <Image

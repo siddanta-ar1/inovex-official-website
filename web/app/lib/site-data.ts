@@ -506,6 +506,23 @@ export const LEARNING_TRACKS: LearningTrack[] = [
   },
 ];
 
+/*
+ * Records a visitor could act on — apply to a role, click through to a repo,
+ * cite a client metric — are gated on this flag rather than being shown because
+ * they exist in the file. Everything below is currently scaffolding, so it is
+ * all `verified: false` by omission and the sections render an empty state that
+ * says so.
+ *
+ * Set `verified: true` on an entry once it is a real record. Do not flip a
+ * whole array at once: the point is that nobody applies to a job that does not
+ * exist, or follows a link to a repository that was never published.
+ */
+export type Verifiable = { verified?: boolean };
+
+export function onlyVerified<T extends Verifiable>(items: T[]): T[] {
+  return items.filter((item) => item.verified);
+}
+
 export type Workshop = {
   title: string;
   format: string;
@@ -586,7 +603,7 @@ export const AMBASSADOR_BENEFITS: AmbassadorBenefit[] = [
   },
 ];
 
-export type Repo = {
+export type Repo = Verifiable & {
   name: string;
   description: string;
   language: string;
@@ -615,7 +632,7 @@ export const OPEN_SOURCE_REPOS: Repo[] = [
   },
 ];
 
-export type CaseStudy = {
+export type CaseStudy = Verifiable & {
   client: string;
   sector: string;
   challenge: string;
@@ -647,7 +664,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
 ];
 
-export type Opening = {
+export type Opening = Verifiable & {
   role: string;
   team: string;
   type: string;
@@ -692,6 +709,16 @@ export const LIFE_AT_INOVEX: LifeValue[] = [
     body: "Students, interns and senior engineers sit on the same project teams rather than in separate tiers.",
   },
 ];
+
+/*
+ * Pre-addressed enquiries. The site was full of buttons — RSVP Now, Download,
+ * Live Demo — rendered as <button type="button"> with no handler, so pressing
+ * them did nothing at all. Each is now a link, and these build the address so
+ * the subject line arrives filled in.
+ */
+export function enquiryMailto(subject: string): string {
+  return `${CONTACT_MAILTO}?subject=${encodeURIComponent(subject)}`;
+}
 
 /** Initials for avatar fallbacks, e.g. "Dr. Sarah Jenkins" -> "SJ". */
 export function initials(name: string): string {

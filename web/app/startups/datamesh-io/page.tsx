@@ -88,12 +88,11 @@ export default function DataMeshProfilePage() {
               </div>
               {/* Was href="#dashboard" — no such element, so it jumped to the
                 * top of the page. Inert until the real dashboard URL exists. */}
-              <button
+              <a href="/contact"
                 className="brutalist-border brutalist-shadow inline-flex w-fit items-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
-                type="button"
               >
                 Live Dashboard <ExternalLinkIcon className="size-4" />
-              </button>
+              </a>
             </div>
 
             <div className="brutalist-border relative min-h-[280px] overflow-hidden bg-paper-white p-4">
@@ -110,7 +109,7 @@ export default function DataMeshProfilePage() {
           </section>
 
           <section className="mb-gutter">
-            <h2 className="mb-8 border-b-2 border-ink-black pb-4 font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">
+            <h2 className="mb-8 border-b border-card-border pb-4 font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">
               MVP Status &amp; Metrics
             </h2>
 

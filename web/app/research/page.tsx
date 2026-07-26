@@ -2,12 +2,20 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
+import { MailtoForm } from "../components/mailto-form";
 import { PageHeader } from "../components/page-header";
 import { SectionHeading } from "../components/section-heading";
+import { EmptyState } from "../components/empty-state";
 import {
   CASE_STUDIES,
   OPEN_SOURCE_REPOS,
+  enquiryMailto,
+  onlyVerified,
 } from "../lib/site-data";
+
+/* Unverified records are withheld rather than shown — see site-data.ts. */
+const repos = onlyVerified(OPEN_SOURCE_REPOS);
+const caseStudies = onlyVerified(CASE_STUDIES);
 import {
   AnalyticsIcon,
   ArrowRightIcon,
@@ -21,11 +29,13 @@ import {
   SendIcon,
 } from "../components/icons";
 
+import { ogImage } from "../lib/og-image";
+
 export const metadata: Metadata = {
   title: "Research & Startup Hub — Inovex",
   description:
     "Whitepapers, technical research, and the startups incubated within the Inovex ecosystem — bridging academic theory and market-ready innovation.",
-  openGraph: { title: "Research & Startup Hub — Inovex", description: "Whitepapers, technical research, and the startups incubated within the Inovex ecosystem — bridging academic theory and market-ready innovation." },
+  openGraph: { images: [ogImage("Research & Startup Hub", "R&D Lab")], title: "Research & Startup Hub — Inovex", description: "Whitepapers, technical research, and the startups incubated within the Inovex ecosystem — bridging academic theory and market-ready innovation." },
 };
 
 const PAPERS = [
@@ -153,12 +163,14 @@ export default function ResearchPage() {
                     <paper.MetaIcon className="size-4" />
                     <span className="font-code text-xs">{paper.meta}</span>
                   </div>
-                  <button
+                  {/* No file or repo is published for these yet, so the CTA
+                      asks for a copy rather than pretending to serve one. */}
+                  <a
                     className="flex items-center gap-1 font-display text-sm text-primary hover:underline"
-                    type="button"
+                    href={enquiryMailto(`Paper request: ${paper.title}`)}
                   >
-                    {paper.cta} <paper.CtaIcon className="size-4" />
-                  </button>
+                    Request a copy <paper.CtaIcon className="size-4" />
+                  </a>
                 </div>
               </article>
             ))}
@@ -172,8 +184,15 @@ export default function ResearchPage() {
             title="Open Source"
           />
 
+          {repos.length === 0 ? (
+            <EmptyState
+              action={{ label: "See our GitHub", href: "/contact" }}
+              body="Repositories from the lab are published as they are cleared for release. Nothing is listed here until it is actually public."
+              title="Nothing published yet"
+            />
+          ) : (
           <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
-            {OPEN_SOURCE_REPOS.map((repo) => (
+            {repos.map((repo) => (
               <a
                 className="brutalist-border interactive-card group flex h-full flex-col bg-paper-white p-8"
                 href={repo.href}
@@ -201,6 +220,7 @@ export default function ResearchPage() {
               </a>
             ))}
           </div>
+          )}
         </section>
 
         <section className="mb-section-gap-loose scroll-mt-24" id="case-studies">
@@ -210,8 +230,15 @@ export default function ResearchPage() {
             title="Case Studies"
           />
 
+          {caseStudies.length === 0 ? (
+            <EmptyState
+              action={{ label: "Discuss an engagement", href: "/contact" }}
+              body="Client work is only written up here once the client has agreed to it being public, so this section stays empty until then."
+              title="No published write-ups yet"
+            />
+          ) : (
           <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
-            {CASE_STUDIES.map((study) => (
+            {caseStudies.map((study) => (
               <article
                 className="card-quiet flex h-full flex-col rounded-sm bg-paper-white p-8"
                 key={study.client}
@@ -240,6 +267,7 @@ export default function ResearchPage() {
               </article>
             ))}
           </div>
+          )}
         </section>
 
         {/* AI Lab — the standing research group the publications come out of.
@@ -386,8 +414,8 @@ export default function ResearchPage() {
             <p className="mb-8 text-sm text-on-surface-variant">
               We accept rolling applications for early-stage tech ventures.
             </p>
-            {/* Presentational only — no submit handler or endpoint is wired up yet. */}
-            <form className="space-y-6">
+            {/* Composes a mailto from the fields — see mailto-form.tsx. */}
+            <MailtoForm className="space-y-6" subject="Incubator application">
               <div>
                 <label
                   className="mb-1 block font-code text-sm"
@@ -399,6 +427,7 @@ export default function ResearchPage() {
                   className="input-line w-full py-2"
                   id="startup-name"
                   name="startup-name"
+                  required
                   placeholder="e.g. NextGen Compute"
                   type="text"
                 />
@@ -415,6 +444,7 @@ export default function ResearchPage() {
                     className="input-line w-full py-2"
                     id="founder-name"
                     name="founder-name"
+                    required
                     placeholder="Jane Doe"
                     type="text"
                   />
@@ -427,6 +457,7 @@ export default function ResearchPage() {
                     className="input-line w-full py-2"
                     id="email"
                     name="email"
+                    required
                     placeholder="hello@example.com"
                     type="email"
                   />
@@ -441,16 +472,17 @@ export default function ResearchPage() {
                   id="pitch"
                   name="pitch"
                   placeholder="What are you building?"
+                  required
                   rows={2}
                 />
               </div>
               <button
                 className="brutalist-border brutalist-shadow mt-4 flex w-full items-center justify-center gap-2 bg-ink-black py-4 font-display text-button text-paper-white transition-colors hover:bg-on-background"
-                type="button"
+                type="submit"
               >
                 Submit Application <SendIcon className="size-4" />
               </button>
-            </form>
+            </MailtoForm>
           </div>
         </section>
         </div>

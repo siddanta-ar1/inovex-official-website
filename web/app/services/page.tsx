@@ -13,27 +13,53 @@ import {
   CodeIcon,
   DatabaseIcon,
   DocumentIcon,
+  EditIcon,
   GroupsIcon,
   HubIcon,
+  PsychologyIcon,
   SchoolIcon,
   SendIcon,
+  ServerIcon,
+  ShieldIcon,
 } from "../components/icons";
 import {
+  ADDITIONAL_SERVICES,
   CONTACT_EMAIL,
   CONTACT_MAILTO,
   MICRO_DEGREES,
   SERVICES,
+  type Service,
 } from "../lib/site-data";
 
+import { ogImage } from "../lib/og-image";
+
 export const metadata: Metadata = {
-  title: "Services & Micro Degrees — Inovex",
+  title: "Services — Inovex",
   description:
-    "Web and app development, custom management systems, content and video production — plus student training programmes and micro degrees from Inovex.",
-  openGraph: {
-    title: "Services & Micro Degrees — Inovex",
+    "Web and mobile development, cloud and DevOps, cybersecurity, AI solutions and UI/UX design — plus student training programmes and micro degrees from Inovex.",
+  openGraph: { images: [ogImage("Services", "What we build")],
+    title: "Services — Inovex",
     description:
-      "Web and app development, custom management systems, content and video production — plus student training programmes and micro degrees from Inovex.",
+      "Web and mobile development, cloud and DevOps, cybersecurity, AI solutions and UI/UX design — plus student training programmes and micro degrees from Inovex.",
   },
+};
+
+/*
+ * Icon tints, one hue per service, as in the client reference. Light tints
+ * are far too pale to carry a glyph on a dark page, so each flips to a
+ * translucent wash of its own hue with a light glyph.
+ */
+const ICON_TINT: Record<string, string> = {
+  code: "bg-blue-50 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300",
+  chip: "bg-emerald-50 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300",
+  server: "bg-violet-50 text-violet-700 dark:bg-violet-400/15 dark:text-violet-300",
+  shield: "bg-amber-50 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300",
+  psychology: "bg-teal-50 text-teal-700 dark:bg-teal-400/15 dark:text-teal-300",
+  edit: "bg-pink-50 text-pink-700 dark:bg-pink-400/15 dark:text-pink-300",
+  database: "bg-sky-50 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300",
+  document: "bg-indigo-50 text-indigo-700 dark:bg-indigo-400/15 dark:text-indigo-300",
+  analytics: "bg-rose-50 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300",
+  hub: "bg-slate-100 text-slate-700 dark:bg-slate-400/15 dark:text-slate-300",
 };
 
 /* Data carries an icon name so site-data.ts stays free of JSX imports. */
@@ -44,7 +70,73 @@ const SERVICE_ICONS: Record<string, ComponentType<SVGProps<SVGSVGElement>>> = {
   document: DocumentIcon,
   analytics: AnalyticsIcon,
   hub: HubIcon,
+  server: ServerIcon,
+  shield: ShieldIcon,
+  psychology: PsychologyIcon,
+  edit: EditIcon,
 };
+
+/*
+ * Both service rows render the same card, so it lives here rather than being
+ * written twice. `scroll-mt-32` clears the fixed header — without it a
+ * /services#cybersecurity landing puts the heading underneath the nav pill.
+ */
+function ServiceCard({ service }: { service: Service }) {
+  const Icon = SERVICE_ICONS[service.icon] ?? HubIcon;
+
+  return (
+    <article
+      className={`group relative flex min-h-[280px] scroll-mt-32 flex-col justify-between overflow-hidden rounded-sm p-8 ${service.span} ${
+        service.featured
+          ? "card-hero bg-surface-warm md:p-10"
+          : "brutalist-border interactive-card bg-paper-white"
+      }`}
+      id={service.slug}
+    >
+      <div className="relative z-10">
+        <div className="mb-5 flex items-center gap-3">
+          <span
+            className={`icon-tile ${ICON_TINT[service.icon] ?? ICON_TINT.hub}`}
+          >
+            <Icon aria-hidden className="size-6" />
+          </span>
+          <span className="font-code text-xs text-outline">{service.code}</span>
+        </div>
+        <h3
+          className={`mb-3 font-display text-ink-black ${
+            service.featured ? "text-headline-lg" : "text-headline-md"
+          }`}
+        >
+          {service.title}
+        </h3>
+        <p className="max-w-xl text-body-md text-on-surface-variant">
+          {service.body}
+        </p>
+      </div>
+
+      {service.deliverables.length > 0 ? (
+        <ul className="relative z-10 mt-8 flex flex-wrap gap-2">
+          {service.deliverables.map((item) => (
+            <li
+              className="rounded-full border border-outline-variant px-3 py-1 font-code text-[11px] uppercase tracking-wider text-on-surface-variant"
+              key={item}
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <a
+          className="relative z-10 mt-8 inline-flex w-fit items-center gap-2 font-display text-button text-primary hover:underline underline-offset-4"
+          href={CONTACT_MAILTO}
+        >
+          Tell us what you need
+          <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+        </a>
+      )}
+    </article>
+  );
+}
 
 export default function ServicesPage() {
   return (
@@ -79,60 +171,25 @@ export default function ServicesPage() {
                 />
 
                 <div className="grid grid-cols-1 gap-gutter md:grid-cols-2 lg:grid-cols-12">
-                  {SERVICES.map((service) => {
-                    const Icon = SERVICE_ICONS[service.icon] ?? HubIcon;
-                    return (
-                      <article
-                        className={`group relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-sm p-8 ${service.span} ${
-                          service.featured
-                            ? "card-hero bg-surface-warm md:p-10"
-                            : "brutalist-border interactive-card bg-paper-white"
-                        }`}
-                        key={service.code}
-                      >
-                        <Icon
-                          aria-hidden
-                          className="pointer-events-none absolute -right-6 -top-6 size-32 text-ink-black opacity-[0.06] transition-opacity duration-300 group-hover:opacity-[0.12]"
-                        />
-                        <div className="relative z-10">
-                          <span className="mb-4 inline-block bg-ink-black px-2 py-1 font-code text-xs text-paper-white">
-                            {service.code}
-                          </span>
-                          <h3
-                            className={`mb-3 font-display text-ink-black ${
-                              service.featured ? "text-headline-lg" : "text-headline-md"
-                            }`}
-                          >
-                            {service.title}
-                          </h3>
-                          <p className="max-w-xl text-body-md text-on-surface-variant">
-                            {service.body}
-                          </p>
-                        </div>
+                  {SERVICES.map((service) => (
+                    <ServiceCard key={service.code} service={service} />
+                  ))}
+                </div>
+              </section>
 
-                        {service.deliverables.length > 0 ? (
-                          <ul className="relative z-10 mt-8 flex flex-wrap gap-2">
-                            {service.deliverables.map((item) => (
-                              <li
-                                className="rounded-full border border-outline-variant px-3 py-1 font-code text-[11px] uppercase tracking-wider text-on-surface-variant"
-                                key={item}
-                              >
-                                {item}
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <a
-                            className="relative z-10 mt-8 inline-flex w-fit items-center gap-2 font-display text-button text-primary hover:underline underline-offset-4"
-                            href={CONTACT_MAILTO}
-                          >
-                            Tell us what you need
-                            <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
-                          </a>
-                        )}
-                      </article>
-                    );
-                  })}
+              {/* Kept out of the bento above so the six nav-level services read
+                  as the offering, and these as extensions of it. */}
+              <section className="mb-section-gap-loose">
+                <SectionHeading
+                  eyebrow="02 / Also available"
+                  lead="Engagements that do not fit the six above. Same teams, same process."
+                  title="Beyond the Core Six"
+                />
+
+                <div className="grid grid-cols-1 gap-gutter md:grid-cols-2 lg:grid-cols-12">
+                  {ADDITIONAL_SERVICES.map((service) => (
+                    <ServiceCard key={service.code} service={service} />
+                  ))}
                 </div>
               </section>
             </div>
@@ -145,7 +202,7 @@ export default function ServicesPage() {
           <div className="pointer-events-none absolute inset-0 opacity-20 noise-bg" />
           <div className="relative z-10 mx-auto w-full max-w-7xl px-margin-mobile md:px-margin-desktop">
             <SectionHeading
-              eyebrow="02 / For students"
+              eyebrow="03 / For students"
               lead="Client work funds the training. Students are mobilised into real engagements rather than practice exercises, and leave with something shipped."
               title="Training & Mobilisation"
               tone="inverse"
@@ -186,7 +243,7 @@ export default function ServicesPage() {
             {/* Micro degrees */}
             <section className="mb-section-gap">
               <SectionHeading
-                eyebrow="03 / Credentials"
+                eyebrow="04 / Credentials"
                 lead="Short, focused programmes that end in something demonstrable — a shipped project and a certificate, not just attendance."
                 title="Micro Degrees"
               />

@@ -40,7 +40,7 @@ export default function AdminUsersPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left font-code text-sm min-w-[600px]">
               <thead>
-                <tr className="border-b-2 border-ink-black text-outline">
+                <tr className="border-b border-card-border text-outline">
                   <th className="pb-4 font-normal uppercase tracking-wider">ID</th>
                   <th className="pb-4 font-normal uppercase tracking-wider">Name</th>
                   <th className="pb-4 font-normal uppercase tracking-wider">Email</th>

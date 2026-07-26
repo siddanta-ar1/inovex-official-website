@@ -1,27 +1,38 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { FadeIn } from "../components/fade-in";
 import { PageHeader } from "../components/page-header";
+import { SectionHeading } from "../components/section-heading";
+import { ArrowRightIcon, CodeIcon, ExternalLinkIcon } from "../components/icons";
+import { EmptyState } from "../components/empty-state";
+import { ProjectGallery } from "../components/project-gallery";
+import { CASE_STUDIES, OPEN_SOURCE_REPOS, onlyVerified } from "../lib/site-data";
+
+/* Same gate as /research — these render from one source in site-data.ts. */
+const clientProjects = onlyVerified(CASE_STUDIES);
+const repos = onlyVerified(OPEN_SOURCE_REPOS);
+
+import { ogImage } from "../lib/og-image";
 
 export const metadata: Metadata = {
   title: "Projects — Inovex",
   description:
     "A gallery of research tools, open-source work, and incubator startups built inside the Inovex hub.",
-  openGraph: { title: "Projects — Inovex", description: "A gallery of research tools, open-source work, and incubator startups built inside the Inovex hub." },
+  openGraph: { images: [ogImage("Projects", "Build log")], title: "Projects — Inovex", description: "A gallery of research tools, open-source work, and incubator startups built inside the Inovex hub." },
 };
 
 const FILTERS = [
-  { id: "all", label: "All Projects", checked: true },
-  { id: "research", label: "Research", checked: false },
-  { id: "open-source", label: "Open Source", checked: false },
-  { id: "startups", label: "Incubator Startups", checked: false },
+  { id: "all", label: "All Projects" },
+  { id: "research", label: "Research" },
+  { id: "open-source", label: "Open Source" },
+  { id: "startups", label: "Incubator Startups" },
 ];
 
 const PROJECTS = [
   {
+    category: "research",
     tag: "RESEARCH",
     tagClass: "bg-primary text-on-primary",
     title: "NeuralNet Topology Visualizer",
@@ -34,6 +45,7 @@ const PROJECTS = [
     href: "/projects/neuralnet-topology-visualizer",
   },
   {
+    category: "startups",
     tag: "INCUBATOR",
     tagClass: "bg-ink-black text-paper-white",
     title: "EcoChain Metrics",
@@ -65,97 +77,116 @@ export default function ProjectsPage() {
         <FadeIn delay={0.1}>
           <div className="grid-pattern">
           <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
-          <div className="flex flex-col gap-gutter md:flex-row">
-          <aside className="shrink-0 md:w-64">
-            {/* Supporting control surface, not content — quiet tier keeps it
-                from competing with the project cards it filters. */}
-            <div className="card-quiet bg-paper-white p-6">
-              <h2 className="mb-4 font-display text-headline-md text-ink-black">
-                Filter Projects
-              </h2>
-              {/* Presentational only — filtering is not wired up. */}
-              <div className="space-y-3">
-                {FILTERS.map((filter) => (
-                  <label
-                    className="flex cursor-pointer items-center gap-3"
-                    key={filter.id}
-                  >
-                    <input
-                      className="size-4 accent-primary"
-                      defaultChecked={filter.checked}
-                      name="project-filter"
-                      type="radio"
-                    />
-                    <span className="text-body-md text-on-surface-variant">
-                      {filter.label}
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </div>
-          </aside>
+          {/* Commercial delivery. The full write-ups live on /research; this is
+              the index of them, so the two cannot drift apart. */}
+          <section className="mb-section-gap-loose scroll-mt-32" id="client-projects">
+            <SectionHeading
+              eyebrow="01 / Commissioned"
+              lead="Engagements delivered for external clients, by the same teams that teach here."
+              title="Client Projects"
+            />
 
-          <div className="grid grow grid-cols-1 gap-gutter lg:grid-cols-2">
-            {PROJECTS.map((project) => (
-              <article
-                className="brutalist-border interactive-card group flex flex-col bg-paper-white"
-                key={project.title}
-              >
-                <div className="relative aspect-video overflow-hidden border-b-2 border-ink-black">
-                  <Image
-                    alt={`Preview of ${project.title}.`}
-                    className="size-full object-cover colorful-image transition-transform duration-500 group-hover:scale-105"
-                    height={279}
-                    sizes="(min-width: 1024px) 50vw, 100vw"
-                    src={project.image}
-                    width={512}
-                  />
-                  <span
-                    className={`absolute left-0 top-0 px-3 py-1 font-code text-xs ${project.tagClass}`}
-                  >
-                    {project.tag}
-                  </span>
-                </div>
-
-                <div className="flex grow flex-col p-6">
-                  <h3 className="mb-3 font-display text-headline-md text-ink-black">
-                    {project.title}
-                  </h3>
-                  <p className="mb-4 grow text-body-md text-on-surface-variant">
-                    {project.body}
-                  </p>
-
-                  <div className="mb-6 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        className="bg-surface-container px-2 py-1 font-code text-xs text-on-surface"
-                        key={tag}
-                      >
-                        {tag}
-                      </span>
-                    ))}
+            {clientProjects.length === 0 ? (
+              <EmptyState
+                action={{ label: "Discuss an engagement", href: "/contact" }}
+                body="Commissioned work appears here once the client has agreed to it being named. Ask us directly about relevant experience in the meantime."
+                title="No public client work yet"
+              />
+            ) : (
+            <>
+            <ul className="brutalist-border divide-y-2 divide-ink-black bg-paper-white">
+              {clientProjects.map((study) => (
+                <li
+                  className="flex flex-col gap-2 p-6 md:flex-row md:items-center md:justify-between md:gap-6"
+                  key={study.client}
+                >
+                  <div>
+                    <h3 className="font-display text-headline-md text-ink-black">
+                      {study.client}
+                    </h3>
+                    <p className="font-code text-xs uppercase tracking-wider text-outline">
+                      {study.sector}
+                    </p>
                   </div>
+                  <p className="grow text-body-md text-on-surface-variant md:max-w-md">
+                    {study.outcome}
+                  </p>
+                  <span className="shrink-0 font-display text-button text-primary">
+                    {study.metric}
+                  </span>
+                </li>
+              ))}
+            </ul>
 
-                  {project.href ? (
-                    <Link
-                      className={`block rounded-sm px-6 py-3 text-center font-display text-button transition-colors ${project.ctaClass}`}
-                      href={project.href}
-                    >
-                      {project.cta}
-                    </Link>
-                  ) : (
-                    <button
-                      className={`block w-full rounded-sm px-6 py-3 text-center font-display text-button transition-colors ${project.ctaClass}`}
-                      type="button"
-                    >
-                      {project.cta}
-                    </button>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-          </div>
+            <Link
+              className="group mt-6 inline-flex items-center gap-2 font-display text-button text-primary hover:underline underline-offset-4"
+              href="/research#case-studies"
+            >
+              Read the full case studies
+              <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+            </>
+            )}
+          </section>
+
+          {/* Same OPEN_SOURCE_REPOS as /research#open-source — one source in
+              site-data.ts rendered in two contexts, rather than two lists that
+              would eventually disagree. */}
+          <section className="mb-section-gap-loose scroll-mt-32" id="open-source">
+            <SectionHeading
+              eyebrow="02 / Public code"
+              lead="Published under an open licence and free to fork."
+              title="Open Source"
+            />
+
+            {repos.length === 0 ? (
+              <EmptyState
+                action={{ label: "See our GitHub", href: "/contact" }}
+                body="Repositories are listed here once they are actually published under an open licence."
+                title="Nothing published yet"
+              />
+            ) : (
+            <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
+              {repos.map((repo) => (
+                <a
+                  className="brutalist-border interactive-card group flex h-full flex-col bg-paper-white p-8"
+                  href={repo.href}
+                  key={repo.name}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  <CodeIcon aria-hidden className="mb-6 size-8 text-primary" />
+                  <h3 className="mb-3 font-code text-headline-md text-ink-black">
+                    {repo.name}
+                  </h3>
+                  <p className="mb-6 grow text-body-md text-on-surface-variant">
+                    {repo.description}
+                  </p>
+                  <div className="flex items-center justify-between border-t border-outline-variant pt-4">
+                    <span className="font-code text-xs uppercase tracking-wider text-outline">
+                      {repo.language}
+                    </span>
+                    <span className="flex items-center gap-1 font-display text-sm text-primary group-hover:underline">
+                      View repo
+                      <ExternalLinkIcon className="size-4" />
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
+            )}
+          </section>
+
+          <section className="scroll-mt-32" id="portfolio">
+          <SectionHeading
+            eyebrow="03 / Everything"
+            lead="Research tools, incubator startups and internal builds — the full gallery."
+            title="Portfolio"
+          />
+
+          <ProjectGallery filters={FILTERS} projects={PROJECTS} />
+          </section>
           </div>
           </div>
         </FadeIn>

@@ -18,17 +18,19 @@
  */
 @theme {
   /* Core brand */
-  --color-primary: #002a81;
+  --color-primary: #1d4ed8;
   --color-on-primary: #ffffff;
-  --color-primary-container: #003eb3;
-  --color-on-primary-container: #a2b6ff;
+  --color-primary-container: #2563eb;
+  /* Was #a2b6ff, tuned for the old #003eb3 navy. Against the brighter
+   * container blue it measured 2.63:1 — white restores it to 5.17:1. */
+  --color-on-primary-container: #ffffff;
   --color-primary-fixed: #dce1ff;
   --color-primary-fixed-dim: #b5c4ff;
   --color-inverse-primary: #b5c4ff;
   --color-on-primary-fixed: #001552;
   /* Lower-emphasis pair for `primary-fixed` surfaces — 6.95:1 on #dce1ff,
    * 8.82:1 on paper-white, so it stays legible on both. */
-  --color-on-primary-fixed-variant: #003eb3;
+  --color-on-primary-fixed-variant: #1e40af;
 
   /*
    * `ink-black` and `paper-white` are ROLE tokens despite the literal names:
@@ -39,13 +41,13 @@
    * working, since both ends flip together and the card stays a contrast card.
    */
   --color-ink-black: #0a0a0b;
-  --color-paper-white: #fdfdfd;
+  --color-paper-white: #ffffff;
   --color-accent-electric: #0052ff;
 
   /* The page sits one step below the card surface. */
-  --color-page: #f4f4f5;
+  --color-page: #f7f8fa;
   /* Blueprint panel on the home page; was a hardcoded #f0f4f8. */
-  --color-surface-blueprint: #f0f4f8;
+  --color-surface-blueprint: #f8fafc;
 
   /*
    * The footer is an inverted dark block in BOTH themes, so it needs its own
@@ -92,16 +94,16 @@
   --color-surface-warm-deep: #2b1206;
 
   /* Surfaces */
-  --color-background: #faf8ff;
+  --color-background: #ffffff;
   --color-on-background: #1a1b22;
-  --color-surface: #faf8ff;
-  --color-surface-bright: #faf8ff;
+  --color-surface: #ffffff;
+  --color-surface-bright: #ffffff;
   --color-surface-dim: #d9d9e3;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f3f3fd;
-  --color-surface-container: #eeedf7;
-  --color-surface-container-high: #e8e7f1;
-  --color-surface-container-highest: #e2e1ec;
+  --color-surface-container-low: #f9fafb;
+  --color-surface-container: #f3f4f6;
+  --color-surface-container-high: #eceef2;
+  --color-surface-container-highest: #e5e7eb;
   --color-surface-variant: #e2e1ec;
   --color-surface-tint: #2a55c9;
   --color-on-surface: #1a1b22;
@@ -214,11 +216,29 @@
   --spacing-section-gap: 120px;
   --spacing-section-gap-loose: 176px;
 
-  /* Shape — sharp and disciplined, never bubbly */
-  --radius-sm: 0.125rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
+  /*
+   * Shape. Was deliberately sharp (2-12px) for the brutalist look; the client
+   * reference is soft and rounded, so the whole scale steps up. `rounded-sm`
+   * appears ~70 times in markup, so moving the token softens those too.
+   */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+
+  /*
+   * Elevation. Replaces the hard 4px offset shadow. Tuned low and neutral —
+   * the reference separates cards with a hairline and barely-there depth, not
+   * with weight.
+   */
+  --shadow-1: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-2: 0 2px 4px rgb(16 24 40 / 0.05), 0 4px 8px rgb(16 24 40 / 0.06);
+  --shadow-3: 0 2px 6px rgb(16 24 40 / 0.06), 0 8px 20px rgb(16 24 40 / 0.08);
+  --shadow-4: 0 4px 10px rgb(16 24 40 / 0.07), 0 16px 32px rgb(16 24 40 / 0.10);
+
+  /* Hairlines that carry the card edges. */
+  --color-card-border: #e5e7eb;
+  --color-card-border-strong: #d0d5dd;
 }
 
 /*
@@ -227,8 +247,8 @@
  * `rule-line` was a hardcoded ink tint that vanished on a dark page.
  */
 :root {
-  --rule-line: rgb(10 10 11 / 0.05);
-  --tech-line: rgb(0 62 179 / 0.1);
+  --rule-line: rgb(16 24 40 / 0.022);
+  --tech-line: rgb(29 78 216 / 0.05);
   color-scheme: light;
 }
 
@@ -297,13 +317,21 @@
   --color-error-container: #93000a;
   --color-on-error-container: #ffdad6;
 
-  --rule-line: rgb(236 238 247 / 0.07);
+  --rule-line: rgb(236 238 247 / 0.045);
   --tech-line: rgb(181 196 255 / 0.09);
 
   /* Sits below the page rather than above it, so the footer still reads as a
    * distinct block once the page itself is dark. */
   --color-footer: #05050a;
   --color-band-ink: #16161d;
+  /* Depth on dark comes from the surface step and the hairline, not shadow —
+   * a black shadow on a near-black page is simply not visible. */
+  --color-card-border: #2b2b36;
+  --color-card-border-strong: #3d3e4b;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.30);
+  --shadow-2: 0 2px 6px rgb(0 0 0 / 0.36);
+  --shadow-3: 0 6px 16px rgb(0 0 0 / 0.42);
+  --shadow-4: 0 12px 28px rgb(0 0 0 / 0.50);
   --color-hero-base: #0b0b12;
   --color-hero-line: #3f6ad8;
 }
@@ -314,7 +342,7 @@
  * averages mid-grey, so at 0.05 it is invisible against a near-black page.
  */
 .dark .noise-bg {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.10'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
 }
 
 /* The page sits a step below the card surface so cards read as raised. */
@@ -346,31 +374,39 @@ body {
  * Depth comes from tonal layers and hard borders, not Material shadows.
  * The hover offset gives buttons and cards a tactile "press" feel.
  */
+/*
+ * NOTE ON THE NAMES. These five utilities carry the whole site — ~184 call
+ * sites — so the client's move from the brutalist look to a soft, light style
+ * is made by retuning them in place rather than renaming across every page.
+ * The names are now historical: `brutalist-border` is a hairline, not a 2px
+ * ink rule. Same approach as the theme tokens.
+ */
 @utility brutalist-border {
-  border: 2px solid var(--color-ink-black);
+  border: 1px solid var(--color-card-border);
 }
 
 @utility brutalist-shadow {
-  box-shadow: 4px 4px 0 0 var(--color-ink-black);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-1);
   transition:
     box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
     transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 
   &:hover {
-    box-shadow: 6px 6px 0 0 var(--color-ink-black);
-    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-2);
+    transform: translateY(-1px);
   }
 
   &:active {
-    box-shadow: 0px 0px 0 0 var(--color-ink-black);
-    transform: translate(4px, 4px);
+    box-shadow: var(--shadow-1);
+    transform: translateY(0);
   }
 }
 
 
 /* Subtle paper grain — the "workshop/lab" texture from the logo. */
 @utility noise-bg {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.018'/%3E%3C/svg%3E");
 }
 
 /*
@@ -478,23 +514,25 @@ body {
  * won. Use one or the other, never both.
  */
 @utility interactive-card {
-  box-shadow: 4px 4px 0 0 var(--color-ink-black);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
   transition:
-    box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
-    transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
-    border-color 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow 0.25s cubic-bezier(0.25, 0.8, 0.25, 1),
+    transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1),
+    border-color 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
 
   &:hover {
-    transform: translateY(-8px);
-    border-color: var(--color-primary-container);
-    box-shadow: 12px 12px 0 0 var(--color-ink-black);
+    transform: translateY(-3px);
+    border-color: var(--color-card-border-strong);
+    box-shadow: var(--shadow-3);
   }
 
   &:active {
-    transform: translate(4px, 4px);
-    box-shadow: 0 0 0 0 var(--color-ink-black);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-2);
   }
 }
+
 
 /*
  * Card tiers. `brutalist-border` + `interactive-card` was the only card
@@ -508,33 +546,37 @@ body {
  * not add `brutalist-border` alongside them.
  */
 @utility card-hero {
-  border: 3px solid var(--color-ink-black);
-  box-shadow: 10px 10px 0 0 var(--color-ink-black);
+  border: 1px solid var(--color-card-border-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-3);
   transition:
-    box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
-    transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    box-shadow 0.25s cubic-bezier(0.25, 0.8, 0.25, 1),
+    transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
 
   &:hover {
-    transform: translateY(-10px);
-    box-shadow: 18px 18px 0 0 var(--color-ink-black);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-4);
   }
 
   &:active {
-    transform: translate(6px, 6px);
-    box-shadow: 0 0 0 0 var(--color-ink-black);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-2);
   }
 }
+
 
 /* Supporting content: present, but it should recede. No offset shadow at all —
  * that absence is what lets the loud tiers read as loud. */
 @utility card-quiet {
-  border: 1px solid var(--color-outline-variant);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-lg);
   transition:
     border-color 0.3s ease,
     background-color 0.3s ease;
 
   &:hover {
-    border-color: var(--color-ink-black);
+    border-color: var(--color-card-border-strong);
+    box-shadow: var(--shadow-1);
   }
 }
 
@@ -543,7 +585,8 @@ body {
  * so dark cards get their own tier rather than a modifier, keeping the
  * "exactly one tier per element" rule intact. */
 @utility card-quiet-inverse {
-  border: 1px solid color-mix(in srgb, var(--color-paper-white) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-on-dark) 20%, transparent);
+  border-radius: var(--radius-lg);
   transition:
     border-color 0.3s ease,
     background-color 0.3s ease;
@@ -551,6 +594,21 @@ body {
   &:hover {
     border-color: var(--color-paper-white);
   }
+}
+
+/*
+ * Icon tiles, straight from the client reference: a soft tinted square behind
+ * a coloured glyph, one hue per category. Light tints are too pale to carry a
+ * glyph on a dark page, so each flips to a translucent wash of its own hue.
+ */
+@utility icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
 }
 
 @keyframes fadeInUp {
@@ -581,8 +639,8 @@ body {
  * `tech-grid` class applied alongside it. */
 @utility blueprint-grid {
   background-image:
-    linear-gradient(to right, var(--color-outline-variant) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-outline-variant) 1px, transparent 1px);
+    linear-gradient(to right, var(--rule-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule-line) 1px, transparent 1px);
   background-size: 30px 30px;
 }
 

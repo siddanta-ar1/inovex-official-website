@@ -4,13 +4,20 @@ import { SiteHeader } from "../components/site-header";
 import { ClockIcon } from "../components/icons";
 import { FadeIn } from "../components/fade-in";
 import { PageHeader } from "../components/page-header";
-import { EVENTS, eventDateParts, initials } from "../lib/site-data";
+import {
+  EVENTS,
+  enquiryMailto,
+  eventDateParts,
+  initials,
+} from "../lib/site-data";
+
+import { ogImage } from "../lib/og-image";
 
 export const metadata: Metadata = {
   title: "Events & Sessions — Inovex",
   description:
     "Upcoming workshops, townhalls, and showcase events from the Inovex community.",
-  openGraph: { title: "Events & Sessions — Inovex", description: "Upcoming workshops, townhalls, and showcase events from the Inovex community." },
+  openGraph: { images: [ogImage("Events & Sessions", "Calendar")], title: "Events & Sessions — Inovex", description: "Upcoming workshops, townhalls, and showcase events from the Inovex community." },
 };
 
 export default function EventsPage() {
@@ -99,12 +106,11 @@ export default function EventsPage() {
                   </div>
 
                   <div className="flex shrink-0 flex-col justify-end">
-                    <button
+                    <a href={enquiryMailto(`${event.cta}: ${event.title}`)}
                       className="brutalist-shadow whitespace-nowrap rounded-sm bg-primary px-6 py-3 font-display text-button text-on-primary"
-                      type="button"
                     >
                       {event.cta}
-                    </button>
+                    </a>
                   </div>
                 </div>
               </article>

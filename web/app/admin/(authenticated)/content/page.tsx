@@ -24,7 +24,7 @@ export default function AdminContentPage() {
     <FadeIn delay={0.1} className="flex-grow w-full">
       <main className="flex w-full flex-col gap-12 px-4 py-8 md:px-8" id="main">
       {/* Page Header & Actions */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b-2 border-ink-black pb-6">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-card-border pb-6">
         <div>
           <span className="font-code text-label-code text-primary mb-2 block uppercase tracking-wider">
             Lab Administration
@@ -49,7 +49,7 @@ export default function AdminContentPage() {
       </div>
 
       {/* Utility Bar: Search & Filters */}
-      <div className="flex flex-col md:flex-row gap-4 items-center bg-paper-white p-4 border-2 border-ink-black rounded-sm brutalist-shadow">
+      <div className="flex flex-col md:flex-row gap-4 items-center bg-paper-white p-4 border border-card-border rounded-sm brutalist-shadow">
         {/* Search Input */}
         <div className="relative w-full md:flex-1">
           <SearchIcon className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-outline" />
@@ -83,7 +83,7 @@ export default function AdminContentPage() {
           <h2 className="font-display text-headline-md flex items-center gap-2 text-ink-black">
             <DocumentIcon className="size-6" /> Recent Publications
           </h2>
-          <div className="bg-paper-white border-2 border-ink-black rounded-sm overflow-hidden flex flex-col brutalist-shadow">
+          <div className="bg-paper-white border border-card-border rounded-sm overflow-hidden flex flex-col brutalist-shadow">
             {/* List Item 1 */}
             <div className="group flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 border-b-2 border-outline-variant hover:bg-surface-container-lowest transition-colors relative">
               <div className="flex-1 pr-4">
@@ -180,7 +180,7 @@ export default function AdminContentPage() {
         {/* Secondary Content Area: Upcoming Events & Stats */}
         <div className="md:col-span-4 flex flex-col gap-8">
           {/* Events Widget */}
-          <div className="bg-paper-white border-2 border-ink-black p-6 rounded-sm relative overflow-hidden brutalist-shadow">
+          <div className="bg-paper-white border border-card-border p-6 rounded-sm relative overflow-hidden brutalist-shadow">
             {/* Subtle background element */}
             <div className="absolute -right-10 -top-10 opacity-[0.03] pointer-events-none">
               <CalendarIcon className="size-[160px]" />
@@ -230,14 +230,14 @@ export default function AdminContentPage() {
 
           {/* Quick Stats Widget */}
           <div className="grid grid-cols-2 gap-4">
-            <div className="bg-ink-black text-paper-white p-5 rounded-sm border-2 border-ink-black brutalist-shadow flex flex-col justify-between">
+            <div className="bg-ink-black text-paper-white p-5 rounded-sm border border-card-border brutalist-shadow flex flex-col justify-between">
               <FolderIcon className="mb-4 size-6 text-primary-fixed" />
               <div>
                 <div className="font-display text-[32px] font-bold leading-none mb-1">142</div>
                 <div className="font-code text-[12px] text-outline-variant uppercase">Active Repos</div>
               </div>
             </div>
-            <div className="bg-primary text-paper-white p-5 rounded-sm border-2 border-ink-black brutalist-shadow flex flex-col justify-between">
+            <div className="bg-primary text-paper-white p-5 rounded-sm border border-card-border brutalist-shadow flex flex-col justify-between">
               <GroupsIcon className="mb-4 size-6 text-primary-fixed" />
               <div>
                 <div className="font-display text-[32px] font-bold leading-none mb-1">89</div>

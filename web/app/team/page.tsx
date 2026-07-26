@@ -98,7 +98,7 @@ export default function TeamPage() {
                 className="brutalist-border interactive-card group flex flex-col bg-paper-white"
                 key={person.name}
               >
-                <div className="relative aspect-square overflow-hidden border-b-2 border-ink-black">
+                <div className="relative aspect-square overflow-hidden border-b border-card-border">
                   {person.image ? (
                     <Image
                       alt={`Portrait of ${person.name}.`}

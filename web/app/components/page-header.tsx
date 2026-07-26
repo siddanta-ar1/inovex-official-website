@@ -32,7 +32,7 @@ const TONE: Record<PageHeaderTone, {
   lead: string;
 }> = {
   paper: {
-    band: "bg-background grid-pattern border-b-2 border-ink-black",
+    band: "bg-background grid-pattern border-b border-card-border",
     eyebrow: "border-ink-black bg-ink-black text-paper-white",
     title: "text-ink-black",
     lead: "text-on-surface-variant",
@@ -46,7 +46,7 @@ const TONE: Record<PageHeaderTone, {
     lead: "text-on-dark-variant",
   },
   warm: {
-    band: "bg-surface-warm border-b-2 border-ink-black",
+    band: "bg-surface-warm border-b border-card-border",
     eyebrow: "border-tertiary bg-tertiary text-on-tertiary",
     title: "text-ink-black",
     lead: "text-on-surface-variant",

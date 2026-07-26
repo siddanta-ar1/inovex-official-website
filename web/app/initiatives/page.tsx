@@ -104,7 +104,7 @@ export default function InitiativesPage() {
               </div>
               <div className="z-10 mt-8 flex items-center justify-between">
                 <a
-                  className="border-2 border-ink-black bg-transparent px-6 py-2 font-code text-label-code uppercase text-ink-black transition-colors hover:bg-ink-black hover:text-paper-white"
+                  className="border border-card-border bg-transparent px-6 py-2 font-code text-label-code uppercase text-ink-black transition-colors hover:bg-ink-black hover:text-paper-white"
                   href="#learning-tracks"
                 >
                   View Syllabus
@@ -240,7 +240,7 @@ export default function InitiativesPage() {
                         <li className="flex gap-4" key={step.title}>
                           <span
                             aria-hidden
-                            className="flex size-8 shrink-0 items-center justify-center rounded-full border-2 border-ink-black font-code text-xs text-ink-black"
+                            className="flex size-8 shrink-0 items-center justify-center rounded-full border border-card-border font-code text-xs text-ink-black"
                           >
                             {index + 1}
                           </span>
@@ -275,7 +275,7 @@ export default function InitiativesPage() {
 
         {/* Workshops */}
         <section
-          className="scroll-mt-24 border-y-2 border-ink-black bg-surface-warm"
+          className="scroll-mt-24 border-y border-card-border bg-surface-warm"
           id="workshops"
         >
           <div className="mx-auto max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
@@ -393,7 +393,7 @@ export default function InitiativesPage() {
 
         {/* Community lives at its own route; this is the entry point to it from
             the Initiatives branch of the nav. */}
-        <section className="border-t-2 border-ink-black bg-surface-container">
+        <section className="border-t border-card-border bg-surface-container">
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-margin-mobile py-16 md:flex-row md:items-center md:px-margin-desktop">
             <div>
               <h2 className="mb-2 font-display text-headline-lg text-ink-black">

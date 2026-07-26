@@ -81,7 +81,7 @@ function DesktopNavItem({
         * touching the trigger, so the pointer can cross the visual gap without
         * passing over dead space and collapsing the menu. */}
       <div className="invisible absolute left-0 top-full z-50 pt-3 opacity-0 transition-[opacity,visibility] duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-        <ul className="w-64 rounded-xl border-2 border-ink-black bg-surface p-2 shadow-[4px_4px_0_0_var(--color-ink-black)]">
+        <ul className="w-64 rounded-xl border border-card-border bg-surface p-2 shadow-[var(--shadow-2)]">
           {item.children.map((child) => (
             <li key={child.href}>
               <Link
@@ -167,8 +167,8 @@ export function SiteHeader() {
       <header className="fixed top-4 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
         {/* The tree is seven top-level items, so the inline nav now appears at
           * lg rather than md — at md it wrapped into the logo. */}
-        <nav className="pointer-events-auto flex w-full max-w-6xl items-center justify-between rounded-full border-2 border-ink-black bg-surface/80 px-6 py-3 shadow-[4px_4px_0_0_var(--color-ink-black)] backdrop-blur-lg transition-all duration-300 md:px-8 md:py-4">
-          <Link aria-label="Inovex — home" className="flex items-center gap-3" href="/">
+        <nav className="pointer-events-auto flex w-full max-w-7xl items-center justify-between gap-4 rounded-full border border-card-border bg-surface/80 px-6 py-3 shadow-[var(--shadow-2)] backdrop-blur-lg transition-all duration-300 md:px-8 md:py-4">
+          <Link aria-label="Inovex — home" className="flex shrink-0 items-center gap-3" href="/">
             {/* Two files rather than a CSS filter: the mark is a hand-drawn
               * brushstroke and inverting it with `filter` muddies the edges.
               * Both are emitted and one is hidden, so the swap happens with
@@ -219,11 +219,11 @@ export function SiteHeader() {
 
           {/* The CTA is the first thing to go when space runs out: it duplicates
             * Initiatives > Community, which is in the nav proper. */}
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden shrink-0 items-center gap-3 lg:flex">
             <ThemeToggle />
             <Link
               href="/community"
-              className="brutalist-shadow shimmer-btn hidden overflow-hidden rounded-full bg-primary px-5 py-3 font-display text-button text-on-primary xl:block"
+              className="brutalist-shadow shimmer-btn hidden overflow-hidden whitespace-nowrap rounded-full bg-primary px-5 py-3 font-display text-button text-on-primary xl:block"
             >
               Join Community
             </Link>
@@ -245,7 +245,7 @@ export function SiteHeader() {
 
           {isMobileMenuOpen && (
             <div
-              className="pointer-events-auto absolute left-4 right-4 top-24 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-xl border-2 border-ink-black bg-surface p-6 shadow-[4px_4px_0_0_var(--color-ink-black)] lg:hidden"
+              className="pointer-events-auto absolute left-4 right-4 top-24 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-xl border border-card-border bg-surface p-6 shadow-[var(--shadow-2)] lg:hidden"
               id="site-nav-panel"
               ref={panelRef}
             >
