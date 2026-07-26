@@ -7,6 +7,7 @@ import { AnimatedCounter } from "./components/animated-counter";
 import { InfiniteMarquee } from "./components/infinite-marquee";
 import { InteractiveCard } from "./components/interactive-card";
 import { HeroHeadline } from "./components/hero-headline";
+import { SectionHeading } from "./components/section-heading";
 import {
   ArrowOutwardIcon,
   ArrowRightIcon,
@@ -33,6 +34,14 @@ import {
 
 /* Written out rather than interpolated so the class names stay greppable. */
 const STAGGER = ["anim-delay-100", "anim-delay-200", "anim-delay-300"];
+
+/*
+ * `main` is full-width now so a section can carry edge-to-edge colour; the
+ * measure lives here instead and each contained section opts into it. Every
+ * section used to sit inside one `max-w-7xl` wrapper, which meant the page had
+ * the same silhouette from header to footer no matter what the content was.
+ */
+const CONTAINER = "mx-auto w-full max-w-7xl px-margin-mobile md:px-margin-desktop";
 
 export default function Home() {
   return (
@@ -89,44 +98,46 @@ export default function Home() {
         </div>
       </section>
 
-      <main id="main" className="flex-grow w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop pb-section-gap">
+      <main id="main" className="flex-grow w-full pb-section-gap">
         {/* Core Initiatives (Bento Grid) */}
-        <section className="mb-section-gap">
-          <div className="flex items-center justify-between mb-12 fade-in-up">
-            <h2 className="font-display text-headline-lg text-ink-black">Core Initiatives</h2>
-            <div className="w-24 h-1 bg-ink-black hidden md:block"></div>
-          </div>
+        <section className={`${CONTAINER} mb-section-gap-tight`}>
+          <SectionHeading
+            className="fade-in-up"
+            eyebrow="01 / What we run"
+            lead="Three programmes, one pipeline — from first commit to first round of funding."
+            title="Core Initiatives"
+          />
           <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter">
-            {/* Career */}
-            <div className="md:col-span-8 min-h-[300px] md:min-h-[350px] bg-paper-white brutalist-border p-8 relative group overflow-hidden flex flex-col justify-between interactive-card fade-in-up anim-delay-100 rounded-sm">
+            {/* Career — the loud one. Only card on the page at hero tier. */}
+            <div className="md:col-span-8 min-h-[300px] md:min-h-[420px] bg-paper-white p-8 md:p-12 relative group overflow-hidden flex flex-col justify-between card-hero fade-in-up anim-delay-100 rounded-sm">
               <div className="absolute -right-12 -top-12 opacity-5 group-hover:opacity-10 transition-opacity duration-300 group-hover:rotate-12 group-hover:scale-110">
                 <WorkIcon className="size-[200px]" />
               </div>
               <div className="relative z-10">
                 <span className="bg-primary-container text-on-primary-container font-code text-xs px-2 py-1 rounded-sm mb-4 inline-block">PATHWAYS</span>
-                <h3 className="font-display text-headline-md text-ink-black mb-2">Career Development</h3>
-                <p className="text-body-md text-on-surface-variant max-w-md">Structured mentorship and skill-building programs designed to transition passion into professional tech careers.</p>
+                <h3 className="font-display text-headline-lg text-ink-black mb-3">Career Development</h3>
+                <p className="text-body-lg text-on-surface-variant max-w-md">Structured mentorship and skill-building programs designed to transition passion into professional tech careers.</p>
               </div>
               <div className="flex justify-end relative z-10">
-                <Link aria-label="Explore Career Development" href="/career" className="w-10 h-10 rounded-full border border-ink-black flex items-center justify-center group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-colors duration-300">
+                <Link aria-label="Explore Career Development" href="/career" className="w-12 h-12 rounded-full border-2 border-ink-black flex items-center justify-center group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-colors duration-300">
                   <ArrowOutwardIcon className="size-6" />
                 </Link>
               </div>
             </div>
             {/* Research */}
-            <div className="md:col-span-4 min-h-[300px] md:min-h-[350px] bg-ink-black text-paper-white brutalist-border p-8 relative group flex flex-col justify-between interactive-card fade-in-up anim-delay-200 rounded-sm">
+            <div className="md:col-span-4 min-h-[300px] md:min-h-[420px] bg-ink-black text-paper-white brutalist-border p-8 relative group flex flex-col justify-between interactive-card fade-in-up anim-delay-200 rounded-sm">
               <div>
                 <span className="bg-tertiary text-on-tertiary font-code text-xs px-2 py-1 rounded-sm mb-4 inline-block">LAB_01</span>
                 <h3 className="font-display text-headline-md text-paper-white mb-2">Research</h3>
                 <p className="text-body-md text-outline-variant">Student-led deep dives into emerging technologies.</p>
               </div>
               <div className="flex justify-between items-end">
-                <ScienceIcon className="size-9 text-primary transition-transform group-hover:scale-110" />
-                <Link className="font-code text-sm hover:text-primary transition-colors hover:underline underline-offset-4" href="/research">Read Papers</Link>
+                <ScienceIcon className="size-9 text-primary-fixed-dim transition-transform group-hover:scale-110" />
+                <Link className="font-code text-sm hover:text-tertiary-fixed transition-colors hover:underline underline-offset-4" href="/research">Read Papers</Link>
               </div>
             </div>
             {/* Startups */}
-            <div className="md:col-span-12 min-h-[250px] md:min-h-[300px] bg-primary text-on-primary brutalist-border p-8 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-8 interactive-card fade-in-up anim-delay-300 rounded-sm">
+            <div className="md:col-span-12 min-h-[250px] md:min-h-[300px] bg-primary text-on-primary brutalist-border p-8 md:p-12 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-8 interactive-card fade-in-up anim-delay-300 rounded-sm">
               <div className="absolute inset-0 noise-bg opacity-20 pointer-events-none group-hover:opacity-30 transition-opacity"></div>
               <div className="relative z-10 max-w-2xl">
                 <span className="bg-white/20 text-white font-code text-xs px-2 py-1 rounded-sm mb-4 inline-block backdrop-blur-sm">INCUBATOR</span>
@@ -150,19 +161,21 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Research Highlights */}
-        <section className="mb-section-gap">
-          <div className="flex items-center justify-between mb-12 fade-in-up">
-            <h2 className="font-display text-headline-lg text-ink-black">Research Highlights</h2>
-            <div className="w-24 h-1 bg-ink-black hidden md:block"></div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter">
-            <InteractiveCard className="bg-ink-black text-paper-white brutalist-border p-8 group fade-in-up anim-delay-100 rounded-sm">
+        {/* Research Highlights — asymmetric 7/5 so the pair isn't two equal boxes. */}
+        <section className={`${CONTAINER} mb-section-gap-loose`}>
+          <SectionHeading
+            action={{ label: "All papers", href: "/research" }}
+            className="fade-in-up"
+            eyebrow="02 / From the lab"
+            title="Research Highlights"
+          />
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+            <InteractiveCard className="md:col-span-7 bg-ink-black text-paper-white brutalist-border p-8 md:p-12 group fade-in-up anim-delay-100 rounded-sm">
               <div className="flex justify-between items-start mb-12 relative z-10">
                 <span className="bg-primary-fixed text-on-primary-fixed-variant font-code text-[10px] tracking-wider px-3 py-1 rounded-sm">WHITE_PAPER</span>
                 <span className="font-code text-xs text-outline-variant">2024.03.15</span>
               </div>
-              <h3 className="font-display text-[28px] leading-tight text-paper-white mb-6 relative z-10">Quantum Neural Networks: A Hybrid Approach</h3>
+              <h3 className="font-display text-headline-lg leading-tight text-paper-white mb-6 relative z-10">Quantum Neural Networks: A Hybrid Approach</h3>
               <div className="flex gap-2 mb-16 relative z-10">
                 <span className="border border-outline-variant/30 text-outline-variant font-code text-[10px] px-3 py-1 rounded-full uppercase">Quantum</span>
                 <span className="border border-outline-variant/30 text-outline-variant font-code text-[10px] px-3 py-1 rounded-full uppercase">AI</span>
@@ -176,18 +189,18 @@ export default function Home() {
                 </button>
               </div>
             </InteractiveCard>
-            <InteractiveCard className="bg-paper-white text-ink-black brutalist-border p-8 group fade-in-up anim-delay-200 rounded-sm">
+            <InteractiveCard className="md:col-span-5 bg-surface-warm text-ink-black brutalist-border p-8 group fade-in-up anim-delay-200 rounded-sm">
               <div className="flex justify-between items-start mb-12 relative z-10">
-                <span className="bg-primary-fixed text-on-primary-fixed-variant font-code text-[10px] tracking-wider px-3 py-1 rounded-sm">FRAMEWORK</span>
-                <span className="font-code text-xs text-secondary">2024.02.28</span>
+                <span className="bg-tertiary text-on-tertiary font-code text-[10px] tracking-wider px-3 py-1 rounded-sm">FRAMEWORK</span>
+                <span className="font-code text-xs text-outline">2024.02.28</span>
               </div>
-              <h3 className="font-display text-[28px] leading-tight text-ink-black mb-6 relative z-10">Ethical AI Frameworks in Edge Computing</h3>
+              <h3 className="font-display text-headline-md leading-tight text-ink-black mb-6 relative z-10">Ethical AI Frameworks in Edge Computing</h3>
               <div className="flex gap-2 mb-16 relative z-10">
-                <span className="border border-ink-black/20 text-secondary font-code text-[10px] px-3 py-1 rounded-full uppercase">Ethics</span>
-                <span className="border border-ink-black/20 text-secondary font-code text-[10px] px-3 py-1 rounded-full uppercase">Edge</span>
+                <span className="border border-ink-black/20 text-on-surface-variant font-code text-[10px] px-3 py-1 rounded-full uppercase">Ethics</span>
+                <span className="border border-ink-black/20 text-on-surface-variant font-code text-[10px] px-3 py-1 rounded-full uppercase">Edge</span>
               </div>
               <div className="flex justify-between items-end relative z-10">
-                <div className="text-sm font-code text-secondary">
+                <div className="text-sm font-code text-on-surface-variant">
                   <QuoteIcon className="mr-1 inline size-4 align-middle" /> 89 Citations
                 </div>
                 <button aria-label="Download “Ethical AI Frameworks in Edge Computing”" className="w-10 h-10 rounded-lg border border-ink-black flex items-center justify-center hover:bg-black hover:text-white transition-colors duration-300" type="button">
@@ -198,47 +211,56 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Community Impact Stats */}
-        <section className="mb-section-gap w-full">
-          <div className="bg-primary text-on-primary brutalist-border brutalist-shadow relative overflow-hidden p-12 lg:p-24 tech-grid fade-in-up rounded-sm">
-            <div className="absolute inset-0 opacity-20 pointer-events-none noise-bg"></div>
-            <div className="relative z-10">
-              <h2 className="font-display text-headline-md md:text-headline-lg text-center mb-16 text-paper-white">Global Impact</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-                {IMPACT_STATS.map((stat) => (
-                  <div className="space-y-4" key={stat.label}>
-                    <div className="font-display text-[80px] leading-none font-bold text-white tracking-tighter">
-                      <AnimatedCounter value={stat.value} />
-                      <span className="text-primary-fixed-dim">{stat.suffix}</span>
-                    </div>
-                    <div className="font-code text-sm text-primary-fixed-dim tracking-widest uppercase">
-                      {stat.label}
-                    </div>
+        {/*
+          Global Impact — the page's one edge-to-edge moment. Was a contained
+          navy box that looked like every other card; as a full-bleed dark band
+          with warm figures it becomes the visual anchor the page was missing.
+        */}
+        <section className="mb-section-gap-loose w-full bg-surface-warm-deep text-paper-white relative overflow-hidden py-24 md:py-32 tech-grid">
+          <div className="absolute inset-0 opacity-20 pointer-events-none noise-bg"></div>
+          <div className={`${CONTAINER} relative z-10`}>
+            <SectionHeading
+              className="fade-in-up"
+              eyebrow="03 / By the numbers"
+              title="Global Impact"
+              tone="inverse"
+            />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 border-t border-tertiary-fixed/20 pt-16">
+              {IMPACT_STATS.map((stat) => (
+                <div className="space-y-4" key={stat.label}>
+                  <div className="font-display text-[80px] leading-none font-bold text-paper-white tracking-tighter">
+                    <AnimatedCounter value={stat.value} />
+                    <span className="text-tertiary-fixed">{stat.suffix}</span>
                   </div>
-                ))}
-              </div>
+                  <div className="font-code text-sm text-tertiary-fixed tracking-widest uppercase">
+                    {stat.label}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
         {/* Upcoming Events */}
-        <section className="mb-section-gap">
-          <div className="flex items-center justify-between mb-12 fade-in-up">
-            <h2 className="font-display text-headline-lg text-ink-black">Upcoming Events</h2>
-            <Link className="font-code text-sm text-primary hover:underline underline-offset-4 hidden md:block" href="/events">VIEW_ALL_EVENTS</Link>
-          </div>
+        <section className={`${CONTAINER} mb-section-gap-tight`}>
+          <SectionHeading
+            action={{ label: "View all events", href: "/events" }}
+            className="fade-in-up"
+            eyebrow="04 / What's next"
+            title="Upcoming Events"
+          />
           <div className="space-y-4">
             {/* First three from the shared list, so this can't drift from /events. */}
             {EVENTS.slice(0, 3).map((event, index) => {
               const date = eventDateParts(event.date);
               return (
                 <div
-                  className={`bg-paper-white brutalist-border p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 interactive-card fade-in-up rounded-sm ${STAGGER[index] ?? ""}`}
+                  className={`bg-paper-white card-quiet p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 fade-in-up rounded-sm ${STAGGER[index] ?? ""}`}
                   key={event.date}
                 >
                   <div className="flex items-center gap-6">
                     <time
-                      className="bg-ink-black text-paper-white p-4 text-center min-w-[80px] brutalist-border rounded-sm block"
+                      className="bg-ink-black text-paper-white p-4 text-center min-w-[80px] rounded-sm block"
                       dateTime={date.iso}
                     >
                       <span className="font-code text-xs block">{date.month}</span>
@@ -250,7 +272,7 @@ export default function Home() {
                       <h3 className="font-display text-headline-md text-ink-black">
                         {event.title}
                       </h3>
-                      <p className="text-body-md text-secondary mt-1 flex flex-wrap items-center gap-2">
+                      <p className="text-body-md text-on-surface-variant mt-1 flex flex-wrap items-center gap-2">
                         {event.time ? (
                           <>
                             <ClockIcon className="size-4" /> {event.time}
@@ -272,10 +294,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Partner Showcase */}
-        <section className="mb-section-gap fade-in-up">
+        {/* Partner Showcase — second full-bleed band, warm and light against the dark one. */}
+        <section className="mb-section-gap w-full bg-surface-warm border-y-2 border-ink-black py-16 fade-in-up">
           <div className="text-center mb-8">
-            <h3 className="font-code text-sm text-secondary uppercase tracking-widest">Supported By Industry Leaders</h3>
+            <h3 className="font-code text-sm text-tertiary uppercase tracking-widest">Supported By Industry Leaders</h3>
           </div>
           <div className="opacity-70 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-700 w-full overflow-hidden">
             <InfiniteMarquee speed={25}>
@@ -290,31 +312,28 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Voices of Innovation */}
-        <section className="mb-section-gap fade-in-up anim-delay-100">
-          <div className="flex items-center justify-between mb-12">
-            <h2 className="font-display text-headline-lg text-ink-black">Voices of Innovation</h2>
-            <div className="w-24 h-1 bg-ink-black hidden md:block"></div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+        {/* Voices — narrow editorial measure, quiet cards. A deliberate lull. */}
+        <section className="mb-section-gap mx-auto w-full max-w-5xl px-margin-mobile md:px-margin-desktop fade-in-up anim-delay-100">
+          <SectionHeading eyebrow="05 / In their words" title="Voices of Innovation" />
+          <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
             {/* Testimonial 1 */}
-            <div className="bg-paper-white brutalist-border p-8 relative group interactive-card rounded-sm">
+            <div className="bg-paper-white card-quiet p-8 relative group rounded-sm">
               <QuoteIcon className="absolute right-6 top-6 size-12 text-primary/20" />
-              <p className="text-body-lg text-ink-black mb-8 relative z-10">&quot;Inovex provided the exact ecosystem I needed to scale my MVP. The mentorship was invaluable, and the community is unmatched.&quot;</p>
+              <p className="text-body-md text-ink-black mb-8 relative z-10">&quot;Inovex provided the exact ecosystem I needed to scale my MVP. The mentorship was invaluable, and the community is unmatched.&quot;</p>
               <div className="flex items-center gap-4 relative z-10">
                 <div className="w-12 h-12 bg-ink-black text-paper-white rounded-full flex items-center justify-center font-display font-bold">SJ</div>
                 <div>
                   <h4 className="font-display text-button text-ink-black">Sarah Jenkins</h4>
-                  <p className="font-code text-xs text-secondary">Startup Founder</p>
+                  <p className="font-code text-xs text-outline">Startup Founder</p>
                 </div>
               </div>
             </div>
             {/* Testimonial 2 */}
-            <div className="bg-ink-black text-paper-white brutalist-border p-8 relative group interactive-card rounded-sm">
+            <div className="bg-ink-black text-paper-white card-quiet-inverse p-8 relative group rounded-sm">
               <QuoteIcon className="absolute right-6 top-6 size-12 text-white/10" />
-              <p className="text-body-lg text-paper-white mb-8 relative z-10">&quot;The research lab gave me access to quantum computing resources that completely transformed my thesis on neural networks.&quot;</p>
+              <p className="text-body-md text-paper-white mb-8 relative z-10">&quot;The research lab gave me access to quantum computing resources that completely transformed my thesis on neural networks.&quot;</p>
               <div className="flex items-center gap-4 relative z-10">
-                <div className="w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center font-display font-bold">MK</div>
+                <div className="w-12 h-12 bg-tertiary text-on-tertiary rounded-full flex items-center justify-center font-display font-bold">MK</div>
                 <div>
                   <h4 className="font-display text-button text-paper-white">Michael Kim</h4>
                   <p className="font-code text-xs text-outline-variant">Research Student</p>
@@ -322,14 +341,14 @@ export default function Home() {
               </div>
             </div>
             {/* Testimonial 3 */}
-            <div className="bg-paper-white brutalist-border p-8 relative group interactive-card rounded-sm">
+            <div className="bg-paper-white card-quiet p-8 relative group rounded-sm">
               <QuoteIcon className="absolute right-6 top-6 size-12 text-primary/20" />
-              <p className="text-body-lg text-ink-black mb-8 relative z-10">&quot;Mentoring at Inovex is incredibly rewarding. The level of talent and drive in these young developers is truly inspiring.&quot;</p>
+              <p className="text-body-md text-ink-black mb-8 relative z-10">&quot;Mentoring at Inovex is incredibly rewarding. The level of talent and drive in these young developers is truly inspiring.&quot;</p>
               <div className="flex items-center gap-4 relative z-10">
                 <div className="w-12 h-12 bg-ink-black text-paper-white rounded-full flex items-center justify-center font-display font-bold">DR</div>
                 <div>
                   <h4 className="font-display text-button text-ink-black">Dr. Alex Rivera</h4>
-                  <p className="font-code text-xs text-secondary">Industry Mentor</p>
+                  <p className="font-code text-xs text-outline">Industry Mentor</p>
                 </div>
               </div>
             </div>
@@ -337,46 +356,46 @@ export default function Home() {
         </section>
 
         {/* Tech Stack & Resources */}
-        <section className="mb-section-gap fade-in-up anim-delay-200">
+        <section className={`${CONTAINER} fade-in-up anim-delay-200`}>
           <div className="blueprint-grid brutalist-border relative flex min-h-[300px] flex-col justify-center overflow-hidden rounded-sm bg-[#f0f4f8] p-6 shadow-[6px_6px_0_0_var(--color-ink-black)] md:p-12">
             <div className="relative z-10 w-full">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-10 gap-4">
-                <h2 className="font-display text-[32px] font-bold text-ink-black">Tech Stack &amp; Resources</h2>
+                <h2 className="font-display text-headline-lg font-bold text-ink-black">Tech Stack &amp; Resources</h2>
                 <span className="font-code text-[11px] text-ink-black bg-white px-3 py-1 border-[1.5px] border-ink-black uppercase tracking-widest">SYS.ENV.ACTIVE</span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-0 border-l border-t border-ink-black bg-white w-full">
                 {/* Stack Item 1 */}
-                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-container-lowest transition-colors aspect-[4/3]">
+                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
                   <CodeIcon className="mb-3 size-9 text-ink-black" />
                   <h4 className="font-code text-[14px] font-bold text-ink-black">Python</h4>
                   <p className="font-code text-[9px] text-outline mt-1 uppercase tracking-wider">CORE</p>
                 </div>
                 {/* Stack Item 2 */}
-                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-container-lowest transition-colors aspect-[4/3]">
+                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
                   <ChipIcon className="mb-3 size-9 text-ink-black" />
                   <h4 className="font-code text-[14px] font-bold text-ink-black">PyTorch</h4>
                   <p className="font-code text-[9px] text-outline mt-1 uppercase tracking-wider">ML/AI</p>
                 </div>
                 {/* Stack Item 3 */}
-                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-container-lowest transition-colors aspect-[4/3]">
+                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
                   <CubeIcon className="mb-3 size-9 text-ink-black" />
                   <h4 className="font-code text-[14px] font-bold text-ink-black">WebGL</h4>
                   <p className="font-code text-[9px] text-outline mt-1 uppercase tracking-wider">GRAPHICS</p>
                 </div>
                 {/* Stack Item 4 */}
-                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-container-lowest transition-colors aspect-[4/3]">
+                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
                   <ServerIcon className="mb-3 size-9 text-ink-black" />
                   <h4 className="font-code text-[14px] font-bold text-ink-black">Docker</h4>
                   <p className="font-code text-[9px] text-outline mt-1 uppercase tracking-wider">DEVOPS</p>
                 </div>
                 {/* Stack Item 5 */}
-                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-container-lowest transition-colors aspect-[4/3]">
+                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
                   <DatabaseIcon className="mb-3 size-9 text-ink-black" />
                   <h4 className="font-code text-[14px] font-bold text-ink-black">PostgreSQL</h4>
                   <p className="font-code text-[9px] text-outline mt-1 uppercase tracking-wider">DATA</p>
                 </div>
                 {/* Stack Item 6 */}
-                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-container-lowest transition-colors aspect-[4/3]">
+                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
                   <TerminalIcon className="mb-3 size-9 text-ink-black" />
                   <h4 className="font-code text-[14px] font-bold text-ink-black">Rust</h4>
                   <p className="font-code text-[9px] text-outline mt-1 uppercase tracking-wider">SYSTEMS</p>

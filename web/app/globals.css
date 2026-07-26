@@ -24,6 +24,19 @@
   --color-paper-white: #fdfdfd;
   --color-accent-electric: #0052ff;
 
+  /*
+   * Warm counterweight to the navy. The tertiary ramp was already defined but
+   * used almost nowhere, so the public pages read as three values — navy,
+   * ink, paper — repeated for the length of the site. These are the two steps
+   * that band-level surfaces actually need: a deep ink-warm for dark bands and
+   * a pale wash for light ones. Both pair with existing on-* tokens.
+   *   #2b1206 carries paper-white at 17.32:1 and tertiary-fixed at 13.68:1;
+   *   #fff3ee carries ink-black at 18.19:1 and the 10-12px `outline` metadata
+   *   text at 5.67:1, so it is safe for the same small type as paper-white.
+   */
+  --color-surface-warm: #fff3ee;
+  --color-surface-warm-deep: #2b1206;
+
   /* Surfaces */
   --color-background: #faf8ff;
   --color-on-background: #1a1b22;
@@ -72,10 +85,31 @@
   --font-code: var(--font-jetbrains-mono), ui-monospace, monospace;
 
   /* Type scale */
-  --text-display: 64px;
-  --text-display--line-height: 1.1;
-  --text-display--letter-spacing: -0.02em;
+  /* Page <h1> only. Pushed 64 -> 76 to stay clearly above the new `section`
+   * step; mobile <h1>s use `headline-lg-mobile` and are unaffected. */
+  --text-display: 76px;
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.03em;
   --text-display--font-weight: 700;
+
+  /*
+   * Section titles. `headline-lg` (40px) used to carry every section heading on
+   * every page — 38 usages — which left each page with no typographic climax:
+   * "Core Initiatives", "Research Highlights" and "Upcoming Events" all shouted
+   * at the same volume as each other and nearly the same as the page <h1>.
+   * `section` sits deliberately between display and headline-md so a section
+   * opener reads as a landmark, and the 56 -> 24 drop to card titles is a real
+   * step rather than the old 40 -> 24 shuffle.
+   */
+  --text-section: 56px;
+  --text-section--line-height: 1.05;
+  --text-section--letter-spacing: -0.03em;
+  --text-section--font-weight: 700;
+
+  --text-section-mobile: 34px;
+  --text-section-mobile--line-height: 1.1;
+  --text-section-mobile--letter-spacing: -0.02em;
+  --text-section-mobile--font-weight: 700;
 
   --text-headline-lg: 40px;
   --text-headline-lg--line-height: 1.2;
@@ -116,7 +150,15 @@
   --spacing-gutter: 24px;
   --spacing-margin-mobile: 16px;
   --spacing-margin-desktop: 64px;
+  /*
+   * Three steps, not one. Every band on the site used to be separated by the
+   * same 120px, which made the page read as a metronome — content of wildly
+   * different weight got identical breathing room. Pair `tight` with sections
+   * that continue the previous thought, `loose` to isolate a full-bleed band.
+   */
+  --spacing-section-gap-tight: 72px;
   --spacing-section-gap: 120px;
+  --spacing-section-gap-loose: 176px;
 
   /* Shape — sharp and disciplined, never bubbly */
   --radius-sm: 0.125rem;
@@ -238,11 +280,13 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .brutalist-shadow,
-  .interactive-card {
+  .interactive-card,
+  .card-hero {
     transition: none;
   }
   .brutalist-shadow:hover,
-  .interactive-card:hover {
+  .interactive-card:hover,
+  .card-hero:hover {
     transform: none;
   }
 }
@@ -297,6 +341,63 @@ body {
   &:active {
     transform: translate(4px, 4px);
     box-shadow: 0 0 0 0 var(--color-ink-black);
+  }
+}
+
+/*
+ * Card tiers. `brutalist-border` + `interactive-card` was the only card
+ * treatment on the site (84 and 9 usages), so a headline venture panel and a
+ * throwaway tech-stack tile were rendered with identical weight and the eye
+ * had nothing to rank. These are the loud and quiet ends of that range.
+ *
+ * Self-contained like `interactive-card`, and for the same reason: each owns
+ * its own border, shadow and transform, so pairing two tiers on one element
+ * would have them fight over the same properties. Pick exactly one, and do
+ * not add `brutalist-border` alongside them.
+ */
+@utility card-hero {
+  border: 3px solid var(--color-ink-black);
+  box-shadow: 10px 10px 0 0 var(--color-ink-black);
+  transition:
+    box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+    transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  &:hover {
+    transform: translateY(-10px);
+    box-shadow: 18px 18px 0 0 var(--color-ink-black);
+  }
+
+  &:active {
+    transform: translate(6px, 6px);
+    box-shadow: 0 0 0 0 var(--color-ink-black);
+  }
+}
+
+/* Supporting content: present, but it should recede. No offset shadow at all —
+ * that absence is what lets the loud tiers read as loud. */
+@utility card-quiet {
+  border: 1px solid var(--color-outline-variant);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+
+  &:hover {
+    border-color: var(--color-ink-black);
+  }
+}
+
+/* `card-quiet` for dark surfaces. Its hover resolves to ink-black, which on an
+ * ink-black card means the border disappears on hover instead of responding —
+ * so dark cards get their own tier rather than a modifier, keeping the
+ * "exactly one tier per element" rule intact. */
+@utility card-quiet-inverse {
+  border: 1px solid color-mix(in srgb, var(--color-paper-white) 22%, transparent);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+
+  &:hover {
+    border-color: var(--color-paper-white);
   }
 }
 
