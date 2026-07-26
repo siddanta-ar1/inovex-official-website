@@ -81,17 +81,20 @@
   --color-hero-line: #003eb3;
 
   /*
-   * Warm counterweight to the navy. The tertiary ramp was already defined but
+   * Warm counterweight to the blue. Rose rather than the original burnt
+   * orange, which fought the brighter #1d4ed8 primary. The tertiary ramp was already defined but
    * used almost nowhere, so the public pages read as three values — navy,
    * ink, paper — repeated for the length of the site. These are the two steps
    * that band-level surfaces actually need: a deep ink-warm for dark bands and
    * a pale wash for light ones. Both pair with existing on-* tokens.
-   *   #2b1206 carries paper-white at 17.32:1 and tertiary-fixed at 13.68:1;
-   *   #fff3ee carries ink-black at 18.19:1 and the 10-12px `outline` metadata
-   *   text at 5.67:1, so it is safe for the same small type as paper-white.
+   * Measured: #2c0a1c carries on-dark at 15.89:1 and tertiary-fixed at
+   * 13.98:1; #fff1f6 carries ink-black at 18.06:1 and the 10-12px `outline`
+   * metadata text at 5.63:1. The tightest pairing in the ramp is actually
+   * tertiary-container vs on-tertiary-container at 4.66:1 — check that one
+   * first if these values are ever retuned again.
    */
-  --color-surface-warm: #fff3ee;
-  --color-surface-warm-deep: #2b1206;
+  --color-surface-warm: #fff1f6;
+  --color-surface-warm-deep: #2c0a1c;
 
   /* Surfaces */
   --color-background: #ffffff;
@@ -116,12 +119,12 @@
   --color-on-secondary: #ffffff;
   --color-secondary-container: #e4e1e6;
   --color-on-secondary-container: #656467;
-  --color-tertiary: #631700;
+  --color-tertiary: #6d1440;
   --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #8a2501;
-  --color-on-tertiary-container: #ffa185;
-  --color-tertiary-fixed: #ffdbd1;
-  --color-on-tertiary-fixed: #3b0a00;
+  --color-tertiary-container: #9c1458;
+  --color-on-tertiary-container: #ffb0d0;
+  --color-tertiary-fixed: #ffd9e6;
+  --color-on-tertiary-fixed: #3d0021;
 
   /* Outlines & status */
   /* Was #747685, which measured 4.42:1 on paper-white and 3.47:1 on
@@ -296,12 +299,12 @@
 
   /* Warm ramp. Tertiary flips so `bg-tertiary text-on-tertiary` badges stay
    * legible; the warm band surfaces darken rather than invert. */
-  --color-tertiary: #ffb59b;
-  --color-on-tertiary: #5c1600;
-  --color-tertiary-container: #8a2501;
-  --color-on-tertiary-container: #ffdbd1;
-  --color-surface-warm: #241812;
-  --color-surface-warm-deep: #32190c;
+  --color-tertiary: #ffb1cf;
+  --color-on-tertiary: #5c0a30;
+  --color-tertiary-container: #9c1458;
+  --color-on-tertiary-container: #ffd9e6;
+  --color-surface-warm: #26121c;
+  --color-surface-warm-deep: #33101f;
 
   --color-secondary: #c8c6ca;
   --color-on-secondary: #303033;
