@@ -3,6 +3,7 @@ import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { ClockIcon } from "../components/icons";
 import { FadeIn } from "../components/fade-in";
+import { PageHeader } from "../components/page-header";
 import { EVENTS, eventDateParts, initials } from "../lib/site-data";
 
 export const metadata: Metadata = {
@@ -17,25 +18,23 @@ export default function EventsPage() {
     <>
       <SiteHeader />
 
-      <main id="main" className="grid-pattern grow">
-        <FadeIn delay={0.1}>
-          <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
-          <header className="mb-12">
-            <h1 className="mb-4 font-display text-headline-lg-mobile md:text-display text-ink-black">
-              Events &amp; Sessions
-            </h1>
-            <p className="max-w-3xl text-body-lg text-on-surface-variant">
-              Upcoming workshops, townhalls, and showcase events. Join the
-              conversation and build the future with us.
-            </p>
-          </header>
+      <main id="main" className="grow">
+        <PageHeader
+          eyebrow="#SCHEDULE"
+          lead="Upcoming workshops, townhalls, and showcase events. Join the conversation and build the future with us."
+          title="Events &amp; Sessions"
+          tone="warm"
+        />
 
+        <FadeIn delay={0.1}>
+          <div className="grid-pattern">
+          <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
           <div className="flex flex-col gap-gutter">
             {EVENTS.map((event) => {
               const date = eventDateParts(event.date);
               return (
               <article
-                className="brutalist-border relative bg-paper-white p-8 md:p-12"
+                className="card-quiet relative bg-paper-white p-8 md:p-12"
                 key={event.date}
               >
                 <p
@@ -111,6 +110,7 @@ export default function EventsPage() {
               </article>
               );
             })}
+          </div>
           </div>
           </div>
         </FadeIn>

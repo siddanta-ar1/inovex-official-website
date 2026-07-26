@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { FadeIn } from "../components/fade-in";
+import { PageHeader } from "../components/page-header";
 
 export const metadata: Metadata = {
   title: "Projects — Inovex",
@@ -53,21 +54,22 @@ export default function ProjectsPage() {
     <>
       <SiteHeader />
 
-      <main id="main" className="grid-pattern grow">
+      <main id="main" className="grow">
+        <PageHeader
+          eyebrow="#BUILD_LOG"
+          lead="Research tools, open-source work, and incubator startups built inside the Inovex hub."
+          title="Projects"
+          tone="warm"
+        />
+
         <FadeIn delay={0.1}>
+          <div className="grid-pattern">
           <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
-          <header className="mb-12">
-            <h1 className={`mb-4 font-display ${"text-headline-lg-mobile md:text-display"} text-ink-black`}>
-              Projects
-            </h1>
-            <p className="max-w-3xl text-body-lg text-on-surface-variant">
-              Research tools, open-source work, and incubator startups built
-              inside the Inovex hub.
-            </p>
-          </header>
           <div className="flex flex-col gap-gutter md:flex-row">
           <aside className="shrink-0 md:w-64">
-            <div className="brutalist-border bg-paper-white p-6">
+            {/* Supporting control surface, not content — quiet tier keeps it
+                from competing with the project cards it filters. */}
+            <div className="card-quiet bg-paper-white p-6">
               <h2 className="mb-4 font-display text-headline-md text-ink-black">
                 Filter Projects
               </h2>
@@ -96,7 +98,7 @@ export default function ProjectsPage() {
           <div className="grid grow grid-cols-1 gap-gutter lg:grid-cols-2">
             {PROJECTS.map((project) => (
               <article
-                className="brutalist-border brutalist-shadow group flex flex-col bg-paper-white"
+                className="brutalist-border interactive-card group flex flex-col bg-paper-white"
                 key={project.title}
               >
                 <div className="relative aspect-video overflow-hidden border-b-2 border-ink-black">
@@ -152,6 +154,7 @@ export default function ProjectsPage() {
                 </div>
               </article>
             ))}
+          </div>
           </div>
           </div>
           </div>

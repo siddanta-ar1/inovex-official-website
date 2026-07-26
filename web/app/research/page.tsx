@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
+import { PageHeader } from "../components/page-header";
+import { SectionHeading } from "../components/section-heading";
 import {
   AnalyticsIcon,
   ArrowRightIcon,
@@ -78,21 +80,10 @@ export default function ResearchPage() {
     <>
       <SiteHeader />
 
-      <main id="main" className="mx-auto w-full max-w-7xl grow px-margin-mobile py-section-gap md:px-margin-desktop">
-        <section className="mb-section-gap grid grid-cols-1 gap-gutter md:grid-cols-12">
-          <div className="flex flex-col justify-center md:col-span-8">
-            <p className="brutalist-border mb-4 self-start bg-ink-black px-3 py-1 font-code text-label-code text-white">
-              #R&amp;D_LAB
-            </p>
-            <h1 className="mb-6 font-display text-headline-lg-mobile text-ink-black md:text-display">
-              Where Curiosity Meets Execution.
-            </h1>
-            <p className="mb-8 max-w-2xl text-body-lg text-on-surface-variant">
-              Explore our latest whitepapers, technical research, and the
-              startups incubated within the Inovex ecosystem. We bridge the gap
-              between academic theory and market-ready innovation.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+      <main id="main" className="grow">
+        <PageHeader
+          actions={
+            <>
               <a
                 className="brutalist-border brutalist-shadow flex sm:inline-flex justify-center items-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary w-full sm:w-auto"
                 href="#lab"
@@ -105,45 +96,43 @@ export default function ResearchPage() {
               >
                 View Startups <RocketIcon className="size-5" />
               </a>
-            </div>
-          </div>
-
-          <div className="hidden md:col-span-4 md:block">
-            <div className="brutalist-border relative flex h-full min-h-[400px] w-full items-center justify-center overflow-hidden bg-white p-4">
+            </>
+          }
+          eyebrow="#R&amp;D_LAB"
+          lead="Explore our latest whitepapers, technical research, and the startups incubated within the Inovex ecosystem. We bridge the gap between academic theory and market-ready innovation."
+          media={
+            <div className="brutalist-border relative hidden h-full min-h-[400px] w-full items-center justify-center overflow-hidden bg-white p-4 lg:flex">
               <Image
                 alt="Technical illustration of a laboratory beaker transforming into a circuit board."
                 className="absolute inset-0 size-full object-cover opacity-80"
                 height={279}
                 priority
-                sizes="(min-width: 768px) 33vw, 100vw"
+                sizes="(min-width: 1024px) 40vw, 100vw"
                 src="/research-hero.jpg"
                 width={512}
               />
               <BiotechIcon className="z-10 size-16 text-accent-electric" />
             </div>
-          </div>
-        </section>
+          }
+          title="Where Curiosity Meets Execution."
+        />
 
-        <section className="mb-section-gap scroll-mt-24" id="lab">
-          <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink-black pb-4">
-            <div>
-              <h2 className="font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">
-                Research Lab
-              </h2>
-              <p className="mt-2 text-body-md text-on-surface-variant">
-                Latest technical publications and ongoing projects.
-              </p>
-            </div>
-            {/* A "View All" link lived here pointing at #lab — the section it
-              * sits inside, so it scrolled to itself. Every paper is already
-              * on screen, so there is nothing to link to until an archive
-              * route exists. */}
-          </div>
+        <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
+        <section className="mb-section-gap-loose scroll-mt-24" id="lab">
+          <SectionHeading
+            eyebrow="01 / Publications"
+            lead="Latest technical publications and ongoing projects."
+            title="Research Lab"
+          />
+          {/* A "View All" link lived here pointing at #lab — the section it
+            * sits inside, so it scrolled to itself. Every paper is already
+            * on screen, so there is nothing to link to until an archive
+            * route exists. */}
 
           <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
             {PAPERS.map((paper) => (
               <article
-                className="brutalist-border brutalist-shadow flex h-full flex-col bg-paper-white p-8"
+                className="brutalist-border interactive-card flex h-full flex-col bg-paper-white p-8"
                 key={paper.title}
               >
                 <span className="mb-4 self-start bg-surface-container px-2 py-1 font-code text-label-code text-on-surface">
@@ -172,20 +161,17 @@ export default function ResearchPage() {
           </div>
         </section>
 
-        <section className="mb-section-gap scroll-mt-24" id="incubator">
-          <div className="mb-12 border-b-2 border-ink-black pb-4">
-            <h2 className="font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">
-              Startup Incubator
-            </h2>
-            <p className="mt-2 text-body-md text-on-surface-variant">
-              Portfolio companies building the next generation of tech.
-            </p>
-          </div>
+        <section className="mb-section-gap-loose scroll-mt-24" id="incubator">
+          <SectionHeading
+            eyebrow="02 / Portfolio"
+            lead="Portfolio companies building the next generation of tech."
+            title="Startup Incubator"
+          />
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {STARTUPS.map((startup) => (
               <div
-                className="brutalist-border brutalist-shadow group flex flex-col overflow-hidden bg-paper-white md:flex-row"
+                className="brutalist-border interactive-card group flex flex-col overflow-hidden bg-paper-white md:flex-row"
                 key={startup.name}
               >
                 <div className="relative min-h-[200px] border-b border-ink-black md:w-2/5 md:border-b-0 md:border-r">
@@ -231,7 +217,7 @@ export default function ResearchPage() {
         </section>
 
         <section className="grid grid-cols-1 items-start gap-16 md:grid-cols-2">
-          <div className="brutalist-border relative bg-paper-white p-8">
+          <div className="card-hero relative bg-surface-warm p-8 md:p-10">
             <p className="brutalist-border absolute -left-4 -top-4 bg-accent-electric px-3 py-1 font-code text-label-code text-white">
               MENTOR SPOTLIGHT
             </p>
@@ -273,7 +259,7 @@ export default function ResearchPage() {
             </div>
           </div>
 
-          <div className="brutalist-border bg-surface-container-low p-8">
+          <div className="card-quiet bg-surface-container-low p-8">
             <h3 className="mb-2 font-display text-headline-md text-ink-black">
               Apply to Incubator
             </h3>
@@ -347,6 +333,7 @@ export default function ResearchPage() {
             </form>
           </div>
         </section>
+        </div>
       </main>
 
       <SiteFooter />

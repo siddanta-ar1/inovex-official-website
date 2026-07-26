@@ -118,7 +118,7 @@ export default function CommunityPage() {
         </section>
 
         {/* Right Side: Member Benefits & Imagery */}
-        <section className="p-margin-mobile md:p-margin-desktop bg-surface-container-low flex flex-col justify-between relative overflow-hidden">
+        <section className="p-margin-mobile md:p-margin-desktop bg-surface-warm flex flex-col justify-between relative overflow-hidden">
           {/* Decorative background pattern (CSS driven) */}
           <div
             className="absolute inset-0 opacity-[0.05] pointer-events-none"
@@ -129,12 +129,12 @@ export default function CommunityPage() {
           ></div>
           <FadeIn delay={0.2} className="z-10 h-full flex flex-col justify-between">
             <div>
-              <h2 className="font-display text-headline-md text-ink-black mb-8 border-l-4 border-accent-electric pl-4">
+              <h2 className="font-display text-headline-lg text-ink-black mb-8 border-l-4 border-tertiary pl-4">
                 Member Benefits
               </h2>
               <div className="space-y-6">
                 {BENEFITS.map((benefit, i) => (
-                  <div key={i} className="flex items-start gap-4 p-6 bg-paper-white border-2 border-ink-black transition-shadow hover:shadow-[4px_4px_0_0_var(--color-ink-black)]">
+                  <div key={i} className="card-quiet flex items-start gap-4 p-6 bg-paper-white">
                     <div className={`w-12 h-12 ${benefit.bgClass} flex items-center justify-center border-2 border-ink-black rounded-sm shrink-0`}>
                       <benefit.Icon className={`size-6 ${benefit.textClass}`} />
                     </div>
