@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CONTACT_EMAIL, CONTACT_MAILTO } from "../lib/site-data";
 import { ExternalLinkIcon } from "./icons";
 
 type FooterLink = {
@@ -17,6 +18,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
   {
     heading: "Links",
     links: [
+      { label: "Contact Us", href: CONTACT_MAILTO },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
     ],
@@ -54,6 +56,12 @@ export function SiteFooter() {
           <p className="max-w-xs text-body-md text-surface-variant">
             Empowering the next generation of tech leaders.
           </p>
+          <a
+            className="inline-block font-code text-body-md text-surface-variant transition-colors duration-200 hover:text-primary-fixed"
+            href={CONTACT_MAILTO}
+          >
+            {CONTACT_EMAIL}
+          </a>
         </div>
 
         {FOOTER_COLUMNS.map((column) => (

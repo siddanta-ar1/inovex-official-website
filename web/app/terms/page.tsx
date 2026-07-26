@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { FadeIn } from "../components/fade-in";
+import { CONTACT_EMAIL, CONTACT_MAILTO } from "../lib/site-data";
 
 /*
  * Fixed, not `new Date()`. This page is statically prerendered, so a live date
  * rendered the build timestamp — every unrelated deploy silently restamped the
  * policy as freshly updated. Bump these by hand when the text actually changes.
  */
-const LAST_UPDATED = "2026-07-25";
-const LAST_UPDATED_LABEL = "July 25, 2026";
+const LAST_UPDATED = "2026-07-26";
+const LAST_UPDATED_LABEL = "July 26, 2026";
 
 export const metadata: Metadata = {
   title: "Terms of Service — Inovex",
@@ -50,6 +51,9 @@ export default function TermsPage() {
                 
                 <h2>5. Governing Law</h2>
                 <p>Any claim relating to Inovex Innovation Hub shall be governed by the laws of the jurisdiction in which the Hub is registered without regard to its conflict of law provisions.</p>
+
+                <h2>6. Contact Us</h2>
+                <p>If you have any questions about these Terms, or need to report conduct that violates them, reach us at <a href={CONTACT_MAILTO} className="text-primary hover:underline">{CONTACT_EMAIL}</a>.</p>
               </div>
             </article>
           </div>
