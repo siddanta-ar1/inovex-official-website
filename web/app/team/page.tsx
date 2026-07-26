@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { SiteFooter } from "../components/site-footer";
+import {SiteFooter} from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
-import { RocketIcon } from "../components/icons";
 import { PageHeader } from "../components/page-header";
 import { TEAM, initials } from "../lib/site-data";
 

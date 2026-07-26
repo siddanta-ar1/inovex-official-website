@@ -49,6 +49,7 @@ export const NAV_TREE: NavItem[] = [
       { label: "UI/UX Design", href: "/services#ui-ux-design" },
     ],
   },
+ 
   {
     label: "Initiatives",
     href: "/initiatives",
@@ -92,6 +93,8 @@ export const NAV_TREE: NavItem[] = [
   },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
+  {label: "Team", href: "/team"},
+  
 ];
 
 export type ImpactStat = {
