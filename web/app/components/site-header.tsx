@@ -49,8 +49,8 @@ function DesktopNavItem({
   isActive: boolean;
 }) {
   const linkClass = isActive
-    ? "border-b-2 border-primary pb-1 font-display text-button text-primary"
-    : "rounded-sm px-2 py-2 font-display text-button text-on-surface-variant transition-colors duration-200 hover:bg-surface-container hover:text-on-surface";
+    ? "border-b-2 border-primary pb-1 font-display text-sm font-semibold text-primary"
+    : "rounded-md px-2 py-1.5 font-display text-sm font-semibold text-on-surface-variant transition-colors duration-200 hover:bg-surface-container hover:text-on-surface";
 
   if (!item.children) {
     return (
@@ -175,7 +175,7 @@ export function SiteHeader() {
         could pass through the empty margin either side of the floating pill,
         and a full-width bar has no such margin.
       */}
-      <header className="fixed top-0 left-0 right-0 z-50 border-b border-card-border bg-surface">
+      <header className="fixed top-0 left-0 right-0 z-50 border-b border-card-border/50 bg-surface/90 dark:bg-surface/80 backdrop-blur-lg supports-[backdrop-filter]:bg-surface/60 dark:supports-[backdrop-filter]:bg-surface/40 transition-colors duration-500">
         {/* The tree is seven top-level items, so the inline nav appears at lg
           * rather than md — at md it wrapped into the logo. */}
         <nav className="relative mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-margin-mobile py-3 md:px-margin-desktop md:py-4">
@@ -240,19 +240,19 @@ export function SiteHeader() {
             duplicate Initiatives > Community and Company > Contact, which are
             in the nav proper.
           */}
-          <div className="hidden shrink-0 items-center gap-3 lg:flex">
+          <div className="hidden shrink-0 items-center gap-2 lg:flex">
             <ThemeToggle />
             <Link
               href="/contact"
-              className="hidden whitespace-nowrap rounded-md border border-card-border-strong px-4 py-2.5 font-display text-button text-on-surface transition-colors duration-200 hover:bg-surface-container xl:block"
+              className="hidden whitespace-nowrap rounded-full border border-card-border-strong px-4 py-2 font-display text-sm font-semibold text-ink-black transition-colors duration-300 hover:bg-surface-container xl:block"
             >
-              Contact
+              Talk to Sales
             </Link>
             <Link
               href="/community"
-              className="hidden whitespace-nowrap rounded-md bg-primary px-4 py-2.5 font-display text-button text-on-primary transition-colors duration-200 hover:bg-primary-container xl:block"
+              className="hidden whitespace-nowrap rounded-full bg-primary px-4 py-2 font-display text-sm font-semibold text-white transition-all duration-500 shadow-[var(--shadow-primary)] hover:shadow-[var(--shadow-primary-hover)] hover:bg-primary-container xl:block"
             >
-              Join Community
+              Get started
             </Link>
           </div>
 
@@ -343,15 +343,15 @@ export function SiteHeader() {
                 <li className="mt-4 space-y-2">
                   <Link
                     href="/community"
-                    className="block w-full rounded-md bg-primary px-6 py-3 text-center font-display text-button text-on-primary"
+                    className="block w-full rounded-full bg-primary px-6 py-3 text-center font-display text-button text-white"
                   >
-                    Join Community
+                    Get started
                   </Link>
                   <Link
                     href="/contact"
-                    className="block w-full rounded-md border border-card-border-strong px-6 py-3 text-center font-display text-button text-on-surface"
+                    className="block w-full rounded-full border border-card-border-strong px-6 py-3 text-center font-display text-button text-ink-black"
                   >
-                    Contact
+                    Talk to Sales
                   </Link>
                 </li>
               </ul>

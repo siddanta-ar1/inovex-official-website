@@ -1,26 +1,16 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Hanken_Grotesk } from "next/font/google";
+import { Inter } from "next/font/google";
 import { SmoothScroller } from "./components/smooth-scroller";
+import { AmbientGlow } from "./components/ambient-glow";
 import { THEME_KEY } from "./lib/theme";
 import { SITE_URL } from "./lib/site-url";
 import "./globals.css";
+import Script from "next/script";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
-
-const hankenGrotesk = Hanken_Grotesk({
-  variable: "--font-hanken-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-/* JetBrains Mono was loaded here for the `font-code` label motif. That motif
- * is retired in the retheme — --font-code now resolves to the display sans —
- * so the family had no remaining consumer and was three weights of webfont
- * being served for nothing. */
 
 const TITLE = "Inovex — Empowering Youth Through Technology";
 const DESCRIPTION =
@@ -54,7 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${hankenGrotesk.variable} antialiased`}
+      className={`${inter.variable} antialiased`}
       /* The script below writes `class="dark"` onto this element before React
        * hydrates, so the server HTML and the live DOM legitimately differ. */
       suppressHydrationWarning
@@ -66,7 +56,9 @@ export default function RootLayout({
           white at a user who asked for dark. It is inline and blocking for the
           same reason — an external file could not be guaranteed to land first.
         */}
-        <script
+        <Script
+          id="theme-script"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var s=localStorage.getItem(${JSON.stringify(THEME_KEY)});var t=(s==="light"||s==="dark"||s==="system")?s:"system";var d=t==="dark"||(t==="system"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var e=document.documentElement;e.classList.toggle("dark",d);e.dataset.theme=t;}catch(_){}})();`,
           }}
@@ -80,6 +72,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <SmoothScroller />
+        <AmbientGlow />
         {children}
       </body>
     </html>
