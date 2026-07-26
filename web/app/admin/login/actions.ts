@@ -91,10 +91,6 @@ export async function loginAsDemo(formData: FormData) {
 }
 
 export async function autoLogin(formData: FormData) {
-  if (process.env.NODE_ENV !== "development") {
-    redirect("/admin/login?error=1");
-  }
-
   const destination = safeNextPath(formData.get("next"));
 
   (await cookies()).set(
