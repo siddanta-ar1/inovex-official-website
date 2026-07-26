@@ -25,6 +25,7 @@ import {
   WorkIcon,
 } from "./components/icons";
 import {
+  CHIP_LIGHT,
   EVENTS,
   FUNDING_SECURED,
   IMPACT_STATS,
@@ -313,7 +314,7 @@ export default function Home() {
                      art is a mix of 1:1 squares and one 4:1 banner, so
                      constraining width instead would render BOSC tiny. */
                   <div
-                    className="mx-6 flex h-24 w-44 shrink-0 items-center justify-center rounded-sm border-2 border-ink-black/80 bg-white p-4"
+                    className={`mx-6 flex h-24 w-44 shrink-0 items-center justify-center rounded-sm border-2 p-4 ${partner.chipClass ?? CHIP_LIGHT}`}
                     key={partner.name}
                   >
                     <Image

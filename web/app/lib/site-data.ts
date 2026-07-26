@@ -45,27 +45,44 @@ export type Partner = {
   /** Intrinsic size of the file, for next/image. */
   width?: number;
   height?: number;
+  /**
+   * Chip background and border. Defaults to white; set it when the artwork
+   * has a dark background baked in, so the chip matches the logo instead of
+   * framing it in a contrasting ring.
+   */
+  chipClass?: string;
 };
 
 /*
- * Partner row on the home page. Five logos were supplied as real files; the
- * rest stay as wordmarks until artwork arrives, which is why `logo` is
- * optional rather than pointing at a placeholder.
+ * Partner row on the home page. Seven logos were supplied as real files;
+ * Dream IT club stays a wordmark until artwork arrives, which is why `logo`
+ * is optional rather than pointing at a placeholder.
  *
- * Only BOSC ships with transparency. The others have their background baked
- * in — MistriVai #f4f4f4, CCT white, KrixNova near-white, and Sagea a solid
- * blue tile — so they are rendered inside a white chip rather than dropped
+ * Only BOSC and CodeForChange ship with transparency. The rest have their
+ * background baked in at five different values — MistriVai #f4f4f4, CCT
+ * white, KrixNova near-white, Sagea a solid blue tile and QubitsForChange a
+ * near-black one — so they are rendered inside a chip rather than dropped
  * straight onto the warm band, where they would read as mismatched
- * rectangles of slightly different whites.
+ * rectangles rather than logos.
  */
+export const CHIP_LIGHT = "bg-white border-ink-black/80";
+export const CHIP_DARK = "bg-ink-black border-ink-black";
+
 export const PARTNERS: Partner[] = [
   { name: "MistriVai", logo: "/partner-mistrivai.jpg", width: 512, height: 512 },
   { name: "KrixNova", logo: "/partner-krixnova.jpg", width: 512, height: 512 },
   { name: "BOSC", logo: "/partner-bosc.png", width: 512, height: 121 },
   { name: "CCT IT club", logo: "/partner-cct.jpg", width: 512, height: 512 },
   { name: "Sagea AI", logo: "/partner-sagea.jpg", width: 200, height: 200 },
-  { name: "QubitsForChange" },
-  { name: "CodeForChange" },
+  {
+    name: "QubitsForChange",
+    logo: "/partner-qfc.jpg",
+    width: 200,
+    height: 200,
+    /* Light mark on a #060606 tile — a white chip would ring it in white. */
+    chipClass: CHIP_DARK,
+  },
+  { name: "CodeForChange", logo: "/partner-cfc.png", width: 512, height: 260 },
   { name: "Dream IT club" },
 ];
 
