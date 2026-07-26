@@ -45,20 +45,20 @@ export default function EventsPage() {
                 key={event.date}
               >
                 <p
-                  className={`brutalist-border absolute -left-0.5 -top-0.5 px-4 py-1 font-code text-label-code ${event.tagClass}`}
+                  className={`card-edge absolute -left-0.5 -top-0.5 px-4 py-1 font-code text-label-code ${event.tagClass}`}
                 >
                   {event.tag}
                 </p>
 
                 <div className="mt-6 flex flex-col gap-8 md:flex-row">
                   <time
-                    className="brutalist-border flex size-32 shrink-0 flex-col items-center justify-center bg-surface-container-low p-6"
+                    className="card-edge flex size-32 shrink-0 flex-col items-center justify-center bg-surface-container-low p-6"
                     dateTime={date.iso}
                   >
                     <span className="font-display text-[48px] font-bold leading-none text-ink-black">
                       {date.day}
                     </span>
-                    <span className="mt-1 font-code text-label-code font-bold uppercase text-on-surface-variant">
+                    <span className="mt-1 font-code text-label-code font-semibold uppercase text-on-surface-variant">
                       {date.month}
                     </span>
                   </time>
@@ -89,12 +89,12 @@ export default function EventsPage() {
                       <div className="flex items-center gap-3" key={speaker.name}>
                         <span
                           aria-hidden
-                          className="brutalist-border flex size-10 shrink-0 items-center justify-center rounded-full bg-ink-black font-display text-xs font-bold text-paper-white"
+                          className="card-edge flex size-10 shrink-0 items-center justify-center rounded-full bg-ink-black font-display text-xs font-bold text-paper-white"
                         >
                           {initials(speaker.name)}
                         </span>
                         <div>
-                          <p className="font-code text-xs font-bold text-ink-black">
+                          <p className="font-code text-xs font-semibold text-ink-black">
                             {speaker.name}
                           </p>
                           <p className="font-code text-[10px] text-outline">
@@ -107,7 +107,7 @@ export default function EventsPage() {
 
                   <div className="flex shrink-0 flex-col justify-end">
                     <a href={enquiryMailto(`${event.cta}: ${event.title}`)}
-                      className="brutalist-shadow whitespace-nowrap rounded-sm bg-primary px-6 py-3 font-display text-button text-on-primary"
+                      className="card-raise whitespace-nowrap rounded-sm bg-primary px-6 py-3 font-display text-button text-on-primary"
                     >
                       {event.cta}
                     </a>

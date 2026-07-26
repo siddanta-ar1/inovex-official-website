@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRightIcon } from "../../components/icons";
 import { FadeIn } from "../../components/fade-in";
-import { login } from "./actions";
+import { login, loginAsDemo, autoLogin } from "./actions";
 import { DEMO_EMAIL, DEMO_PASSWORD, isDemoEnabled } from "../../lib/demo-access";
 
 export const metadata: Metadata = {
@@ -31,8 +31,8 @@ export default async function AdminLoginPage({
             </Link>
           </div>
 
-          <div className="brutalist-border brutalist-shadow relative bg-paper-white p-8">
-            <p className="brutalist-border absolute -left-4 -top-4 bg-accent-electric px-3 py-1 font-code text-label-code text-on-primary">
+          <div className="card-edge card-raise relative bg-paper-white p-8">
+            <p className="card-edge absolute -left-4 -top-4 bg-accent-electric px-3 py-1 font-code text-label-code text-on-primary">
               ADMIN PORTAL
             </p>
 
@@ -45,7 +45,7 @@ export default async function AdminLoginPage({
 
             {error ? (
               <p
-                className="brutalist-border mb-6 bg-error-container px-4 py-3 font-code text-sm text-on-error-container"
+                className="card-edge mb-6 bg-error-container px-4 py-3 font-code text-sm text-on-error-container"
                 role="alert"
               >
                 Incorrect email or password.
@@ -53,17 +53,41 @@ export default async function AdminLoginPage({
             ) : null}
 
             {demo ? (
-              <div className="brutalist-border mb-6 bg-primary-fixed px-4 py-3">
-                <p className="font-code text-sm font-bold text-on-primary-fixed">
+              <div className="card-edge mb-6 bg-primary-fixed px-4 py-4">
+                <p className="font-code text-sm font-semibold text-on-primary-fixed">
                   DEMO ACCESS
                 </p>
                 <p className="mt-1 text-sm text-on-primary-fixed-variant">
-                  The fields below are pre-filled with a public walkthrough
-                  account. Just press Authenticate — the dashboard is populated
-                  with sample data and no action changes anything.
+                  Walk through the admin panel with sample data. Nothing you do
+                  changes anything.
                 </p>
+
+                {/* Its own form: this posts straight to `loginAsDemo` and mints
+                  * the session server-side, so the walkthrough needs no typing
+                  * and no credential round-trip. The fields below stay
+                  * pre-filled for anyone who would rather see the normal flow,
+                  * and remain the only route in for a real administrator. */}
+                <form action={loginAsDemo} className="mt-4">
+                  <input name="next" type="hidden" value={next ?? ""} />
+                  <button
+                    className="card-raise flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 font-display text-button text-on-primary transition-transform active:translate-y-px"
+                    type="submit"
+                  >
+                    Enter demo panel <ArrowRightIcon className="size-4" />
+                  </button>
+                </form>
               </div>
             ) : null}
+
+            <form action={autoLogin} className="mb-6">
+              <input name="next" type="hidden" value={next ?? ""} />
+              <button
+                className="card-raise flex w-full items-center justify-center gap-2 rounded-sm bg-accent-electric px-6 py-3 font-display text-button text-on-primary transition-transform active:translate-y-px"
+                type="submit"
+              >
+                Auto Login (Testing) <ArrowRightIcon className="size-4" />
+              </button>
+            </form>
 
             <form action={login} className="space-y-6">
               <input name="next" type="hidden" value={next ?? ""} />
@@ -109,7 +133,7 @@ export default async function AdminLoginPage({
 
               <div className="pt-4">
                 <button
-                  className="brutalist-shadow flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary transition-transform active:translate-y-1 active:shadow-none"
+                  className="card-raise flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary transition-transform active:translate-y-1 active:shadow-none"
                   type="submit"
                 >
                   Authenticate <ArrowRightIcon className="size-5" />

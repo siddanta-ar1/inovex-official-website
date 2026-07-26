@@ -24,7 +24,7 @@ export default function Error({
       className="grid-pattern flex min-h-screen grow items-center justify-center p-4"
       id="main"
     >
-      <div className="brutalist-border brutalist-shadow w-full max-w-xl bg-paper-white p-8 md:p-12">
+      <div className="card-edge card-raise w-full max-w-xl bg-paper-white p-8 md:p-12">
         <p className="mb-6 inline-block bg-error px-3 py-1 font-code text-label-code uppercase tracking-widest text-on-error">
           ERROR_500
         </p>
@@ -42,14 +42,14 @@ export default function Error({
         ) : null}
         <div className="flex flex-col gap-4 sm:flex-row">
           <button
-            className="brutalist-shadow rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
+            className="card-raise rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
             onClick={reset}
             type="button"
           >
             Try again
           </button>
           <Link
-            className="brutalist-border flex items-center justify-center rounded-sm px-8 py-4 font-display text-button text-ink-black transition-colors hover:bg-surface-container"
+            className="card-edge flex items-center justify-center rounded-sm px-8 py-4 font-display text-button text-ink-black transition-colors hover:bg-surface-container"
             href="/"
           >
             Back to home

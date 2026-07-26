@@ -99,13 +99,13 @@ export default function ResearchPage() {
           actions={
             <>
               <a
-                className="brutalist-border brutalist-shadow flex sm:inline-flex justify-center items-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary w-full sm:w-auto"
+                className="card-edge card-raise flex sm:inline-flex justify-center items-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary w-full sm:w-auto"
                 href="#ai-lab"
               >
                 Explore Lab <ScienceIcon className="size-5" />
               </a>
               <a
-                className="brutalist-border flex sm:inline-flex justify-center items-center gap-2 rounded-sm bg-transparent px-8 py-4 font-display text-button text-ink-black transition-colors hover:bg-surface-container w-full sm:w-auto"
+                className="card-edge flex sm:inline-flex justify-center items-center gap-2 rounded-sm bg-transparent px-8 py-4 font-display text-button text-ink-black transition-colors hover:bg-surface-container w-full sm:w-auto"
                 href="#incubator"
               >
                 View Startups <RocketIcon className="size-5" />
@@ -115,7 +115,7 @@ export default function ResearchPage() {
           eyebrow="#R&amp;D_LAB"
           lead="Explore our latest whitepapers, technical research, and the startups incubated within the Inovex ecosystem. We bridge the gap between academic theory and market-ready innovation."
           media={
-            <div className="brutalist-border relative hidden h-full min-h-[400px] w-full items-center justify-center overflow-hidden bg-paper-white p-4 lg:flex">
+            <div className="card-edge relative hidden h-full min-h-[400px] w-full items-center justify-center overflow-hidden bg-paper-white p-4 lg:flex">
               <Image
                 alt="Technical illustration of a laboratory beaker transforming into a circuit board."
                 className="absolute inset-0 size-full object-cover opacity-80"
@@ -146,7 +146,7 @@ export default function ResearchPage() {
           <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
             {PAPERS.map((paper) => (
               <article
-                className="brutalist-border interactive-card flex h-full flex-col bg-paper-white p-8"
+                className="card-edge interactive-card flex h-full flex-col bg-paper-white p-8"
                 key={paper.title}
               >
                 <span className="mb-4 self-start bg-surface-container px-2 py-1 font-code text-label-code text-on-surface">
@@ -194,7 +194,7 @@ export default function ResearchPage() {
           <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
             {repos.map((repo) => (
               <a
-                className="brutalist-border interactive-card group flex h-full flex-col bg-paper-white p-8"
+                className="card-edge interactive-card group flex h-full flex-col bg-paper-white p-8"
                 href={repo.href}
                 key={repo.name}
                 rel="noopener noreferrer"
@@ -280,7 +280,7 @@ export default function ResearchPage() {
             title="AI Lab"
           />
 
-          <div className="brutalist-border grid grid-cols-1 gap-gutter bg-paper-white p-8 md:grid-cols-3 md:p-12">
+          <div className="card-edge grid grid-cols-1 gap-gutter bg-paper-white p-8 md:grid-cols-3 md:p-12">
             {[
               {
                 Icon: ScienceIcon,
@@ -319,7 +319,7 @@ export default function ResearchPage() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             {STARTUPS.map((startup) => (
               <div
-                className="brutalist-border interactive-card group flex flex-col overflow-hidden bg-paper-white md:flex-row"
+                className="card-edge interactive-card group flex flex-col overflow-hidden bg-paper-white md:flex-row"
                 key={startup.name}
               >
                 <div className="relative min-h-[200px] border-b border-ink-black md:w-2/5 md:border-b-0 md:border-r">
@@ -366,11 +366,11 @@ export default function ResearchPage() {
 
         <section className="grid grid-cols-1 items-start gap-16 md:grid-cols-2">
           <div className="card-hero relative bg-surface-warm p-8 md:p-10">
-            <p className="brutalist-border absolute -left-4 -top-4 bg-accent-electric px-3 py-1 font-code text-label-code text-on-primary">
+            <p className="card-edge absolute -left-4 -top-4 bg-accent-electric px-3 py-1 font-code text-label-code text-on-primary">
               MENTOR SPOTLIGHT
             </p>
             <div className="mb-6 mt-4 flex items-center gap-6">
-              <div className="brutalist-border size-24 shrink-0 overflow-hidden rounded-full bg-surface-variant">
+              <div className="card-edge size-24 shrink-0 overflow-hidden rounded-full bg-surface-variant">
                 <Image
                   alt="Portrait of Dr. Elena Rostova."
                   className="size-full object-cover"
@@ -477,7 +477,7 @@ export default function ResearchPage() {
                 />
               </div>
               <button
-                className="brutalist-border brutalist-shadow mt-4 flex w-full items-center justify-center gap-2 bg-ink-black py-4 font-display text-button text-paper-white transition-colors hover:bg-on-background"
+                className="card-edge card-raise mt-4 flex w-full items-center justify-center gap-2 bg-ink-black py-4 font-display text-button text-paper-white transition-colors hover:bg-on-background"
                 type="submit"
               >
                 Submit Application <SendIcon className="size-4" />

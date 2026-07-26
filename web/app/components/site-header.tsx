@@ -223,7 +223,7 @@ export function SiteHeader() {
             <ThemeToggle />
             <Link
               href="/community"
-              className="brutalist-shadow shimmer-btn hidden overflow-hidden whitespace-nowrap rounded-full bg-primary px-5 py-3 font-display text-button text-on-primary xl:block"
+              className="card-raise shimmer-btn hidden overflow-hidden whitespace-nowrap rounded-full bg-primary px-5 py-3 font-display text-button text-on-primary xl:block"
             >
               Join Community
             </Link>
@@ -312,7 +312,7 @@ export function SiteHeader() {
                 <li>
                   <Link
                     href="/community"
-                    className="brutalist-shadow shimmer-btn mt-4 block w-full overflow-hidden rounded-sm bg-primary px-6 py-3 text-center font-display text-button text-on-primary"
+                    className="card-raise shimmer-btn mt-4 block w-full overflow-hidden rounded-sm bg-primary px-6 py-3 text-center font-display text-button text-on-primary"
                   >
                     Join Community
                   </Link>
