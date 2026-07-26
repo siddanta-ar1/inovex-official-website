@@ -130,7 +130,6 @@ export default function AboutPage() {
           <div className="relative z-10 mx-auto w-full max-w-7xl px-margin-mobile md:px-margin-desktop">
             <SectionHeading
               eyebrow="03 / So far"
-              lead="TODO(content): these figures are carried over from the original markup and still need confirming against real records."
               title="Where We Are"
               tone="inverse"
             />
@@ -140,7 +139,7 @@ export default function AboutPage() {
                 <div key={stat.label}>
                   <dt className="sr-only">{stat.label}</dt>
                   <dd>
-                    <span className="block font-display text-display text-paper-white">
+                    <span className="block font-display text-display text-on-dark">
                       {stat.value}
                       {stat.suffix}
                     </span>

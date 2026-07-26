@@ -228,10 +228,10 @@ export default function ServicesPage() {
               ].map((item) => (
                 <div className="space-y-4" key={item.title}>
                   <item.Icon aria-hidden className="size-10 text-tertiary-fixed" />
-                  <h3 className="font-display text-headline-md text-paper-white">
+                  <h3 className="font-display text-headline-md text-on-dark">
                     {item.title}
                   </h3>
-                  <p className="text-body-md text-outline-variant">{item.body}</p>
+                  <p className="text-body-md text-on-dark-variant">{item.body}</p>
                 </div>
               ))}
             </div>

@@ -331,13 +331,13 @@ export default function InitiativesPage() {
               {HACKATHONS.map((hackathon) => (
                 <article className="space-y-4" key={hackathon.name}>
                   <TerminalIcon aria-hidden className="size-10 text-tertiary-fixed" />
-                  <h3 className="font-display text-headline-md text-paper-white">
+                  <h3 className="font-display text-headline-md text-on-dark">
                     {hackathon.name}
                   </h3>
                   <p className="font-code text-xs uppercase tracking-wider text-tertiary-fixed">
                     {hackathon.cadence} · {hackathon.format}
                   </p>
-                  <p className="text-body-md text-outline-variant">{hackathon.body}</p>
+                  <p className="text-body-md text-on-dark-variant">{hackathon.body}</p>
                 </article>
               ))}
             </div>
