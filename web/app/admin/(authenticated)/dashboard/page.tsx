@@ -80,7 +80,7 @@ export default function AdminDashboardPage() {
                       <td className="py-4 font-bold text-ink-black">NextGen Compute</td>
                       <td className="py-4">Jane Doe</td>
                       <td className="py-4">Oct 24, 2023</td>
-                      <td className="py-4"><span className="bg-accent-electric px-2 py-1 text-xs text-white">Pending</span></td>
+                      <td className="py-4"><span className="bg-accent-electric px-2 py-1 text-xs text-on-primary">Pending</span></td>
                     </tr>
                     <tr className="border-b border-outline-variant">
                       <td className="py-4 font-bold text-ink-black">SecureFlow</td>

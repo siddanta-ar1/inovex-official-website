@@ -122,7 +122,7 @@ export default function Home() {
                 <p className="text-body-lg text-on-surface-variant max-w-md">Structured mentorship and skill-building programs designed to transition passion into professional tech careers.</p>
               </div>
               <div className="flex justify-end relative z-10">
-                <Link aria-label="Explore Career Development" href="/career" className="w-12 h-12 rounded-full border-2 border-ink-black flex items-center justify-center group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-colors duration-300">
+                <Link aria-label="Explore Career Development" href="/career" className="w-12 h-12 rounded-full border-2 border-ink-black flex items-center justify-center group-hover:bg-primary group-hover:text-on-primary group-hover:border-primary transition-colors duration-300">
                   <ArrowOutwardIcon className="size-6" />
                 </Link>
               </div>
@@ -143,21 +143,21 @@ export default function Home() {
             <div className="md:col-span-12 min-h-[250px] md:min-h-[300px] bg-primary text-on-primary brutalist-border p-8 md:p-12 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-8 interactive-card fade-in-up anim-delay-300 rounded-sm">
               <div className="absolute inset-0 noise-bg opacity-20 pointer-events-none group-hover:opacity-30 transition-opacity"></div>
               <div className="relative z-10 max-w-2xl">
-                <span className="bg-white/20 text-white font-code text-xs px-2 py-1 rounded-sm mb-4 inline-block backdrop-blur-sm">INCUBATOR</span>
+                <span className="bg-on-primary/15 text-on-primary font-code text-xs px-2 py-1 rounded-sm mb-4 inline-block backdrop-blur-sm">INCUBATOR</span>
                 <h3 className="font-display text-headline-md mb-2">Startup Ecosystem</h3>
-                <p className="text-body-md text-primary-fixed-dim">From ideation to MVP. We provide the resources, workspace, and network to help young founders launch their first ventures.</p>
+                <p className="text-body-md text-on-primary/85">From ideation to MVP. We provide the resources, workspace, and network to help young founders launch their first ventures.</p>
               </div>
               <div className="relative z-10 w-full md:w-auto grid grid-cols-2 gap-4">
-                <div className="bg-white/10 p-4 border border-white/20 text-center hover:bg-white/20 transition-colors backdrop-blur-sm">
+                <div className="bg-on-primary/10 p-4 border border-on-primary/25 text-center hover:bg-on-primary/20 transition-colors backdrop-blur-sm">
                   <div className="font-display text-headline-md font-bold">
                     {VENTURES_LAUNCHED.value}
                     {VENTURES_LAUNCHED.suffix}
                   </div>
-                  <div className="font-code text-xs mt-1 text-primary-fixed-dim">Ventures Launched</div>
+                  <div className="font-code text-xs mt-1 text-on-primary/85">Ventures Launched</div>
                 </div>
-                <div className="bg-white/10 p-4 border border-white/20 text-center hover:bg-white/20 transition-colors backdrop-blur-sm">
+                <div className="bg-on-primary/10 p-4 border border-on-primary/25 text-center hover:bg-on-primary/20 transition-colors backdrop-blur-sm">
                   <div className="font-display text-headline-md font-bold">{FUNDING_SECURED}</div>
-                  <div className="font-code text-xs mt-1 text-primary-fixed-dim">Funding Secured</div>
+                  <div className="font-code text-xs mt-1 text-on-primary/85">Funding Secured</div>
                 </div>
               </div>
             </div>
@@ -225,7 +225,7 @@ export default function Home() {
                 <div className="text-sm font-code text-outline-variant">
                   <QuoteIcon className="mr-1 inline size-4 align-middle" /> 42 Citations
                 </div>
-                <button aria-label="Download “Quantum Neural Networks: A Hybrid Approach”" className="w-10 h-10 rounded-lg border border-paper-white flex items-center justify-center hover:bg-white hover:text-black transition-colors duration-300" type="button">
+                <button aria-label="Download “Quantum Neural Networks: A Hybrid Approach”" className="w-10 h-10 rounded-lg border border-paper-white flex items-center justify-center hover:bg-paper-white hover:text-ink-black transition-colors duration-300" type="button">
                   <DownloadIcon className="size-[18px]" />
                 </button>
               </div>
@@ -244,7 +244,7 @@ export default function Home() {
                 <div className="text-sm font-code text-on-surface-variant">
                   <QuoteIcon className="mr-1 inline size-4 align-middle" /> 89 Citations
                 </div>
-                <button aria-label="Download “Ethical AI Frameworks in Edge Computing”" className="w-10 h-10 rounded-lg border border-ink-black flex items-center justify-center hover:bg-black hover:text-white transition-colors duration-300" type="button">
+                <button aria-label="Download “Ethical AI Frameworks in Edge Computing”" className="w-10 h-10 rounded-lg border border-ink-black flex items-center justify-center hover:bg-ink-black hover:text-paper-white transition-colors duration-300" type="button">
                   <DownloadIcon className="size-[18px]" />
                 </button>
               </div>
@@ -269,7 +269,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-12 border-t border-tertiary-fixed/20 pt-16">
               {IMPACT_STATS.map((stat) => (
                 <div className="space-y-4" key={stat.label}>
-                  <div className="font-display text-[80px] leading-none font-bold text-paper-white tracking-tighter">
+                  <div className="font-display text-[80px] leading-none font-bold text-on-dark tracking-tighter">
                     <AnimatedCounter value={stat.value} />
                     <span className="text-tertiary-fixed">{stat.suffix}</span>
                   </div>
@@ -396,7 +396,7 @@ export default function Home() {
             </div>
             {/* Testimonial 2 */}
             <div className="bg-ink-black text-paper-white card-quiet-inverse p-8 relative group rounded-sm">
-              <QuoteIcon className="absolute right-6 top-6 size-12 text-white/10" />
+              <QuoteIcon className="absolute right-6 top-6 size-12 text-paper-white/10" />
               <p className="text-body-md text-paper-white mb-8 relative z-10">&quot;The research lab gave me access to quantum computing resources that completely transformed my thesis on neural networks.&quot;</p>
               <div className="flex items-center gap-4 relative z-10">
                 <div className="w-12 h-12 bg-tertiary text-on-tertiary rounded-full flex items-center justify-center font-display font-bold">MK</div>
@@ -427,41 +427,41 @@ export default function Home() {
             <div className="relative z-10 w-full">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-10 gap-4">
                 <h2 className="font-display text-headline-lg font-bold text-ink-black">Tech Stack &amp; Resources</h2>
-                <span className="font-code text-[11px] text-ink-black bg-white px-3 py-1 border-[1.5px] border-ink-black uppercase tracking-widest">SYS.ENV.ACTIVE</span>
+                <span className="font-code text-[11px] text-ink-black bg-paper-white px-3 py-1 border-[1.5px] border-ink-black uppercase tracking-widest">SYS.ENV.ACTIVE</span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-0 border-l border-t border-ink-black bg-white w-full">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-0 border-l border-t border-ink-black bg-paper-white w-full">
                 {/* Stack Item 1 */}
-                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
+                <div className="bg-paper-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
                   <CodeIcon className="mb-3 size-9 text-ink-black" />
                   <h4 className="font-code text-[14px] font-bold text-ink-black">Python</h4>
                   <p className="font-code text-[9px] text-outline mt-1 uppercase tracking-wider">CORE</p>
                 </div>
                 {/* Stack Item 2 */}
-                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
+                <div className="bg-paper-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
                   <ChipIcon className="mb-3 size-9 text-ink-black" />
                   <h4 className="font-code text-[14px] font-bold text-ink-black">PyTorch</h4>
                   <p className="font-code text-[9px] text-outline mt-1 uppercase tracking-wider">ML/AI</p>
                 </div>
                 {/* Stack Item 3 */}
-                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
+                <div className="bg-paper-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
                   <CubeIcon className="mb-3 size-9 text-ink-black" />
                   <h4 className="font-code text-[14px] font-bold text-ink-black">WebGL</h4>
                   <p className="font-code text-[9px] text-outline mt-1 uppercase tracking-wider">GRAPHICS</p>
                 </div>
                 {/* Stack Item 4 */}
-                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
+                <div className="bg-paper-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
                   <ServerIcon className="mb-3 size-9 text-ink-black" />
                   <h4 className="font-code text-[14px] font-bold text-ink-black">Docker</h4>
                   <p className="font-code text-[9px] text-outline mt-1 uppercase tracking-wider">DEVOPS</p>
                 </div>
                 {/* Stack Item 5 */}
-                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
+                <div className="bg-paper-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
                   <DatabaseIcon className="mb-3 size-9 text-ink-black" />
                   <h4 className="font-code text-[14px] font-bold text-ink-black">PostgreSQL</h4>
                   <p className="font-code text-[9px] text-outline mt-1 uppercase tracking-wider">DATA</p>
                 </div>
                 {/* Stack Item 6 */}
-                <div className="bg-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
+                <div className="bg-paper-white border-r border-b border-ink-black p-6 md:p-8 text-center flex flex-col items-center justify-center hover:bg-surface-warm transition-colors aspect-[4/3]">
                   <TerminalIcon className="mb-3 size-9 text-ink-black" />
                   <h4 className="font-code text-[14px] font-bold text-ink-black">Rust</h4>
                   <p className="font-code text-[9px] text-outline mt-1 uppercase tracking-wider">SYSTEMS</p>

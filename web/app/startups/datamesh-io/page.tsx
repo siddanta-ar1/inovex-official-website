@@ -66,7 +66,7 @@ export default function DataMeshProfilePage() {
                 <h1 className="font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">
                   DataMesh.io
                 </h1>
-                <span className="bg-accent-electric px-2 py-1 font-code text-xs uppercase tracking-wider text-white">
+                <span className="bg-accent-electric px-2 py-1 font-code text-xs uppercase tracking-wider text-on-primary">
                   Active
                 </span>
               </div>

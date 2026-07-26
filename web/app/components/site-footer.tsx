@@ -73,11 +73,11 @@ export function SiteFooter() {
             src="/inovex-lockup-light.png"
             width={383}
           />
-          <p className="max-w-xs text-body-md text-on-footer-variant">
+          <p className="max-w-xs text-body-md text-on-dark-variant">
             Empowering the next generation of tech leaders.
           </p>
           <a
-            className="inline-block font-code text-body-md text-on-footer-variant transition-colors duration-200 hover:text-primary-fixed"
+            className="inline-block font-code text-body-md text-on-dark-variant transition-colors duration-200 hover:text-primary-fixed"
             href={CONTACT_MAILTO}
           >
             {CONTACT_EMAIL}
@@ -91,14 +91,14 @@ export function SiteFooter() {
         >
           {FOOTER_COLUMNS.map((column) => (
             <div className="space-y-4" key={column.heading}>
-              <h2 className="font-display text-button uppercase tracking-wider text-on-footer">
+              <h2 className="font-display text-button uppercase tracking-wider text-on-dark">
                 {column.heading}
               </h2>
               <ul className="space-y-2">
                 {column.links.map((link) => (
                   <li key={link.href}>
                     <Link
-                      className="block text-body-md text-on-footer-variant transition-colors duration-200 hover:text-primary-fixed"
+                      className="block text-body-md text-on-dark-variant transition-colors duration-200 hover:text-primary-fixed"
                       href={link.href}
                       target={link.external ? "_blank" : undefined}
                       rel={link.external ? "noopener noreferrer" : undefined}
@@ -120,8 +120,8 @@ export function SiteFooter() {
         </nav>
       </div>
 
-      <div className="border-t border-on-footer-variant/20 px-margin-mobile py-6 text-center md:px-margin-desktop">
-        <p className="text-sm text-on-footer-variant/70">
+      <div className="border-t border-on-dark-variant/20 px-margin-mobile py-6 text-center md:px-margin-desktop">
+        <p className="text-sm text-on-dark-variant/70">
           &copy; {new Date().getFullYear()} Inovex. All rights reserved.
         </p>
       </div>

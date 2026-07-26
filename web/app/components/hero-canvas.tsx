@@ -16,6 +16,8 @@ const FRAGMENT_SHADER = `
   varying vec2 v_texCoord;
   uniform float u_time;
   uniform vec2 u_resolution;
+  uniform vec3 u_bg;
+  uniform vec3 u_line;
 
   void main() {
       vec2 uv = v_texCoord;
@@ -28,15 +30,15 @@ const FRAGMENT_SHADER = `
       // Kinetic pulse
       float pulse = 0.5 + 0.5 * sin(u_time * 0.8 - length(uv - 0.5) * 5.0);
 
-      // Inovex Blue (#003eb3) palette
-      vec3 color1 = vec3(0.0, 0.24, 0.7); // Deep Blue
-      vec3 color2 = vec3(0.98, 0.97, 1.0); // Surface White
-
-      vec3 finalColor = mix(color2, color1, (1.0 - line) * 0.05 * pulse);
+      // Themed from CSS custom properties. These were hardcoded to a deep
+      // blue and "Surface White", and the shader writes alpha 1.0 — so in
+      // dark mode it painted an opaque near-white sheet across the whole
+      // hero and the light headline text vanished into it.
+      vec3 finalColor = mix(u_bg, u_line, (1.0 - line) * 0.05 * pulse);
 
       // Subtle flowing noise
       float noise = sin(uv.x * 10.0 + u_time) * cos(uv.y * 10.0 + u_time);
-      finalColor += color1 * noise * 0.02;
+      finalColor += u_line * noise * 0.02;
 
       gl_FragColor = vec4(finalColor, 1.0);
   }
@@ -102,6 +104,26 @@ export function HeroCanvas() {
 
     const timeLocation = gl.getUniformLocation(program, "u_time");
     const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
+    const bgLocation = gl.getUniformLocation(program, "u_bg");
+    const lineLocation = gl.getUniformLocation(program, "u_line");
+
+    /* Resolve a themed hex token to normalised RGB for the shader. */
+    function readColor(token: string, fallback: [number, number, number]) {
+      const raw = getComputedStyle(document.documentElement)
+        .getPropertyValue(token)
+        .trim();
+      const hex = /^#([0-9a-f]{6})$/i.exec(raw);
+      if (!hex) return fallback;
+      const n = parseInt(hex[1], 16);
+      return [
+        ((n >> 16) & 255) / 255,
+        ((n >> 8) & 255) / 255,
+        (n & 255) / 255,
+      ] as [number, number, number];
+    }
+
+    let bg = readColor("--color-hero-base", [0.98, 0.97, 1.0]);
+    let line = readColor("--color-hero-line", [0.0, 0.24, 0.7]);
 
     function resizeCanvasToDisplaySize(canvas: HTMLCanvasElement) {
       // Back the canvas at device resolution; the CSS box stays the same.
@@ -124,6 +146,8 @@ export function HeroCanvas() {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
       gl.uniform1f(timeLocation, elapsedSeconds);
+      gl.uniform3f(bgLocation, bg[0], bg[1], bg[2]);
+      gl.uniform3f(lineLocation, line[0], line[1], line[2]);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
     }
 
@@ -143,8 +167,20 @@ export function HeroCanvas() {
       render();
     }
 
+    /* The theme toggle rewrites the class on <html>; re-resolve the tokens and
+     * repaint, which matters most under reduced motion where nothing redraws. */
+    const themeObserver = new MutationObserver(() => {
+      bg = readColor("--color-hero-base", bg);
+      line = readColor("--color-hero-line", line);
+      if (reduceMotion) draw(0);
+    });
+    themeObserver.observe(document.documentElement, {
+      attributeFilter: ["class"],
+    });
+
     return () => {
       cancelAnimationFrame(animationFrameId);
+      themeObserver.disconnect();
       // Contexts are capped per-document (~16). Without an explicit release,
       // navigating to and from this route repeatedly exhausts them and the
       // canvas silently stops rendering.

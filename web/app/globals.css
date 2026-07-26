@@ -55,8 +55,28 @@
    * foregrounds are constant because the surface is always dark.
    */
   --color-footer: #1a1b22;
-  --color-on-footer: #f0f0fa;
-  --color-on-footer-variant: #c6c7d6;
+
+  /*
+   * Foregrounds for surfaces that are dark in BOTH themes — the footer, the
+   * warm-deep bands, the `ink` page-header band. `paper-white` cannot serve
+   * here: it doubles as the raised card surface, so it flips to near-black and
+   * took every "light text on a dark band" with it. These never flip.
+   */
+  --color-on-dark: #f0f0fa;
+  --color-on-dark-variant: #c6c7d6;
+
+  /*
+   * The `ink` band surface. `bg-ink-black` flips to near-white, which turned
+   * the career/team page headers into glaring light slabs; a band that is
+   * already dark has no reason to invert. Lifted slightly in dark so it still
+   * separates from the page behind it.
+   */
+  --color-band-ink: #0a0a0b;
+
+  /* Base + line colours for the hero WebGL backdrop. The shader had "Surface
+   * White" hardcoded and painted an opaque light sheet over the whole hero. */
+  --color-hero-base: #faf8ff;
+  --color-hero-line: #003eb3;
 
   /*
    * Warm counterweight to the navy. The tertiary ramp was already defined but
@@ -283,6 +303,9 @@
   /* Sits below the page rather than above it, so the footer still reads as a
    * distinct block once the page itself is dark. */
   --color-footer: #05050a;
+  --color-band-ink: #16161d;
+  --color-hero-base: #0b0b12;
+  --color-hero-line: #3f6ad8;
 }
 
 /*
@@ -291,7 +314,7 @@
  * averages mid-grey, so at 0.05 it is invisible against a near-black page.
  */
 .dark .noise-bg {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.10'/%3E%3C/svg%3E");
 }
 
 /* The page sits a step below the card surface so cards read as raised. */

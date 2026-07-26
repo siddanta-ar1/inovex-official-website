@@ -32,7 +32,7 @@ export default async function AdminLoginPage({
           </div>
 
           <div className="brutalist-border brutalist-shadow relative bg-paper-white p-8">
-            <p className="brutalist-border absolute -left-4 -top-4 bg-accent-electric px-3 py-1 font-code text-label-code text-white">
+            <p className="brutalist-border absolute -left-4 -top-4 bg-accent-electric px-3 py-1 font-code text-label-code text-on-primary">
               ADMIN PORTAL
             </p>
 

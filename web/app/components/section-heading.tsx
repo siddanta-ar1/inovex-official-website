@@ -32,11 +32,14 @@ const TONE = {
     lead: "text-on-surface-variant",
     action: "text-primary",
   },
+  /* Used only on surfaces that are dark in both themes, so the foregrounds
+   * must not flip — `paper-white` here went near-black and took the section
+   * title with it. */
   inverse: {
     eyebrow: "text-tertiary-fixed",
     rule: "bg-tertiary-fixed/30",
-    title: "text-paper-white",
-    lead: "text-outline-variant",
+    title: "text-on-dark",
+    lead: "text-on-dark-variant",
     action: "text-tertiary-fixed",
   },
 } satisfies Record<Tone, Record<string, string>>;

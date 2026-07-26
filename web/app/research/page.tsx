@@ -5,6 +5,10 @@ import { SiteHeader } from "../components/site-header";
 import { PageHeader } from "../components/page-header";
 import { SectionHeading } from "../components/section-heading";
 import {
+  CASE_STUDIES,
+  OPEN_SOURCE_REPOS,
+} from "../lib/site-data";
+import {
   AnalyticsIcon,
   ArrowRightIcon,
   BiotechIcon,
@@ -58,7 +62,7 @@ const STARTUPS = [
   {
     name: "DataMesh.io",
     status: "Active",
-    statusClass: "bg-accent-electric text-white",
+    statusClass: "bg-accent-electric text-on-primary",
     body: "Building unified data infrastructure for enterprise AI deployments. Simplifying the pipeline from data lake to model training.",
     tags: ["#AI", "#Infrastructure"],
     image: "/startup-datamesh.jpg",
@@ -86,7 +90,7 @@ export default function ResearchPage() {
             <>
               <a
                 className="brutalist-border brutalist-shadow flex sm:inline-flex justify-center items-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary w-full sm:w-auto"
-                href="#lab"
+                href="#ai-lab"
               >
                 Explore Lab <ScienceIcon className="size-5" />
               </a>
@@ -101,7 +105,7 @@ export default function ResearchPage() {
           eyebrow="#R&amp;D_LAB"
           lead="Explore our latest whitepapers, technical research, and the startups incubated within the Inovex ecosystem. We bridge the gap between academic theory and market-ready innovation."
           media={
-            <div className="brutalist-border relative hidden h-full min-h-[400px] w-full items-center justify-center overflow-hidden bg-white p-4 lg:flex">
+            <div className="brutalist-border relative hidden h-full min-h-[400px] w-full items-center justify-center overflow-hidden bg-paper-white p-4 lg:flex">
               <Image
                 alt="Technical illustration of a laboratory beaker transforming into a circuit board."
                 className="absolute inset-0 size-full object-cover opacity-80"
@@ -118,11 +122,11 @@ export default function ResearchPage() {
         />
 
         <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
-        <section className="mb-section-gap-loose scroll-mt-24" id="lab">
+        <section className="mb-section-gap-loose scroll-mt-24" id="publications">
           <SectionHeading
-            eyebrow="01 / Publications"
+            eyebrow="01 / Papers"
             lead="Latest technical publications and ongoing projects."
-            title="Research Lab"
+            title="Publications"
           />
           {/* A "View All" link lived here pointing at #lab — the section it
             * sits inside, so it scrolled to itself. Every paper is already
@@ -161,9 +165,125 @@ export default function ResearchPage() {
           </div>
         </section>
 
+        <section className="mb-section-gap-loose scroll-mt-24" id="open-source">
+          <SectionHeading
+            eyebrow="02 / Public code"
+            lead="Anything not client-confidential is published. These are the repositories that came out of the research above."
+            title="Open Source"
+          />
+
+          <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
+            {OPEN_SOURCE_REPOS.map((repo) => (
+              <a
+                className="brutalist-border interactive-card group flex h-full flex-col bg-paper-white p-8"
+                href={repo.href}
+                key={repo.name}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <CodeIcon aria-hidden className="mb-6 size-8 text-primary" />
+                <h3 className="mb-3 font-code text-headline-md text-ink-black">
+                  {repo.name}
+                </h3>
+                <p className="mb-6 grow text-body-md text-on-surface-variant">
+                  {repo.description}
+                </p>
+                <div className="flex items-center justify-between border-t border-outline-variant pt-4">
+                  <span className="font-code text-xs uppercase tracking-wider text-outline">
+                    {repo.language}
+                  </span>
+                  <span className="flex items-center gap-1 font-display text-sm text-primary group-hover:underline">
+                    View repo
+                    <ExternalLinkIcon className="size-4" />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section className="mb-section-gap-loose scroll-mt-24" id="case-studies">
+          <SectionHeading
+            eyebrow="03 / Applied work"
+            lead="Engagements written up in full — the problem as it arrived, what we changed, and what it measurably did."
+            title="Case Studies"
+          />
+
+          <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
+            {CASE_STUDIES.map((study) => (
+              <article
+                className="card-quiet flex h-full flex-col rounded-sm bg-paper-white p-8"
+                key={study.client}
+              >
+                <span className="mb-4 self-start bg-surface-container px-2 py-1 font-code text-label-code uppercase text-on-surface">
+                  {study.sector}
+                </span>
+                <h3 className="mb-4 font-display text-headline-md text-ink-black">
+                  {study.client}
+                </h3>
+                <p className="mb-3 text-body-md text-on-surface-variant">
+                  <span className="font-code text-xs uppercase tracking-wider text-outline">
+                    Challenge —{" "}
+                  </span>
+                  {study.challenge}
+                </p>
+                <p className="mb-6 grow text-body-md text-on-surface-variant">
+                  <span className="font-code text-xs uppercase tracking-wider text-outline">
+                    Outcome —{" "}
+                  </span>
+                  {study.outcome}
+                </p>
+                <p className="border-t border-outline-variant pt-4 font-display text-button text-primary">
+                  {study.metric}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* AI Lab — the standing research group the publications come out of.
+            Previously the whole page was labelled "Research Lab"; the nav now
+            treats the lab as one branch alongside publications and case work. */}
+        <section className="mb-section-gap-loose scroll-mt-24" id="ai-lab">
+          <SectionHeading
+            eyebrow="04 / The lab"
+            lead="Our standing research group. Students work alongside mentors on problems that do not have a known answer yet."
+            title="AI Lab"
+          />
+
+          <div className="brutalist-border grid grid-cols-1 gap-gutter bg-paper-white p-8 md:grid-cols-3 md:p-12">
+            {[
+              {
+                Icon: ScienceIcon,
+                title: "Federated & edge learning",
+                body: "Training useful models on devices that cannot ship their data anywhere.",
+              },
+              {
+                Icon: BiotechIcon,
+                title: "Post-quantum cryptography",
+                body: "Benchmarking lattice-based schemes on the hardware organisations actually run.",
+              },
+              {
+                Icon: AnalyticsIcon,
+                title: "Applied optimisation",
+                body: "Predictive scaling and resource allocation, measured against real infrastructure bills.",
+              },
+            ].map((area) => (
+              <div className="space-y-4" key={area.title}>
+                <area.Icon aria-hidden className="size-10 text-primary" />
+                <h3 className="font-display text-headline-md text-ink-black">
+                  {area.title}
+                </h3>
+                <p className="text-body-md text-on-surface-variant">{area.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section className="mb-section-gap-loose scroll-mt-24" id="incubator">
           <SectionHeading
-            eyebrow="02 / Portfolio"
+            eyebrow="05 / Portfolio"
             lead="Portfolio companies building the next generation of tech."
             title="Startup Incubator"
           />
@@ -218,7 +338,7 @@ export default function ResearchPage() {
 
         <section className="grid grid-cols-1 items-start gap-16 md:grid-cols-2">
           <div className="card-hero relative bg-surface-warm p-8 md:p-10">
-            <p className="brutalist-border absolute -left-4 -top-4 bg-accent-electric px-3 py-1 font-code text-label-code text-white">
+            <p className="brutalist-border absolute -left-4 -top-4 bg-accent-electric px-3 py-1 font-code text-label-code text-on-primary">
               MENTOR SPOTLIGHT
             </p>
             <div className="mb-6 mt-4 flex items-center gap-6">
@@ -325,7 +445,7 @@ export default function ResearchPage() {
                 />
               </div>
               <button
-                className="brutalist-border brutalist-shadow mt-4 flex w-full items-center justify-center gap-2 bg-ink-black py-4 font-display text-button text-white transition-colors hover:bg-on-background"
+                className="brutalist-border brutalist-shadow mt-4 flex w-full items-center justify-center gap-2 bg-ink-black py-4 font-display text-button text-paper-white transition-colors hover:bg-on-background"
                 type="button"
               >
                 Submit Application <SendIcon className="size-4" />

@@ -96,7 +96,7 @@ export default function NeuralNetProjectPage() {
               <h1 className="font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">
                 NeuralNet Topology Visualizer
               </h1>
-              <span className="bg-accent-electric px-2 py-1 font-code text-xs uppercase tracking-wider text-white">
+              <span className="bg-accent-electric px-2 py-1 font-code text-xs uppercase tracking-wider text-on-primary">
                 Active
               </span>
             </div>
@@ -170,18 +170,18 @@ export default function NeuralNetProjectPage() {
                   <Image
                     alt="Visualization of a neural network topology graph."
                     className="brutalist-border w-full object-cover colorful-image"
-                    height={512}
+                    height={1600}
                     sizes="(min-width: 640px) 33vw, 100vw"
                     src="/neuralnet-detail-a.jpg"
-                    width={512}
+                    width={1600}
                   />
                   <Image
                     alt="Detail view of sparse activation pathways."
                     className="brutalist-border w-full object-cover colorful-image"
-                    height={286}
+                    height={894}
                     sizes="(min-width: 640px) 33vw, 100vw"
                     src="/neuralnet-detail-b.jpg"
-                    width={512}
+                    width={1600}
                   />
                 </div>
               </section>
