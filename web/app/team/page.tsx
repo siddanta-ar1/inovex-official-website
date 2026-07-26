@@ -7,11 +7,13 @@ import { RocketIcon } from "../components/icons";
 import { PageHeader } from "../components/page-header";
 import { initials } from "../lib/site-data";
 
+import { ogImage } from "../lib/og-image";
+
 export const metadata: Metadata = {
   title: "Team & Mentors — Inovex",
   description:
     "The minds behind Inovex: researchers, mentors, and community builders driving the hub forward.",
-  openGraph: { title: "Team & Mentors — Inovex", description: "The minds behind Inovex: researchers, mentors, and community builders driving the hub forward." },
+  openGraph: { images: [ogImage("Team & Mentors", "People")], title: "Team & Mentors — Inovex", description: "The minds behind Inovex: researchers, mentors, and community builders driving the hub forward." },
 };
 
 /*
@@ -142,12 +144,12 @@ export default function TeamPage() {
 
           {/* The page's single call to action, and the only element on it at
               hero tier — it should not weigh the same as a bio card. */}
-          <div className="card-hero mt-section-gap-tight flex flex-col items-start justify-between gap-6 bg-surface-warm-deep p-8 md:p-12 text-paper-white md:flex-row md:items-center">
+          <div className="card-hero mt-section-gap-tight flex flex-col items-start justify-between gap-6 bg-surface-warm-deep p-8 md:p-12 text-on-dark md:flex-row md:items-center">
             <div>
               <h2 className="mb-2 font-display text-headline-md">
                 Become a Mentor
               </h2>
-              <p className="text-body-md text-surface-variant">
+              <p className="text-body-md text-on-dark-variant">
                 Share your expertise with the next generation of researchers.
               </p>
             </div>

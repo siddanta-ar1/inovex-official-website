@@ -32,6 +32,7 @@ import {
   PARTNERS,
   SERVICES,
   VENTURES_LAUNCHED,
+  enquiryMailto,
   eventDateParts,
 } from "./lib/site-data";
 
@@ -225,9 +226,9 @@ export default function Home() {
                 <div className="text-sm font-code text-outline-variant">
                   <QuoteIcon className="mr-1 inline size-4 align-middle" /> 42 Citations
                 </div>
-                <button aria-label="Download “Quantum Neural Networks: A Hybrid Approach”" className="w-10 h-10 rounded-lg border border-paper-white flex items-center justify-center hover:bg-paper-white hover:text-ink-black transition-colors duration-300" type="button">
+                <a aria-label="Request a copy of “Quantum Neural Networks: A Hybrid Approach”" className="w-10 h-10 rounded-lg border border-paper-white flex items-center justify-center hover:bg-paper-white hover:text-ink-black transition-colors duration-300" href={enquiryMailto("Paper request: Quantum Neural Networks: A Hybrid Approach")}>
                   <DownloadIcon className="size-[18px]" />
-                </button>
+                </a>
               </div>
             </InteractiveCard>
             <InteractiveCard className="md:col-span-5 bg-surface-warm text-ink-black brutalist-border p-8 group fade-in-up anim-delay-200 rounded-sm">
@@ -244,9 +245,9 @@ export default function Home() {
                 <div className="text-sm font-code text-on-surface-variant">
                   <QuoteIcon className="mr-1 inline size-4 align-middle" /> 89 Citations
                 </div>
-                <button aria-label="Download “Ethical AI Frameworks in Edge Computing”" className="w-10 h-10 rounded-lg border border-ink-black flex items-center justify-center hover:bg-ink-black hover:text-paper-white transition-colors duration-300" type="button">
+                <a aria-label="Request a copy of “Ethical AI Frameworks in Edge Computing”" className="w-10 h-10 rounded-lg border border-ink-black flex items-center justify-center hover:bg-ink-black hover:text-paper-white transition-colors duration-300" href={enquiryMailto("Paper request: Ethical AI Frameworks in Edge Computing")}>
                   <DownloadIcon className="size-[18px]" />
-                </button>
+                </a>
               </div>
             </InteractiveCard>
           </div>
@@ -257,7 +258,7 @@ export default function Home() {
           navy box that looked like every other card; as a full-bleed dark band
           with warm figures it becomes the visual anchor the page was missing.
         */}
-        <section className="mb-section-gap-loose w-full bg-surface-warm-deep text-paper-white relative overflow-hidden py-24 md:py-32 tech-grid">
+        <section className="mb-section-gap-loose w-full bg-surface-warm-deep text-on-dark relative overflow-hidden py-24 md:py-32 tech-grid">
           <div className="absolute inset-0 opacity-20 pointer-events-none noise-bg"></div>
           <div className={`${CONTAINER} relative z-10`}>
             <SectionHeading
@@ -323,12 +324,12 @@ export default function Home() {
                       </p>
                     </div>
                   </div>
-                  <button
-                    className="bg-primary text-on-primary font-display text-button px-6 py-2 brutalist-border brutalist-shadow w-full md:w-auto rounded-sm shimmer-btn"
-                    type="button"
+                  <a
+                    className="bg-primary text-on-primary font-display text-button px-6 py-2 brutalist-border brutalist-shadow w-full md:w-auto rounded-sm shimmer-btn inline-block text-center"
+                    href={enquiryMailto(`${event.cta}: ${event.title}`)}
                   >
                     {event.cta}
-                  </button>
+                  </a>
                 </div>
               );
             })}
