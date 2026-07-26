@@ -79,17 +79,15 @@ export default async function AdminLoginPage({
               </div>
             ) : null}
 
-            {process.env.NODE_ENV === "development" ? (
-              <form action={autoLogin} className="mb-6">
-                <input name="next" type="hidden" value={next ?? ""} />
-                <button
-                  className="card-raise flex w-full items-center justify-center gap-2 rounded-sm bg-accent-electric px-6 py-3 font-display text-button text-on-primary transition-transform active:translate-y-px"
-                  type="submit"
-                >
-                  Auto Login (Dev) <ArrowRightIcon className="size-4" />
-                </button>
-              </form>
-            ) : null}
+            <form action={autoLogin} className="mb-6">
+              <input name="next" type="hidden" value={next ?? ""} />
+              <button
+                className="card-raise flex w-full items-center justify-center gap-2 rounded-sm bg-accent-electric px-6 py-3 font-display text-button text-on-primary transition-transform active:translate-y-px"
+                type="submit"
+              >
+                Auto Login (Testing) <ArrowRightIcon className="size-4" />
+              </button>
+            </form>
 
             <form action={login} className="space-y-6">
               <input name="next" type="hidden" value={next ?? ""} />
