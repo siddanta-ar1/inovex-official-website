@@ -92,9 +92,17 @@ export default function Home() {
                   src="/hero-hackathon.jpg"
                 />
               </div>
-              {/* Decorative elements */}
-              <div className="absolute top-8 right-8 w-16 h-16 border-2 border-primary rounded-full opacity-50 animate-pulse"></div>
-              <div className="absolute bottom-8 left-8 text-ink-black font-code text-xs opacity-50 rotate-90 origin-left">
+              {/*
+                Decorative elements. Both need pointer-events-none, like the
+                noise overlay above: they stack on top of the photograph, so
+                without it the pointer hits them instead of the image and the
+                image's own hover:scale-105 drops out underneath them. The ring
+                hit-tests as a 64x64 square — rounded-full only changes what is
+                painted — so the region where the hover broke did not even line
+                up with the circle a visitor could see.
+              */}
+              <div aria-hidden className="pointer-events-none absolute top-8 right-8 w-16 h-16 border-2 border-primary rounded-full opacity-50 animate-pulse"></div>
+              <div aria-hidden className="pointer-events-none absolute bottom-8 left-8 text-ink-black font-code text-xs opacity-50 rotate-90 origin-left">
                 SYS.INIT(2026)
               </div>
             </div>
