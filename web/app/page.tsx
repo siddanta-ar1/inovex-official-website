@@ -423,7 +423,7 @@ export default function Home() {
 
         {/* Tech Stack & Resources */}
         <section className={`${CONTAINER} fade-in-up anim-delay-200`}>
-          <div className="blueprint-grid brutalist-border relative flex min-h-[300px] flex-col justify-center overflow-hidden rounded-sm bg-[#f0f4f8] p-6 shadow-[6px_6px_0_0_var(--color-ink-black)] md:p-12">
+          <div className="blueprint-grid brutalist-border relative flex min-h-[300px] flex-col justify-center overflow-hidden rounded-sm bg-surface-blueprint p-6 shadow-[6px_6px_0_0_var(--color-ink-black)] md:p-12">
             <div className="relative z-10 w-full">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-10 gap-4">
                 <h2 className="font-display text-headline-lg font-bold text-ink-black">Tech Stack &amp; Resources</h2>

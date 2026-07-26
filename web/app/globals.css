@@ -1,6 +1,16 @@
 @import "tailwindcss";
 
 /*
+ * Bind `dark:` to the class we control instead of the default
+ * `prefers-color-scheme` media query — otherwise a user who explicitly picks
+ * light while their OS is dark would still get `dark:` utilities applied.
+ * Almost nothing needs it (the token overrides below do the real work); it
+ * exists for the handful of cases a variable cannot express, like swapping
+ * between the light and dark logo files.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
  * Inovex — "Kinetic Innovation" design system.
  * Tokens mirror the Stitch project (projects/6941239387403731510).
  * Corporate Modern base with Brutalist accents: hard borders, offset
@@ -20,9 +30,33 @@
    * 8.82:1 on paper-white, so it stays legible on both. */
   --color-on-primary-fixed-variant: #003eb3;
 
+  /*
+   * `ink-black` and `paper-white` are ROLE tokens despite the literal names:
+   * ink-black is text, borders and the brutalist offset shadow, paper-white is
+   * the raised card surface. They are used ~266 and ~100 times, so the dark
+   * theme flips their values rather than migrating every call site — which
+   * also makes the `bg-ink-black text-paper-white` inversion cards keep
+   * working, since both ends flip together and the card stays a contrast card.
+   */
   --color-ink-black: #0a0a0b;
   --color-paper-white: #fdfdfd;
   --color-accent-electric: #0052ff;
+
+  /* The page sits one step below the card surface. */
+  --color-page: #f4f4f5;
+  /* Blueprint panel on the home page; was a hardcoded #f0f4f8. */
+  --color-surface-blueprint: #f0f4f8;
+
+  /*
+   * The footer is an inverted dark block in BOTH themes, so it needs its own
+   * roles. It was built from `bg-on-background` + `text-surface-variant`,
+   * which invert — in dark that turned the footer into a glaring light slab
+   * with dark-on-dark text. Only the background moves between themes; the
+   * foregrounds are constant because the surface is always dark.
+   */
+  --color-footer: #1a1b22;
+  --color-on-footer: #f0f0fa;
+  --color-on-footer-variant: #c6c7d6;
 
   /*
    * Warm counterweight to the navy. The tertiary ramp was already defined but
@@ -167,9 +201,102 @@
   --radius-xl: 0.75rem;
 }
 
-/* The page sits on a light gray so paper-white cards read as raised. */
+/*
+ * Non-@theme themed values: these are consumed by hand-written CSS below
+ * rather than by generated utilities, so they live outside @theme.
+ * `rule-line` was a hardcoded ink tint that vanished on a dark page.
+ */
+:root {
+  --rule-line: rgb(10 10 11 / 0.05);
+  --tech-line: rgb(0 62 179 / 0.1);
+  color-scheme: light;
+}
+
+/*
+ * Dark theme. Every value below overrides a token declared in @theme, so the
+ * whole site re-themes without a single `dark:` class in the markup.
+ *
+ * The M3 `*-fixed` roles are deliberately absent: "fixed" means the colour is
+ * the same in both themes by definition, so primary-fixed, tertiary-fixed and
+ * their on-* pairs stay exactly as declared above and keep working as accent
+ * chips on dark surfaces.
+ */
+.dark {
+  color-scheme: dark;
+
+  /* Structure and surfaces — the two role tokens flip. */
+  --color-ink-black: #eceef7;
+  --color-paper-white: #16161d;
+  --color-page: #08080b;
+  --color-background: #0e0e14;
+  --color-surface-blueprint: #111820;
+
+  --color-on-background: #e4e5f0;
+  --color-surface: #0e0e14;
+  --color-surface-bright: #2b2b36;
+  --color-surface-dim: #0a0a0e;
+  --color-surface-container-lowest: #0a0a0e;
+  --color-surface-container-low: #14141b;
+  --color-surface-container: #1a1a23;
+  --color-surface-container-high: #23232e;
+  --color-surface-container-highest: #2b2b36;
+  --color-surface-variant: #2b2b36;
+  --color-surface-tint: #b5c4ff;
+  --color-on-surface: #e4e5f0;
+  --color-on-surface-variant: #c3c4d4;
+  --color-inverse-surface: #e4e5f0;
+  --color-inverse-on-surface: #1a1b22;
+
+  /* Primary inverts: the deep navy is unreadable on a dark surface. */
+  --color-primary: #b5c4ff;
+  --color-on-primary: #001552;
+  --color-primary-container: #1c3f9e;
+  --color-on-primary-container: #dce1ff;
+  --color-inverse-primary: #002a81;
+
+  /* Warm ramp. Tertiary flips so `bg-tertiary text-on-tertiary` badges stay
+   * legible; the warm band surfaces darken rather than invert. */
+  --color-tertiary: #ffb59b;
+  --color-on-tertiary: #5c1600;
+  --color-tertiary-container: #8a2501;
+  --color-on-tertiary-container: #ffdbd1;
+  --color-surface-warm: #241812;
+  --color-surface-warm-deep: #32190c;
+
+  --color-secondary: #c8c6ca;
+  --color-on-secondary: #303033;
+  --color-secondary-container: #46464a;
+  --color-on-secondary-container: #e4e1e6;
+
+  --color-outline: #9394a6;
+  --color-outline-variant: #3d3e4b;
+  --color-accent-electric: #7ba3ff;
+
+  --color-error: #ffb4ab;
+  --color-on-error: #690005;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+
+  --rule-line: rgb(236 238 247 / 0.07);
+  --tech-line: rgb(181 196 255 / 0.09);
+
+  /* Sits below the page rather than above it, so the footer still reads as a
+   * distinct block once the page itself is dark. */
+  --color-footer: #05050a;
+}
+
+/*
+ * The grain is baked into a data URI, so its opacity cannot be driven by a
+ * custom property. Dark gets its own copy at a higher opacity — RGB noise
+ * averages mid-grey, so at 0.05 it is invisible against a near-black page.
+ */
+.dark .noise-bg {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.18'/%3E%3C/svg%3E");
+}
+
+/* The page sits a step below the card surface so cards read as raised. */
 body {
-  background-color: #f4f4f5;
+  background-color: var(--color-page);
   color: var(--color-on-background);
   font-family: var(--font-body);
 }
@@ -238,15 +365,15 @@ body {
 /* Blueprint grid — the "technical schematic" backdrop for lab-facing pages. */
 @utility grid-pattern {
   background-image:
-    linear-gradient(to right, rgb(10 10 11 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(10 10 11 / 0.05) 1px, transparent 1px);
+    linear-gradient(to right, var(--rule-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--rule-line) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 @utility tech-grid {
   background-image: 
-      linear-gradient(rgba(0, 62, 179, 0.1) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0, 62, 179, 0.1) 1px, transparent 1px);
+      linear-gradient(var(--tech-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--tech-line) 1px, transparent 1px);
   background-size: 20px 20px;
 }
 
