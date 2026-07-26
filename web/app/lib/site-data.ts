@@ -54,9 +54,9 @@ export type Partner = {
 };
 
 /*
- * Partner row on the home page. Seven logos were supplied as real files;
- * Dream IT club stays a wordmark until artwork arrives, which is why `logo`
- * is optional rather than pointing at a placeholder.
+ * Partner row on the home page. Every partner now has real artwork, but
+ * `logo` stays optional so the next one added can render as a wordmark
+ * rather than forcing a placeholder file.
  *
  * Only BOSC and CodeForChange ship with transparency. The rest have their
  * background baked in at five different values — MistriVai #f4f4f4, CCT
@@ -83,7 +83,7 @@ export const PARTNERS: Partner[] = [
     chipClass: CHIP_DARK,
   },
   { name: "CodeForChange", logo: "/partner-cfc.png", width: 512, height: 260 },
-  { name: "Dream IT club" },
+  { name: "Dream IT club", logo: "/partner-dream.jpg", width: 512, height: 512 },
 ];
 
 export type EventSpeaker = {
