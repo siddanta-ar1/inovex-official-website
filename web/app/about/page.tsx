@@ -125,7 +125,7 @@ export default function AboutPage() {
 
         {/* Impact figures. Same IMPACT_STATS the home page reads, so the two
             cannot drift apart. */}
-        <section className="relative w-full overflow-hidden bg-surface-warm-deep py-24 tech-grid md:py-32">
+        <section className="relative w-full overflow-hidden bg-surface-warm-deep band-glow py-24 tech-grid md:py-32">
           <div className="pointer-events-none absolute inset-0 opacity-20 noise-bg" />
           <div className="relative z-10 mx-auto w-full max-w-7xl px-margin-mobile md:px-margin-desktop">
             <SectionHeading

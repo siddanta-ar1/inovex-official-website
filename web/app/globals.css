@@ -146,7 +146,10 @@
   /* Type scale */
   /* Page <h1> only. Pushed 64 -> 76 to stay clearly above the new `section`
    * step; mobile <h1>s use `headline-lg-mobile` and are unaffected. */
-  --text-display: 76px;
+  /* Fluid so it cannot overflow a narrow screen. Also covers the one call
+   * site (/about figures) that used `text-display` with no mobile variant and
+   * rendered at 76px on a phone. */
+  --text-display: clamp(38px, 7.2vw, 76px);
   --text-display--line-height: 1.04;
   --text-display--letter-spacing: -0.03em;
   --text-display--font-weight: 700;
@@ -160,7 +163,7 @@
    * opener reads as a landmark, and the 56 -> 24 drop to card titles is a real
    * step rather than the old 40 -> 24 shuffle.
    */
-  --text-section: 56px;
+  --text-section: clamp(30px, 5.2vw, 56px);
   --text-section--line-height: 1.05;
   --text-section--letter-spacing: -0.03em;
   --text-section--font-weight: 700;
@@ -207,7 +210,7 @@
   /* 8px rhythm */
   --spacing-base: 8px;
   --spacing-gutter: 24px;
-  --spacing-margin-mobile: 16px;
+  --spacing-margin-mobile: clamp(16px, 4.5vw, 24px);
   --spacing-margin-desktop: 64px;
   /*
    * Three steps, not one. Every band on the site used to be separated by the
@@ -215,9 +218,16 @@
    * different weight got identical breathing room. Pair `tight` with sections
    * that continue the previous thought, `loose` to isolate a full-bleed band.
    */
-  --spacing-section-gap-tight: 72px;
-  --spacing-section-gap: 120px;
-  --spacing-section-gap-loose: 176px;
+  /*
+   * Fluid, not fixed. These were flat pixel values applied identically at
+   * every width — on a 375x667 phone a single 176px gap was a quarter of the
+   * viewport of empty space, and the three-step rhythm collapsed into "all
+   * equally huge". clamp() keeps the desktop values and the ratios between
+   * them while letting the whole scale shrink with the screen.
+   */
+  --spacing-section-gap-tight: clamp(40px, 8vw, 72px);
+  --spacing-section-gap: clamp(56px, 11vw, 120px);
+  --spacing-section-gap-loose: clamp(76px, 15vw, 176px);
 
   /*
    * Shape. Was deliberately sharp (2-12px) for the brutalist look; the client
@@ -320,6 +330,11 @@
   --color-error-container: #93000a;
   --color-on-error-container: #ffdad6;
 
+  /* Dark needs a touch more, since a low-alpha wash on near-black is
+   * otherwise imperceptible. */
+  --glow-a: rgb(181 196 255 / 0.10);
+  --glow-b: rgb(255 177 207 / 0.07);
+  --glow-c: rgb(124 156 255 / 0.07);
   --rule-line: rgb(236 238 247 / 0.045);
   --tech-line: rgb(181 196 255 / 0.09);
 
@@ -346,6 +361,25 @@
  */
 .dark .noise-bg {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/*
+ * Ambient page wash. The redesign stripped the brutalist weight but left flat
+ * fills behind, which is what read as "not premium" — nothing on the page had
+ * depth or a light source. Fixed rather than scrolling so it behaves like
+ * ambient light rather than a decorative band, and pointer-events:none so it
+ * can never intercept a click.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 12% -5%, var(--glow-a), transparent 68%),
+    radial-gradient(52% 40% at 88% 4%, var(--glow-b), transparent 66%),
+    radial-gradient(70% 50% at 50% 108%, var(--glow-c), transparent 72%);
 }
 
 /* The page sits a step below the card surface so cards read as raised. */
@@ -612,6 +646,28 @@ body {
   height: 2.75rem;
   border-radius: var(--radius-md);
   flex-shrink: 0;
+}
+
+/*
+ * Full-bleed dark bands were a single flat fill edge to edge. This adds a
+ * soft off-centre light source so they read as lit rather than painted.
+ * Sits under the band's own content via a negative-index layer on an
+ * isolated stacking context.
+ */
+@utility band-glow {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(45% 60% at 18% 0%, rgb(255 255 255 / 0.07), transparent 70%),
+      radial-gradient(40% 55% at 82% 100%, var(--glow-b), transparent 72%);
+  }
 }
 
 @keyframes fadeInUp {

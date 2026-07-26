@@ -180,7 +180,7 @@ export default function CareerPage() {
         {/* Life at Inovex — full-bleed band so the culture section reads as its
             own thing rather than a third list of rows. */}
         <section
-          className="relative w-full scroll-mt-32 overflow-hidden bg-surface-warm-deep py-24 tech-grid md:py-32"
+          className="relative w-full scroll-mt-32 overflow-hidden bg-surface-warm-deep band-glow py-24 tech-grid md:py-32"
           id="life"
         >
           <div className="pointer-events-none absolute inset-0 opacity-20 noise-bg" />

@@ -95,7 +95,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   return (
     <button
       aria-label={`${LABEL[theme]}. Activate to change.`}
-      className={`flex size-10 shrink-0 items-center justify-center rounded-sm border border-card-border bg-paper-white text-ink-black transition-colors hover:bg-surface-container ${className}`}
+      className={`flex size-11 min-h-11 min-w-11 shrink-0 items-center justify-center rounded-sm border border-card-border bg-paper-white text-ink-black transition-colors hover:bg-surface-container ${className}`}
       onClick={cycle}
       title={LABEL[theme]}
       type="button"

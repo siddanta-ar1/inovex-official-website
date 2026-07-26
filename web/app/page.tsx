@@ -80,7 +80,7 @@ export default function Home() {
                 </Link>
               </div>
             </div>
-            <div className="relative h-[400px] lg:h-[600px] w-full brutalist-border bg-paper-white overflow-hidden p-4 fade-in-up anim-delay-400 interactive-card">
+            <div className="relative h-[240px] sm:h-[320px] md:h-[400px] lg:h-[600px] w-full brutalist-border bg-paper-white overflow-hidden p-4 fade-in-up anim-delay-400 interactive-card">
               <div className="absolute inset-0 opacity-10 pointer-events-none noise-bg"></div>
               <div className="relative size-full overflow-hidden rounded-sm">
                 <Image
@@ -226,7 +226,7 @@ export default function Home() {
                 <div className="text-sm font-code text-outline-variant">
                   <QuoteIcon className="mr-1 inline size-4 align-middle" /> 42 Citations
                 </div>
-                <a aria-label="Request a copy of “Quantum Neural Networks: A Hybrid Approach”" className="w-10 h-10 rounded-lg border border-paper-white flex items-center justify-center hover:bg-paper-white hover:text-ink-black transition-colors duration-300" href={enquiryMailto("Paper request: Quantum Neural Networks: A Hybrid Approach")}>
+                <a aria-label="Request a copy of “Quantum Neural Networks: A Hybrid Approach”" className="size-11 min-h-11 min-w-11 rounded-lg border border-paper-white flex items-center justify-center hover:bg-paper-white hover:text-ink-black transition-colors duration-300" href={enquiryMailto("Paper request: Quantum Neural Networks: A Hybrid Approach")}>
                   <DownloadIcon className="size-[18px]" />
                 </a>
               </div>
@@ -245,7 +245,7 @@ export default function Home() {
                 <div className="text-sm font-code text-on-surface-variant">
                   <QuoteIcon className="mr-1 inline size-4 align-middle" /> 89 Citations
                 </div>
-                <a aria-label="Request a copy of “Ethical AI Frameworks in Edge Computing”" className="w-10 h-10 rounded-lg border border-ink-black flex items-center justify-center hover:bg-ink-black hover:text-paper-white transition-colors duration-300" href={enquiryMailto("Paper request: Ethical AI Frameworks in Edge Computing")}>
+                <a aria-label="Request a copy of “Ethical AI Frameworks in Edge Computing”" className="size-11 min-h-11 min-w-11 rounded-lg border border-ink-black flex items-center justify-center hover:bg-ink-black hover:text-paper-white transition-colors duration-300" href={enquiryMailto("Paper request: Ethical AI Frameworks in Edge Computing")}>
                   <DownloadIcon className="size-[18px]" />
                 </a>
               </div>
@@ -258,7 +258,7 @@ export default function Home() {
           navy box that looked like every other card; as a full-bleed dark band
           with warm figures it becomes the visual anchor the page was missing.
         */}
-        <section className="mb-section-gap-loose w-full bg-surface-warm-deep text-on-dark relative overflow-hidden py-24 md:py-32 tech-grid">
+        <section className="mb-section-gap-loose w-full bg-surface-warm-deep text-on-dark relative overflow-hidden band-glow py-24 md:py-32 tech-grid">
           <div className="absolute inset-0 opacity-20 pointer-events-none noise-bg"></div>
           <div className={`${CONTAINER} relative z-10`}>
             <SectionHeading
@@ -270,7 +270,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-12 border-t border-tertiary-fixed/20 pt-16">
               {IMPACT_STATS.map((stat) => (
                 <div className="space-y-4" key={stat.label}>
-                  <div className="font-display text-[80px] leading-none font-bold text-on-dark tracking-tighter">
+                  <div className="font-display text-[clamp(46px,11vw,80px)] leading-none font-bold text-on-dark tracking-tighter">
                     <AnimatedCounter value={stat.value} />
                     <span className="text-tertiary-fixed">{stat.suffix}</span>
                   </div>
