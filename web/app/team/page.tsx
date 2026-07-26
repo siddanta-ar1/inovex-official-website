@@ -18,6 +18,11 @@ export const metadata: Metadata = {
  * `image: null` renders an initials monogram instead. Two members previously
  * reused a colleague's portrait file, which showed the wrong person's face
  * next to their name.
+ *
+ * Alok is null on purpose: the file supplied for him was a generic grey
+ * silhouette avatar rather than a photograph of him. The branded monogram is
+ * both more honest and better looking than stock filler, so it stands until a
+ * real portrait exists.
  */
 const PEOPLE: {
   name: string;
@@ -35,10 +40,10 @@ const PEOPLE: {
   },
   {
     name: "Siddanta Sodari",
-    role: "Founding Member",
+    role: "Innovation Manager",
     body: "Core contributor and early stage architect.",
     tags: ["#core", "#architecture"],
-    image: "/team-2.jpg",
+    image: "/team-siddanta.jpg",
   },
   {
     name: "Dipesh Timilsina",
@@ -56,17 +61,17 @@ const PEOPLE: {
   },
   {
     name: "Alok Shrestha",
-    role: "Founding Member",
+    role: "Tech Manager",
     body: "Spearheading tech initiatives and mentorship.",
     tags: ["#mentorship", "#tech"],
     image: null,
   },
   {
     name: "Neerajan Subedi",
-    role: "Founding Member",
+    role: "Project Manager",
     body: "Building scalable infrastructure and systems.",
     tags: ["#infrastructure", "#systems"],
-    image: null,
+    image: "/team-neerajan.jpg",
   },
 ];
 
