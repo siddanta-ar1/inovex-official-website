@@ -28,10 +28,10 @@ const PEOPLE: {
 }[] = [
   {
     name: "Aashutosh Devkota",
-    role: "Founder",
+    role: "Founder & CEO",
     body: "Leading the vision and strategy for Inovex Innovation Hub.",
     tags: ["#vision", "#leadership"],
-    image: "/team-1.jpg",
+    image: "/team-aashutosh.jpg",
   },
   {
     name: "Siddanta Sodari",
@@ -42,17 +42,17 @@ const PEOPLE: {
   },
   {
     name: "Dipesh Timilsina",
-    role: "Founding Member",
+    role: "Execution Manager",
     body: "Driving the engineering and development ecosystem.",
     tags: ["#engineering", "#dev"],
-    image: "/team-3.jpg",
+    image: "/team-dipesh.jpg",
   },
   {
     name: "Bibhid Dawadi",
-    role: "Founding Member",
+    role: "Outreach Manager",
     body: "Managing operations and community growth.",
     tags: ["#operations", "#community"],
-    image: "/team-4.jpg",
+    image: "/team-bibhid.jpg",
   },
   {
     name: "Alok Shrestha",
