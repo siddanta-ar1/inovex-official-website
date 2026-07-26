@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import {SiteFooter} from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { PageHeader } from "../components/page-header";
-import { TeamContent } from "../components/team-content";
+import { RocketIcon } from "../components/icons";
+import { TEAM, initials } from "../lib/site-data";
+
 import { ogImage } from "../lib/og-image";
 
 export const metadata: Metadata = {
