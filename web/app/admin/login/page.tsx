@@ -19,6 +19,7 @@ export default async function AdminLoginPage({
 }) {
   const { error, next } = await searchParams;
   const demo = isDemoEnabled();
+  const dev = process.env.NODE_ENV === "development";
 
   return (
     <main id="main" className="grid-pattern flex min-h-screen items-center justify-center p-4">
@@ -79,7 +80,7 @@ export default async function AdminLoginPage({
               </div>
             ) : null}
 
-            {process.env.NODE_ENV === "development" ? (
+            {dev ? (
               <form action={autoLogin} className="mb-6">
                 <input name="next" type="hidden" value={next ?? ""} />
                 <button
