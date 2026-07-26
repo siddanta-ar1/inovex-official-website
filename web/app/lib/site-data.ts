@@ -38,6 +38,37 @@ export const IMPACT_STATS: ImpactStat[] = [
 export const VENTURES_LAUNCHED = IMPACT_STATS[1];
 export const FUNDING_SECURED = "$50k+";
 
+export type Partner = {
+  name: string;
+  /** Path under /public. Omit when no logo has been supplied yet. */
+  logo?: string;
+  /** Intrinsic size of the file, for next/image. */
+  width?: number;
+  height?: number;
+};
+
+/*
+ * Partner row on the home page. Five logos were supplied as real files; the
+ * rest stay as wordmarks until artwork arrives, which is why `logo` is
+ * optional rather than pointing at a placeholder.
+ *
+ * Only BOSC ships with transparency. The others have their background baked
+ * in — MistriVai #f4f4f4, CCT white, KrixNova near-white, and Sagea a solid
+ * blue tile — so they are rendered inside a white chip rather than dropped
+ * straight onto the warm band, where they would read as mismatched
+ * rectangles of slightly different whites.
+ */
+export const PARTNERS: Partner[] = [
+  { name: "MistriVai", logo: "/partner-mistrivai.jpg", width: 512, height: 512 },
+  { name: "KrixNova", logo: "/partner-krixnova.jpg", width: 512, height: 512 },
+  { name: "BOSC", logo: "/partner-bosc.png", width: 512, height: 121 },
+  { name: "CCT IT club", logo: "/partner-cct.jpg", width: 512, height: 512 },
+  { name: "Sagea AI", logo: "/partner-sagea.jpg", width: 200, height: 200 },
+  { name: "QubitsForChange" },
+  { name: "CodeForChange" },
+  { name: "Dream IT club" },
+];
+
 export type EventSpeaker = {
   name: string;
   role: string;

@@ -28,6 +28,7 @@ import {
   EVENTS,
   FUNDING_SECURED,
   IMPACT_STATS,
+  PARTNERS,
   VENTURES_LAUNCHED,
   eventDateParts,
 } from "./lib/site-data";
@@ -299,15 +300,40 @@ export default function Home() {
           <div className="text-center mb-8">
             <h3 className="font-code text-sm text-tertiary uppercase tracking-widest">Supported By Industry Leaders</h3>
           </div>
-          <div className="opacity-70 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-700 w-full overflow-hidden">
+          {/*
+            Grayscale at rest, colour on hover — the usual partner-row
+            treatment, and here it also evens out five logos that arrived with
+            five different background whites.
+          */}
+          <div className="w-full overflow-hidden opacity-80 grayscale transition-all duration-700 hover:opacity-100 hover:grayscale-0">
             <InfiniteMarquee speed={25}>
-              <div className="font-display text-4xl md:text-5xl font-bold tracking-tighter text-ink-black/80 px-8">MistriVai</div>
-              <div className="font-display text-4xl md:text-5xl font-bold tracking-tighter text-ink-black/80 px-8 italic">KrixNova</div>
-              <div className="font-display text-4xl md:text-5xl font-bold tracking-tighter text-ink-black/80 px-8">QubitsForChange</div>
-              <div className="font-display text-4xl md:text-5xl font-bold tracking-tighter text-ink-black/80 px-8">CodeForChange</div>
-              <div className="font-display text-4xl md:text-5xl font-bold tracking-tighter text-ink-black/80 px-8 border-2 border-ink-black/80 p-2 transform -skew-x-6">BOSC</div>
-              <div className="font-display text-4xl md:text-5xl font-bold tracking-tighter text-ink-black/80 px-8">CCT IT club</div>
-              <div className="font-display text-4xl md:text-5xl font-bold tracking-tighter text-ink-black/80 px-8 underline decoration-4 decoration-primary underline-offset-8">Dream IT club</div>
+              {PARTNERS.map((partner) =>
+                partner.logo ? (
+                  /* Fixed chip height, `object-contain` inside: the supplied
+                     art is a mix of 1:1 squares and one 4:1 banner, so
+                     constraining width instead would render BOSC tiny. */
+                  <div
+                    className="mx-6 flex h-24 w-44 shrink-0 items-center justify-center rounded-sm border-2 border-ink-black/80 bg-white p-4"
+                    key={partner.name}
+                  >
+                    <Image
+                      alt={`${partner.name} logo`}
+                      className="max-h-full w-auto object-contain"
+                      height={partner.height ?? 512}
+                      sizes="176px"
+                      src={partner.logo}
+                      width={partner.width ?? 512}
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className="mx-6 flex h-24 shrink-0 items-center px-2 font-display text-4xl font-bold tracking-tighter text-ink-black/80 md:text-5xl"
+                    key={partner.name}
+                  >
+                    {partner.name}
+                  </div>
+                ),
+              )}
             </InfiniteMarquee>
           </div>
         </section>
