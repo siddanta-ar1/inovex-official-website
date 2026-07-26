@@ -18,369 +18,246 @@
  */
 @theme {
   /* Core brand */
-  --color-primary: #1d4ed8;
+  --color-primary: #00AEEF;
   --color-on-primary: #ffffff;
-  --color-primary-container: #2563eb;
-  /* Was #a2b6ff, tuned for the old #003eb3 navy. Against the brighter
-   * container blue it measured 2.63:1 — white restores it to 5.17:1. */
+  --color-primary-container: #008fcc;
   --color-on-primary-container: #ffffff;
-  --color-primary-fixed: #dce1ff;
-  --color-primary-fixed-dim: #b5c4ff;
-  --color-inverse-primary: #b5c4ff;
-  --color-on-primary-fixed: #001552;
-  /* Lower-emphasis pair for `primary-fixed` surfaces — 6.95:1 on #dce1ff,
-   * 8.82:1 on paper-white, so it stays legible on both. */
-  --color-on-primary-fixed-variant: #1e40af;
+  --color-primary-fixed: #e6f7fe;
+  --color-primary-fixed-dim: #b3e9fc;
+  --color-inverse-primary: #b3e9fc;
+  --color-on-primary-fixed: #00364d;
+  --color-on-primary-fixed-variant: #005a80;
 
-  /*
-   * `ink-black` and `paper-white` are ROLE tokens despite the literal names:
-   * ink-black is text, borders and the brutalist offset shadow, paper-white is
-   * the raised card surface. They are used ~266 and ~100 times, so the dark
-   * theme flips their values rather than migrating every call site — which
-   * also makes the `bg-ink-black text-paper-white` inversion cards keep
-   * working, since both ends flip together and the card stays a contrast card.
-   */
-  --color-ink-black: #0a0a0b;
+  --color-ink-black: #161920;
   --color-paper-white: #ffffff;
-  --color-accent-electric: #0052ff;
+  --color-accent-electric: #F15D22;
 
-  /* The page sits one step below the card surface. */
-  --color-page: #f7f8fa;
-  /* Blueprint panel on the home page; was a hardcoded #f0f4f8. */
-  --color-surface-blueprint: #f8fafc;
+  --color-page: #ffffff;
+  --color-surface-blueprint: #f9fafb;
 
-  /*
-   * The footer is an inverted dark block in BOTH themes, so it needs its own
-   * roles. It was built from `bg-on-background` + `text-surface-variant`,
-   * which invert — in dark that turned the footer into a glaring light slab
-   * with dark-on-dark text. Only the background moves between themes; the
-   * foregrounds are constant because the surface is always dark.
-   */
-  --color-footer: #1a1b22;
+  --color-footer: #0a0a0a;
 
-  /*
-   * Foregrounds for surfaces that are dark in BOTH themes — the footer, the
-   * warm-deep bands, the `ink` page-header band. `paper-white` cannot serve
-   * here: it doubles as the raised card surface, so it flips to near-black and
-   * took every "light text on a dark band" with it. These never flip.
-   */
-  --color-on-dark: #f0f0fa;
-  --color-on-dark-variant: #c6c7d6;
+  --color-on-dark: #f9fafb;
+  --color-on-dark-variant: #d1d5db;
 
-  /*
-   * The `ink` band surface. `bg-ink-black` flips to near-white, which turned
-   * the career/team page headers into glaring light slabs; a band that is
-   * already dark has no reason to invert. Lifted slightly in dark so it still
-   * separates from the page behind it.
-   */
-  --color-band-ink: #0a0a0b;
+  --color-band-ink: #111111;
 
-  /* Base + line colours for the hero WebGL backdrop. The shader had "Surface
-   * White" hardcoded and painted an opaque light sheet over the whole hero. */
-  --color-hero-base: #faf8ff;
-  --color-hero-line: #003eb3;
-
-  /*
-   * Warm counterweight to the blue. Rose rather than the original burnt
-   * orange, which fought the brighter #1d4ed8 primary. The tertiary ramp was already defined but
-   * used almost nowhere, so the public pages read as three values — navy,
-   * ink, paper — repeated for the length of the site. These are the two steps
-   * that band-level surfaces actually need: a deep ink-warm for dark bands and
-   * a pale wash for light ones. Both pair with existing on-* tokens.
-   * Measured: #2c0a1c carries on-dark at 15.89:1 and tertiary-fixed at
-   * 13.98:1; #fff1f6 carries ink-black at 18.06:1 and the 10-12px `outline`
-   * metadata text at 5.63:1. The tightest pairing in the ramp is actually
-   * tertiary-container vs on-tertiary-container at 4.66:1 — check that one
-   * first if these values are ever retuned again.
-   */
-  --color-surface-warm: #fff1f6;
-  --color-surface-warm-deep: #2c0a1c;
+  --color-surface-warm: #fff9f0;
+  --color-surface-warm-deep: #4d1d0a;
 
   /* Surfaces */
   --color-background: #ffffff;
-  --color-on-background: #1a1b22;
+  --color-on-background: #222222;
   --color-surface: #ffffff;
   --color-surface-bright: #ffffff;
-  --color-surface-dim: #d9d9e3;
+  --color-surface-dim: #f3f4f6;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f9fafb;
-  --color-surface-container: #f3f4f6;
-  --color-surface-container-high: #eceef2;
-  --color-surface-container-highest: #e5e7eb;
-  --color-surface-variant: #e2e1ec;
-  --color-surface-tint: #2a55c9;
-  --color-on-surface: #1a1b22;
-  --color-on-surface-variant: #434653;
-  --color-inverse-surface: #2f3038;
-  --color-inverse-on-surface: #f0f0fa;
+  --color-surface-container-low: #f8fafc;
+  --color-surface-container: #f1f5f9;
+  --color-surface-container-high: #e2e8f0;
+  --color-surface-container-highest: #cbd5e1;
+  --color-surface-variant: #e2e8f0;
+  --color-surface-tint: #00aeef;
+  --color-on-surface: #161920;
+  --color-on-surface-variant: #56657F;
+  --color-inverse-surface: #1e293b;
+  --color-inverse-on-surface: #f8fafc;
 
   /* Secondary / tertiary */
-  --color-secondary: #5f5e61;
+  --color-secondary: #00A94F;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #e4e1e6;
-  --color-on-secondary-container: #656467;
-  --color-tertiary: #6d1440;
+  --color-secondary-container: #e6f7ed;
+  --color-on-secondary-container: #004520;
+  --color-tertiary: #6740A5;
   --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #9c1458;
-  --color-on-tertiary-container: #ffb0d0;
-  --color-tertiary-fixed: #ffd9e6;
-  --color-on-tertiary-fixed: #3d0021;
+  --color-tertiary-container: #ece5f6;
+  --color-on-tertiary-container: #2b1b45;
+  --color-tertiary-fixed: #e0d4f3;
+  --color-on-tertiary-fixed: #201036;
 
   /* Outlines & status */
-  /* Was #747685, which measured 4.42:1 on paper-white and 3.47:1 on
-   * surface-container-highest — below AA, and it carries 10–12px metadata
-   * text all over the site. #5f6072 is the same hue at 4.77:1 worst case. */
-  --color-outline: #5f6072;
-  --color-outline-variant: #c4c5d6;
-  --color-error: #ba1a1a;
+  --color-outline: #94a3b8;
+  --color-outline-variant: #cbd5e1;
+  --color-error: #D0232B;
   --color-on-error: #ffffff;
-  --color-error-container: #ffdad6;
-  --color-on-error-container: #93000a;
+  --color-error-container: #fbe9ea;
+  --color-on-error-container: #550e12;
 
-  /* Type families — wired to next/font in layout.tsx */
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-headline: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-hanken-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-code: var(--font-jetbrains-mono), ui-monospace, monospace;
+  /* Type families */
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-headline: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-code: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   /* Type scale */
-  /* Page <h1> only. Pushed 64 -> 76 to stay clearly above the new `section`
-   * step; mobile <h1>s use `headline-lg-mobile` and are unaffected. */
-  /* Fluid so it cannot overflow a narrow screen. Also covers the one call
-   * site (/about figures) that used `text-display` with no mobile variant and
-   * rendered at 76px on a phone. */
-  --text-display: clamp(38px, 7.2vw, 76px);
-  --text-display--line-height: 1.04;
-  --text-display--letter-spacing: -0.03em;
-  --text-display--font-weight: 700;
+  --text-display: clamp(42px, 8vw, 84px);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.04em;
+  --text-display--font-weight: 800;
 
-  /*
-   * Section titles. `headline-lg` (40px) used to carry every section heading on
-   * every page — 38 usages — which left each page with no typographic climax:
-   * "Core Initiatives", "Research Highlights" and "Upcoming Events" all shouted
-   * at the same volume as each other and nearly the same as the page <h1>.
-   * `section` sits deliberately between display and headline-md so a section
-   * opener reads as a landmark, and the 56 -> 24 drop to card titles is a real
-   * step rather than the old 40 -> 24 shuffle.
-   */
-  --text-section: clamp(30px, 5.2vw, 56px);
-  --text-section--line-height: 1.05;
+  --text-section: clamp(32px, 5.5vw, 64px);
+  --text-section--line-height: 1.1;
   --text-section--letter-spacing: -0.03em;
-  --text-section--font-weight: 700;
+  --text-section--font-weight: 800;
 
-  --text-section-mobile: 34px;
-  --text-section-mobile--line-height: 1.1;
+  --text-section-mobile: 36px;
+  --text-section-mobile--line-height: 1.15;
   --text-section-mobile--letter-spacing: -0.02em;
-  --text-section-mobile--font-weight: 700;
+  --text-section-mobile--font-weight: 800;
 
-  --text-headline-lg: 40px;
+  --text-headline-lg: 44px;
   --text-headline-lg--line-height: 1.2;
   --text-headline-lg--font-weight: 700;
+  --text-headline-lg--letter-spacing: -0.02em;
 
-  --text-headline-lg-mobile: 32px;
+  --text-headline-lg-mobile: 34px;
   --text-headline-lg-mobile--line-height: 1.2;
   --text-headline-lg-mobile--font-weight: 700;
 
-  --text-headline-md: 24px;
+  --text-headline-md: 28px;
   --text-headline-md--line-height: 1.3;
-  --text-headline-md--font-weight: 600;
+  --text-headline-md--font-weight: 700;
 
-  --text-headline-sm: 20px;
+  --text-headline-sm: 22px;
   --text-headline-sm--line-height: 1.3;
   --text-headline-sm--font-weight: 600;
 
-  --text-body-lg: 18px;
+  --text-body-lg: 20px;
   --text-body-lg--line-height: 1.6;
   --text-body-lg--font-weight: 400;
 
-  --text-body-md: 16px;
+  --text-body-md: 17px;
   --text-body-md--line-height: 1.6;
   --text-body-md--font-weight: 400;
 
-  --text-label-code: 14px;
-  --text-label-code--line-height: 1.4;
-  --text-label-code--letter-spacing: 0.05em;
+  --text-label-code: 15px;
+  --text-label-code--line-height: 1.5;
+  --text-label-code--letter-spacing: 0.02em;
   --text-label-code--font-weight: 500;
 
-  --text-button: 16px;
+  --text-button: 17px;
   --text-button--line-height: 1;
-  --text-button--letter-spacing: 0.02em;
+  --text-button--letter-spacing: 0.01em;
   --text-button--font-weight: 600;
 
   /* 8px rhythm */
   --spacing-base: 8px;
-  --spacing-gutter: 24px;
-  --spacing-margin-mobile: clamp(16px, 4.5vw, 24px);
-  --spacing-margin-desktop: 64px;
-  /*
-   * Three steps, not one. Every band on the site used to be separated by the
-   * same 120px, which made the page read as a metronome — content of wildly
-   * different weight got identical breathing room. Pair `tight` with sections
-   * that continue the previous thought, `loose` to isolate a full-bleed band.
-   */
-  /*
-   * Fluid, not fixed. These were flat pixel values applied identically at
-   * every width — on a 375x667 phone a single 176px gap was a quarter of the
-   * viewport of empty space, and the three-step rhythm collapsed into "all
-   * equally huge". clamp() keeps the desktop values and the ratios between
-   * them while letting the whole scale shrink with the screen.
-   */
-  --spacing-section-gap-tight: clamp(40px, 8vw, 72px);
-  --spacing-section-gap: clamp(56px, 11vw, 120px);
-  --spacing-section-gap-loose: clamp(76px, 15vw, 176px);
+  --spacing-gutter: 32px;
+  --spacing-margin-mobile: clamp(20px, 5vw, 32px);
+  --spacing-margin-desktop: 80px;
 
-  /*
-   * Shape. Was deliberately sharp (2-12px) for the brutalist look; the client
-   * reference is soft and rounded, so the whole scale steps up. `rounded-sm`
-   * appears ~70 times in markup, so moving the token softens those too.
-   */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 0.875rem;
-  --radius-xl: 1.125rem;
+  --spacing-section-gap-tight: clamp(48px, 9vw, 80px);
+  --spacing-section-gap: clamp(64px, 12vw, 140px);
+  --spacing-section-gap-loose: clamp(80px, 16vw, 180px);
 
-  /*
-   * Elevation. Replaces the hard 4px offset shadow. Tuned low and neutral —
-   * the reference separates cards with a hairline and barely-there depth, not
-   * with weight.
-   */
-  --shadow-1: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
-  --shadow-2: 0 2px 4px rgb(16 24 40 / 0.05), 0 4px 8px rgb(16 24 40 / 0.06);
-  --shadow-3: 0 2px 6px rgb(16 24 40 / 0.06), 0 8px 20px rgb(16 24 40 / 0.08);
-  --shadow-4: 0 4px 10px rgb(16 24 40 / 0.07), 0 16px 32px rgb(16 24 40 / 0.10);
+  /* Shape */
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.5rem;
 
-  /* Hairlines that carry the card edges. */
-  --color-card-border: #e5e7eb;
-  --color-card-border-strong: #d0d5dd;
+  /* Elevation */
+  --shadow-1: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-3: 0 12px 32px rgba(0, 0, 0, 0.1);
+  --shadow-4: 0 20px 48px rgba(0, 0, 0, 0.12);
+
+  /* Hairlines */
+  --color-card-border: rgba(0, 0, 0, 0.06);
+  --color-card-border-strong: rgba(0, 0, 0, 0.12);
+
+  /* Tinted Shadows */
+  --shadow-primary: 0 10px 30px -10px rgba(0, 174, 239, 0.4);
+  --shadow-primary-hover: 0 20px 40px -10px rgba(0, 174, 239, 0.5);
 }
 
-/*
- * Non-@theme themed values: these are consumed by hand-written CSS below
- * rather than by generated utilities, so they live outside @theme.
- * `rule-line` was a hardcoded ink tint that vanished on a dark page.
- */
 :root {
-  --rule-line: rgb(16 24 40 / 0.022);
-  --tech-line: rgb(29 78 216 / 0.05);
+  --rule-line: rgba(0, 0, 0, 0.05);
+  --tech-line: rgba(0, 174, 239, 0.1);
   color-scheme: light;
 }
 
-/*
- * Dark theme. Every value below overrides a token declared in @theme, so the
- * whole site re-themes without a single `dark:` class in the markup.
- *
- * The M3 `*-fixed` roles are deliberately absent: "fixed" means the colour is
- * the same in both themes by definition, so primary-fixed, tertiary-fixed and
- * their on-* pairs stay exactly as declared above and keep working as accent
- * chips on dark surfaces.
- */
 .dark {
   color-scheme: dark;
 
-  /* Structure and surfaces — the two role tokens flip. */
-  --color-ink-black: #eceef7;
-  --color-paper-white: #16161d;
-  --color-page: #08080b;
-  --color-background: #0e0e14;
-  --color-surface-blueprint: #111820;
+  --color-ink-black: #ffffff;
+  --color-paper-white: #171A23;
+  --color-page: #0F1117;
+  --color-background: #0F1117;
+  --color-surface-blueprint: #14171F;
 
-  --color-on-background: #e4e5f0;
-  --color-surface: #0e0e14;
-  --color-surface-bright: #2b2b36;
-  --color-surface-dim: #0a0a0e;
-  --color-surface-container-lowest: #0a0a0e;
-  --color-surface-container-low: #14141b;
-  --color-surface-container: #1a1a23;
-  --color-surface-container-high: #23232e;
-  --color-surface-container-highest: #2b2b36;
-  --color-surface-variant: #2b2b36;
-  --color-surface-tint: #b5c4ff;
-  --color-on-surface: #e4e5f0;
-  --color-on-surface-variant: #c3c4d4;
-  --color-inverse-surface: #e4e5f0;
-  --color-inverse-on-surface: #1a1b22;
+  --color-on-background: #f8fafc;
+  --color-surface: #171A23;
+  --color-surface-bright: #232734;
+  --color-surface-dim: #0F1117;
+  --color-surface-container-lowest: #0a0b0f;
+  --color-surface-container-low: #171A23;
+  --color-surface-container: #1C202B;
+  --color-surface-container-high: #232734;
+  --color-surface-container-highest: #2C3140;
+  --color-surface-variant: #232734;
+  --color-surface-tint: #b3e9fc;
+  --color-on-surface: #f1f5f9;
+  --color-on-surface-variant: #94a3b8;
+  --color-inverse-surface: #f8fafc;
+  --color-inverse-on-surface: #111111;
 
-  /* Primary inverts: the deep navy is unreadable on a dark surface. */
-  --color-primary: #b5c4ff;
-  --color-on-primary: #001552;
-  --color-primary-container: #1c3f9e;
-  --color-on-primary-container: #dce1ff;
-  --color-inverse-primary: #002a81;
+  --color-primary: #00AEEF;
+  --color-on-primary: #00364d;
+  --color-primary-container: #007bb3;
+  --color-on-primary-container: #e6f7fe;
+  --color-inverse-primary: #005a80;
 
-  /* Warm ramp. Tertiary flips so `bg-tertiary text-on-tertiary` badges stay
-   * legible; the warm band surfaces darken rather than invert. */
-  --color-tertiary: #ffb1cf;
-  --color-on-tertiary: #5c0a30;
-  --color-tertiary-container: #9c1458;
-  --color-on-tertiary-container: #ffd9e6;
-  --color-surface-warm: #26121c;
-  --color-surface-warm-deep: #33101f;
+  --color-tertiary: #a080d8;
+  --color-on-tertiary: #190a33;
+  --color-tertiary-container: #472b7a;
+  --color-on-tertiary-container: #d9cbf2;
+  --color-surface-warm: #261611;
+  --color-surface-warm-deep: #3f2219;
 
-  --color-secondary: #c8c6ca;
-  --color-on-secondary: #303033;
-  --color-secondary-container: #46464a;
-  --color-on-secondary-container: #e4e1e6;
+  --color-secondary: #33bb72;
+  --color-on-secondary: #00220f;
+  --color-secondary-container: #007736;
+  --color-on-secondary-container: #ccf2dc;
 
-  --color-outline: #9394a6;
-  --color-outline-variant: #3d3e4b;
-  --color-accent-electric: #7ba3ff;
+  --color-outline: #64748b;
+  --color-outline-variant: #334155;
+  --color-accent-electric: #f5885e;
 
-  --color-error: #ffb4ab;
-  --color-on-error: #690005;
-  --color-error-container: #93000a;
-  --color-on-error-container: #ffdad6;
+  --color-error: #d95157;
+  --color-on-error: #3b0609;
+  --color-error-container: #8c161d;
+  --color-on-error-container: #fbe9ea;
 
-  /* Dark needs a touch more, since a low-alpha wash on near-black is
-   * otherwise imperceptible. */
-  --glow-a: rgb(181 196 255 / 0.10);
-  --glow-b: rgb(255 177 207 / 0.07);
-  --glow-c: rgb(124 156 255 / 0.07);
-  --rule-line: rgb(236 238 247 / 0.045);
-  --tech-line: rgb(181 196 255 / 0.09);
+  --rule-line: rgba(255, 255, 255, 0.08);
+  --tech-line: rgba(0, 174, 239, 0.2);
 
-  /* Sits below the page rather than above it, so the footer still reads as a
-   * distinct block once the page itself is dark. */
-  --color-footer: #05050a;
-  --color-band-ink: #16161d;
-  /* Depth on dark comes from the surface step and the hairline, not shadow —
-   * a black shadow on a near-black page is simply not visible. */
-  --color-card-border: #2b2b36;
-  --color-card-border-strong: #3d3e4b;
-  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.30);
-  --shadow-2: 0 2px 6px rgb(0 0 0 / 0.36);
-  --shadow-3: 0 6px 16px rgb(0 0 0 / 0.42);
-  --shadow-4: 0 12px 28px rgb(0 0 0 / 0.50);
-  --color-hero-base: #0b0b12;
-  --color-hero-line: #3f6ad8;
+  --color-footer: #0a0a0a;
+  --color-band-ink: #000000;
+  
+  --color-card-border: rgba(255, 255, 255, 0.08);
+  --color-card-border-strong: rgba(255, 255, 255, 0.15);
+  --shadow-1: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-3: 0 12px 32px rgba(0, 0, 0, 0.7);
+  --shadow-4: 0 20px 48px rgba(0, 0, 0, 0.8);
+  --shadow-primary: 0 10px 30px -10px rgba(0, 174, 239, 0.2);
+  --shadow-primary-hover: 0 20px 40px -10px rgba(0, 174, 239, 0.3);
 }
+
+/* The dark-mode copy of the grain went with it — see `noise-bg` below. */
 
 /*
- * The grain is baked into a data URI, so its opacity cannot be driven by a
- * custom property. Dark gets its own copy at a higher opacity — RGB noise
- * averages mid-grey, so at 0.05 it is invisible against a near-black page.
+ * The ambient page wash lived here — three fixed radial gradients behind the
+ * page. Removed with the rest of the "kinetic" layer: the reference separates
+ * content with surface steps and hairlines, and a tinted light source under
+ * everything is the opposite of that.
+ *
+ * Worth knowing if it is ever reinstated: --glow-a/b/c were only ever declared
+ * inside `.dark`, so in light mode the custom properties were undefined, the
+ * whole `background` shorthand was invalid at computed-value time, and the
+ * wash never rendered at all. It was a dark-mode-only effect by accident.
  */
-.dark .noise-bg {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-}
-
-/*
- * Ambient page wash. The redesign stripped the brutalist weight but left flat
- * fills behind, which is what read as "not premium" — nothing on the page had
- * depth or a light source. Fixed rather than scrolling so it behaves like
- * ambient light rather than a decorative band, and pointer-events:none so it
- * can never intercept a click.
- */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 45% at 12% -5%, var(--glow-a), transparent 68%),
-    radial-gradient(52% 40% at 88% 4%, var(--glow-b), transparent 66%),
-    radial-gradient(70% 50% at 50% 108%, var(--glow-c), transparent 72%);
-}
 
 /* The page sits a step below the card surface so cards read as raised. */
 body {
@@ -440,9 +317,20 @@ body {
 }
 
 
-/* Subtle paper grain — the "workshop/lab" texture from the logo. */
+/*
+ * Paper grain, retired. It was the "workshop/lab" texture pulled from the
+ * logo, and it is exactly the kind of surface decoration the reference does
+ * without — flat neutral surfaces, separated by a step in value and a
+ * hairline.
+ *
+ * Kept as a no-op utility rather than deleted from its 8 call sites, matching
+ * what `colorful-image` already does below. The class names stay valid, the
+ * markup does not churn, and reinstating the texture is a one-line change.
+ */
 @utility noise-bg {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.018'/%3E%3C/svg%3E");
+  /* `none` rather than an empty rule: Tailwind rejects a property-less
+   * @utility, and asserting no texture is what this now means. */
+  background-image: none;
 }
 
 /*
@@ -459,19 +347,20 @@ body {
 }
 
 
-/* Blueprint grid — the "technical schematic" backdrop for lab-facing pages. */
+/*
+ * The "technical schematic" backdrops, retired. Three utilities drew ruled
+ * graph paper behind lab-facing sections; the reference uses plain surfaces
+ * and lets the content carry the page.
+ *
+ * All three are no-ops rather than deletions — 28 call sites between them,
+ * and see `noise-bg` for the reasoning.
+ */
 @utility grid-pattern {
-  background-image:
-    linear-gradient(to right, var(--rule-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--rule-line) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: none;
 }
 
 @utility tech-grid {
-  background-image: 
-      linear-gradient(var(--tech-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--tech-line) 1px, transparent 1px);
-  background-size: 20px 20px;
+  background-image: none;
 }
 
 /*
@@ -515,31 +404,19 @@ body {
   }
 }
 
-@keyframes shimmer {
-  0% { transform: translateX(-100%) rotate(30deg); }
-  100% { transform: translateX(100%) rotate(30deg); }
-}
-
+/*
+ * The sweeping highlight that crossed a button on hover, retired. Buttons in
+ * the reference respond with a flat colour step and nothing else; a travelling
+ * gloss reads as decoration on top of an already-clear affordance.
+ *
+ * No-op rather than deleted, for the same reason as `noise-bg`: 5 call sites
+ * keep working untouched. The `position: relative; overflow: hidden` pair is
+ * kept because call sites lean on it for their own absolutely-positioned
+ * children — dropping it would move unrelated content.
+ */
 @utility shimmer-btn {
   position: relative;
   overflow: hidden;
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
-    transform: skewX(-20deg);
-    transition: all 0.5s ease;
-  }
-  
-  &:hover::after {
-    left: 150%;
-    transition: all 0.7s ease;
-  }
 }
 
 /*
@@ -653,20 +530,19 @@ body {
  * Sits under the band's own content via a negative-index layer on an
  * isolated stacking context.
  */
+/*
+ * The lit-band effect is gone with the rest of the ambient layer; dark bands
+ * are now flat fills. It had the same latent fault as the page wash: the
+ * second gradient referenced --glow-b, which is only declared inside `.dark`,
+ * so in light mode the shorthand was invalid and neither gradient painted.
+ *
+ * `isolation: isolate` stays. Call sites put negative-z-index children inside
+ * these bands, and without the isolated stacking context those children escape
+ * behind the band's own background.
+ */
 @utility band-glow {
   position: relative;
   isolation: isolate;
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(45% 60% at 18% 0%, rgb(255 255 255 / 0.07), transparent 70%),
-      radial-gradient(40% 55% at 82% 100%, var(--glow-b), transparent 72%);
-  }
 }
 
 /*
@@ -725,13 +601,9 @@ body {
 @utility anim-delay-300 { animation-delay: 300ms; }
 @utility anim-delay-400 { animation-delay: 400ms; }
 
-/* Blueprint panel backdrop — was an inline style that silently overrode the
- * `tech-grid` class applied alongside it. */
+/* Blueprint panel backdrop — retired alongside `grid-pattern` / `tech-grid`. */
 @utility blueprint-grid {
-  background-image:
-    linear-gradient(to right, var(--rule-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--rule-line) 1px, transparent 1px);
-  background-size: 30px 30px;
+  background-image: none;
 }
 
 /* Horizontal filter rows scroll without a visible scrollbar. */
@@ -744,15 +616,8 @@ body {
   }
 }
 
-#hero-canvas {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
-}
+/* The WebGL hero backdrop and its positioning rule are gone — the hero is a
+ * plain surface now, and HeroCanvas has been removed with it. */
 
 @keyframes marquee-scroll {
   from { transform: translateX(0); }
@@ -779,4 +644,98 @@ body {
 @utility mask-image-gradient {
   mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+/*
+ * Float keyframes — translation only, deliberately.
+ *
+ * These used to animate `transform: translateY(...) rotate(...)`, while the
+ * call sites also carry a Tailwind rotate utility (rotate-12, -rotate-6,
+ * rotate-[24deg]). In v4 those utilities emit the standalone `rotate`
+ * property, not a transform function, so the two composed instead of one
+ * overriding the other and every tile rendered at double its intended angle —
+ * the rotate-12 tile sat at 24deg, the rotate-[24deg] tile at 69deg.
+ *
+ * Keeping rotation entirely in the utility classes leaves one owner for the
+ * angle, and the keyframes just bob.
+ */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes floatMedium {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes floatFast {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@utility animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@utility animate-float-medium {
+  animation: floatMedium 4s ease-in-out infinite;
+}
+
+@utility animate-float-fast {
+  animation: floatFast 3s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@utility animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@utility animate-marquee-fast {
+  animation: marquee 25s linear infinite;
+}
+
+/*
+ * Gradient text.
+ *
+ * The transparent fill is gated behind @supports rather than declared
+ * unconditionally. Clipping a background to glyphs is the only thing making
+ * these letters visible, so anywhere that is unsupported the previous version
+ * left `color: transparent` standing on its own — invisible text, with no
+ * indication anything had gone wrong. The solid colour below is what a browser
+ * lands on instead.
+ *
+ * Apply this to the element that directly contains the text. The background is
+ * painted by this element and clipped to its own glyphs, so putting it on an
+ * ancestor while the text sits in a positioned descendant paints the two in
+ * different stacking layers and the gradient never reaches the letters.
+ */
+@utility text-gradient-primary {
+  color: var(--color-primary);
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    background: linear-gradient(135deg, var(--color-primary) 0%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+/*
+ * Stopped in CSS as well as in JS. The component also gates on
+ * useReducedMotion, but that only takes effect after hydration — this holds
+ * from first paint, and does not depend on which of two competing animation
+ * utilities happens to win the cascade.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-medium,
+  .animate-float-fast {
+    animation: none;
+  }
 }

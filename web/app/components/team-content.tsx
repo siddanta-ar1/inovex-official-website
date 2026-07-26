@@ -10,10 +10,6 @@ import { TABS, TEAM, type TeamCategory } from "../lib/team-data";
 export function TeamContent() {
   const [activeTab, setActiveTab] = useState<TeamCategory>("leadership");
   const currentMembers = TEAM[activeTab] ?? [];
-  const totalMembers = Object.values(TEAM).reduce(
-    (sum, group) => sum + group.length,
-    0,
-  );
 
   return (
     <div className="grid-pattern">
@@ -124,15 +120,3 @@ export function TeamContent() {
   );
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="brutalist-border bg-paper-white px-6 py-12 text-center">
-      <h3 className="font-display text-headline-md text-ink-black">
-        {value}
-      </h3>
-      <p className="mt-3 font-code text-xs uppercase tracking-[0.2em] text-primary-fixed">
-        {label}
-      </p>
-    </div>
-  );
-}
