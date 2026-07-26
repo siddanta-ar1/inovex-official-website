@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { FadeIn } from "../components/fade-in";
+import { CONTACT_EMAIL, CONTACT_MAILTO } from "../lib/site-data";
 
 /*
  * Fixed, not `new Date()`. This page is statically prerendered, so a live date
  * rendered the build timestamp — every unrelated deploy silently restamped the
  * policy as freshly updated. Bump these by hand when the text actually changes.
  */
-const LAST_UPDATED = "2026-07-25";
-const LAST_UPDATED_LABEL = "July 25, 2026";
+const LAST_UPDATED = "2026-07-26";
+const LAST_UPDATED_LABEL = "July 26, 2026";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Inovex",
@@ -46,7 +47,7 @@ export default function PrivacyPage() {
                 <p>We implement standard security measures to maintain the safety of your personal information. However, no transmission over the internet or electronic storage method is 100% secure.</p>
                 
                 <h2>4. Your Rights</h2>
-                <p>You have the right to access, correct, or request deletion of your personal data at any time. Contact us at <a href="mailto:privacy@inovex.com" className="text-primary hover:underline">privacy@inovex.com</a> for assistance.</p>
+                <p>You have the right to access, correct, or request deletion of your personal data at any time. Contact us at <a href={CONTACT_MAILTO} className="text-primary hover:underline">{CONTACT_EMAIL}</a> for assistance.</p>
                 
                 <h2>5. Changes to This Policy</h2>
                 <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.</p>

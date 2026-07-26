@@ -10,6 +10,13 @@
  * markup and still needs confirming against real records before launch.
  */
 
+/**
+ * The one public address for the hub. Anything that prints or links an email
+ * reads from here so the footer and the legal pages can't drift apart.
+ */
+export const CONTACT_EMAIL = "contact@inovexhq.tech";
+export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
+
 export type ImpactStat = {
   value: number;
   suffix: string;
