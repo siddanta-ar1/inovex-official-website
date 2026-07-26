@@ -89,13 +89,13 @@ export default function DataMeshProfilePage() {
               {/* Was href="#dashboard" — no such element, so it jumped to the
                 * top of the page. Inert until the real dashboard URL exists. */}
               <a href="/contact"
-                className="brutalist-border brutalist-shadow inline-flex w-fit items-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
+                className="card-edge card-raise inline-flex w-fit items-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
               >
                 Live Dashboard <ExternalLinkIcon className="size-4" />
               </a>
             </div>
 
-            <div className="brutalist-border relative min-h-[280px] overflow-hidden bg-paper-white p-4">
+            <div className="card-edge relative min-h-[280px] overflow-hidden bg-paper-white p-4">
               <Image
                 alt="Abstract visualization of a distributed data network."
                 className="size-full object-cover colorful-image"
@@ -141,7 +141,7 @@ export default function DataMeshProfilePage() {
           <section className="grid grid-cols-1 gap-gutter md:grid-cols-2">
             {MILESTONES.map((milestone) => (
               <article
-                className="brutalist-border interactive-card bg-paper-white p-8"
+                className="card-edge interactive-card bg-paper-white p-8"
                 key={milestone.title}
               >
                 <div className="mb-4 flex items-center gap-3">

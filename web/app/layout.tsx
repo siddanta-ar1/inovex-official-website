@@ -76,7 +76,7 @@ export default function RootLayout({
       </head>
       <body className="noise-bg flex min-h-screen flex-col">
         <a
-          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:brutalist-border focus-visible:bg-paper-white focus-visible:px-4 focus-visible:py-2 focus-visible:font-display focus-visible:text-button focus-visible:text-ink-black"
+          className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-[100] focus-visible:card-edge focus-visible:bg-paper-white focus-visible:px-4 focus-visible:py-2 focus-visible:font-display focus-visible:text-button focus-visible:text-ink-black"
           href="#main"
         >
           Skip to main content

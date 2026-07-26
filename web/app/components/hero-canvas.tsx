@@ -156,23 +156,57 @@ export function HeroCanvas() {
       animationFrameId = requestAnimationFrame(render);
     }
 
-    // Reduced motion still gets the texture, just frozen — no rAF loop and no
-    // continuous GPU work draining battery for a decorative backdrop.
+    /*
+     * Three reasons to paint once and stop rather than run the loop:
+     *
+     *  - the visitor asked for reduced motion;
+     *  - a phone-sized viewport, where a decorative rAF shader is pure battery
+     *    cost on the device least able to afford it, and the backdrop is
+     *    mostly hidden behind the hero content anyway;
+     *  - a low-memory device, which `deviceMemory` reports where supported.
+     *
+     * A single frame still gives the texture, so nothing looks broken.
+     */
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    if (reduceMotion) {
+    const smallViewport = window.matchMedia("(max-width: 767px)").matches;
+    const lowMemory =
+      typeof (navigator as Navigator & { deviceMemory?: number })
+        .deviceMemory === "number" &&
+      (navigator as Navigator & { deviceMemory?: number }).deviceMemory! <= 4;
+
+    const staticOnly = reduceMotion || smallViewport || lowMemory;
+
+    if (staticOnly) {
       draw(0);
     } else {
       render();
     }
+
+    /*
+     * Rotating a phone, or dragging a desktop window narrow, crosses the
+     * breakpoint. Re-evaluate so the loop starts or stops to match rather
+     * than being decided once at mount.
+     */
+    const widthQuery = window.matchMedia("(max-width: 767px)");
+    function onWidthChange() {
+      const nowStatic = reduceMotion || widthQuery.matches || lowMemory;
+      cancelAnimationFrame(animationFrameId);
+      if (nowStatic) {
+        draw(0);
+      } else {
+        render();
+      }
+    }
+    widthQuery.addEventListener("change", onWidthChange);
 
     /* The theme toggle rewrites the class on <html>; re-resolve the tokens and
      * repaint, which matters most under reduced motion where nothing redraws. */
     const themeObserver = new MutationObserver(() => {
       bg = readColor("--color-hero-base", bg);
       line = readColor("--color-hero-line", line);
-      if (reduceMotion) draw(0);
+      if (staticOnly) draw(0);
     });
     themeObserver.observe(document.documentElement, {
       attributeFilter: ["class"],
@@ -180,6 +214,7 @@ export function HeroCanvas() {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      widthQuery.removeEventListener("change", onWidthChange);
       themeObserver.disconnect();
       // Contexts are capped per-document (~16). Without an explicit release,
       // navigating to and from this route repeatedly exhausts them and the

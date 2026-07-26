@@ -110,7 +110,7 @@ export function ActionButton({
                 ref={dialogRef}
                 role="dialog"
               >
-                <div className="brutalist-border brutalist-shadow bg-paper-white p-6">
+                <div className="card-edge card-raise bg-paper-white p-6">
                   <h2
                     className="mb-2 font-display text-headline-sm text-ink-black"
                     id={headingId}
@@ -130,7 +130,7 @@ export function ActionButton({
                       Cancel
                     </button>
                     <button
-                      className="brutalist-shadow bg-primary px-4 py-2 font-display text-button text-on-primary transition-transform active:translate-y-1 active:shadow-none"
+                      className="card-raise bg-primary px-4 py-2 font-display text-button text-on-primary transition-transform active:translate-y-1 active:shadow-none"
                       onClick={close}
                       type="button"
                     >

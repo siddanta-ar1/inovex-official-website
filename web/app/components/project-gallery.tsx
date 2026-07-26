@@ -93,7 +93,7 @@ export function ProjectGallery({
 
       <div className="grow">
         {shown.length === 0 ? (
-          <div className="brutalist-border bg-paper-white p-8 md:p-12">
+          <div className="card-edge bg-paper-white p-8 md:p-12">
             <h3 className="mb-2 font-display text-headline-md text-ink-black">
               Nothing here yet
             </h3>
@@ -106,7 +106,7 @@ export function ProjectGallery({
           <div className="grid grid-cols-1 gap-gutter lg:grid-cols-2">
             {shown.map((project) => (
               <article
-                className="brutalist-border interactive-card group flex flex-col bg-paper-white"
+                className="card-edge interactive-card group flex flex-col bg-paper-white"
                 key={project.title}
               >
                 <div className="relative aspect-video overflow-hidden border-b border-card-border">

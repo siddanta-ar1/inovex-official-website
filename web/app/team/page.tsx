@@ -5,7 +5,7 @@ import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { RocketIcon } from "../components/icons";
 import { PageHeader } from "../components/page-header";
-import { initials } from "../lib/site-data";
+import { TEAM, initials } from "../lib/site-data";
 
 import { ogImage } from "../lib/og-image";
 
@@ -15,67 +15,6 @@ export const metadata: Metadata = {
     "The minds behind Inovex: researchers, mentors, and community builders driving the hub forward.",
   openGraph: { images: [ogImage("Team & Mentors", "People")], title: "Team & Mentors — Inovex", description: "The minds behind Inovex: researchers, mentors, and community builders driving the hub forward." },
 };
-
-/*
- * `image: null` renders an initials monogram instead. Two members previously
- * reused a colleague's portrait file, which showed the wrong person's face
- * next to their name.
- *
- * Alok is null on purpose: the file supplied for him was a generic grey
- * silhouette avatar rather than a photograph of him. The branded monogram is
- * both more honest and better looking than stock filler, so it stands until a
- * real portrait exists.
- */
-const PEOPLE: {
-  name: string;
-  role: string;
-  body: string;
-  tags: string[];
-  image: string | null;
-}[] = [
-  {
-    name: "Aashutosh Devkota",
-    role: "Founder & CEO",
-    body: "Leading the vision and strategy for Inovex Innovation Hub.",
-    tags: ["#vision", "#leadership"],
-    image: "/team-aashutosh.jpg",
-  },
-  {
-    name: "Siddanta Sodari",
-    role: "Innovation Manager",
-    body: "Core contributor and early stage architect.",
-    tags: ["#core", "#architecture"],
-    image: "/team-siddanta.jpg",
-  },
-  {
-    name: "Dipesh Timilsina",
-    role: "Execution Manager",
-    body: "Driving the engineering and development ecosystem.",
-    tags: ["#engineering", "#dev"],
-    image: "/team-dipesh.jpg",
-  },
-  {
-    name: "Bibhid Dawadi",
-    role: "Outreach Manager",
-    body: "Managing operations and community growth.",
-    tags: ["#operations", "#community"],
-    image: "/team-bibhid.jpg",
-  },
-  {
-    name: "Alok Shrestha",
-    role: "Tech Manager",
-    body: "Spearheading tech initiatives and mentorship.",
-    tags: ["#mentorship", "#tech"],
-    image: null,
-  },
-  {
-    name: "Neerajan Subedi",
-    role: "Project Manager",
-    body: "Building scalable infrastructure and systems.",
-    tags: ["#infrastructure", "#systems"],
-    image: "/team-neerajan.jpg",
-  },
-];
 
 export default function TeamPage() {
   return (
@@ -93,9 +32,9 @@ export default function TeamPage() {
         <div className="grid-pattern">
         <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
           <div className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-4">
-            {PEOPLE.map((person) => (
+            {TEAM.map((person) => (
               <article
-                className="brutalist-border interactive-card group flex flex-col bg-paper-white"
+                className="card-edge interactive-card group flex flex-col bg-paper-white"
                 key={person.name}
               >
                 <div className="relative aspect-square overflow-hidden border-b border-card-border">

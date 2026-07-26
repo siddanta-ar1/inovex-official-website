@@ -21,7 +21,7 @@ export function EmptyState({
   action?: { label: string; href: string };
 }) {
   return (
-    <div className="brutalist-border bg-paper-white p-8 md:p-12">
+    <div className="card-edge bg-paper-white p-8 md:p-12">
       <h3 className="mb-2 font-display text-headline-md text-ink-black">
         {title}
       </h3>
