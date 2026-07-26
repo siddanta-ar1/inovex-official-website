@@ -1,253 +1,325 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { FadeIn } from "../../../components/fade-in";
-import { ActionButton } from "../../../components/action-button";
 import {
-  ArrowRightIcon,
   CalendarIcon,
-  ClockIcon,
+  CubeIcon,
   DocumentIcon,
-  EditIcon,
-  FilterIcon,
   FolderIcon,
   GroupsIcon,
-  PlusIcon,
-  SearchIcon,
-  TrashIcon,
+  HubIcon,
+  RocketIcon,
+  SchoolIcon,
+  WorkIcon,
 } from "../../../components/icons";
+import {
+  ADDITIONAL_SERVICES,
+  CASE_STUDIES,
+  EVENTS,
+  HACKATHONS,
+  INTERNSHIPS,
+  JOB_OPENINGS,
+  LEARNING_TRACKS,
+  MICRO_DEGREES,
+  OPEN_SOURCE_REPOS,
+  PARTNERS,
+  SERVICES,
+  SHOWCASE_PROJECTS,
+  TEAM,
+  WORKSHOPS,
+  onlyVerified,
+} from "../../../lib/site-data";
+import {
+  Badge,
+  ButtonLink,
+  PageHeader,
+  Panel,
+  PanelMain,
+  SectionTitle,
+  Table,
+  TableScroll,
+  Tbody,
+  Td,
+  Th,
+  Thead,
+  Tr,
+} from "../ui";
 
 export const metadata: Metadata = {
-  title: "Content Management — Inovex Admin",
+  title: "Content library — Inovex Admin",
+  description: "Everything the public site publishes, and where to edit it.",
 };
+
+/*
+ * The index over everything the site publishes.
+ *
+ * The panel this replaces was a bento of invented whitepapers — "Quantum State
+ * Entanglement Protocols", "Neural Mesh V2 Core" — none of which appear
+ * anywhere on the site. It managed content that did not exist while the real
+ * collections had no panel at all.
+ *
+ * This is now two things: a router into the four collections that do have a
+ * panel, and an honest inventory of the eleven that do not. Those are edited in
+ * site-data.ts today, and saying so is more useful than a fake editor.
+ */
+
+type Collection = {
+  label: string;
+  count: number;
+  where: string;
+  note: string;
+};
+
+/** Collections with a dedicated panel. */
+const MANAGED = [
+  {
+    href: "/admin/events",
+    label: "Events",
+    icon: CalendarIcon,
+    count: EVENTS.length,
+    note: "Workshops, town halls and showcases.",
+    surfaces: "Home page, /events",
+  },
+  {
+    href: "/admin/projects",
+    label: "Projects",
+    icon: CubeIcon,
+    count:
+      SHOWCASE_PROJECTS.length + OPEN_SOURCE_REPOS.length + CASE_STUDIES.length,
+    note: "Showcase work, repositories and case studies.",
+    surfaces: "/projects, /research",
+  },
+  {
+    href: "/admin/team",
+    label: "Team",
+    icon: GroupsIcon,
+    count: TEAM.length,
+    note: "The roster and their portraits.",
+    surfaces: "/team",
+  },
+  {
+    href: "/admin/partners",
+    label: "Partners",
+    icon: HubIcon,
+    count: PARTNERS.length,
+    note: "Partner organisations and logo artwork.",
+    surfaces: "Home page",
+  },
+];
+
+/*
+ * Collections without a panel yet. Listed rather than hidden: an operator
+ * looking for "where do I change the services page?" should find an answer
+ * here, even when the answer is "in the repository, for now".
+ */
+const UNMANAGED: Collection[] = [
+  {
+    label: "Services",
+    count: SERVICES.length + ADDITIONAL_SERVICES.length,
+    where: "/services",
+    note: "Commercial offerings and deliverables.",
+  },
+  {
+    label: "Learning tracks",
+    count: LEARNING_TRACKS.length,
+    where: "/initiatives",
+    note: "Multi-phase curriculum roadmaps.",
+  },
+  {
+    label: "Micro-degrees",
+    count: MICRO_DEGREES.length,
+    where: "/initiatives",
+    note: "Durations still need confirming against the real schedule.",
+  },
+  {
+    label: "Workshops",
+    count: WORKSHOPS.length,
+    where: "/community",
+    note: "One-off sessions by format and level.",
+  },
+  {
+    label: "Hackathons",
+    count: HACKATHONS.length,
+    where: "/community",
+    note: "Recurring build events.",
+  },
+  {
+    label: "Job openings",
+    count: JOB_OPENINGS.length,
+    where: "/career",
+    note: "Illustrative. Replace or hide before launch.",
+  },
+  {
+    label: "Internships",
+    count: INTERNSHIPS.length,
+    where: "/career",
+    note: "Illustrative. Replace or hide before launch.",
+  },
+];
+
+const unverifiedCount =
+  OPEN_SOURCE_REPOS.length -
+  onlyVerified(OPEN_SOURCE_REPOS).length +
+  (CASE_STUDIES.length - onlyVerified(CASE_STUDIES).length);
 
 export default function AdminContentPage() {
   return (
-    <FadeIn delay={0.1} className="flex-grow w-full">
-      <main className="flex w-full flex-col gap-12 px-4 py-8 md:px-8" id="main">
-      {/* Page Header & Actions */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-card-border pb-6">
-        <div>
-          <span className="font-code text-label-code text-primary mb-2 block uppercase tracking-wider">
-            Lab Administration
-          </span>
-          <h1 className="font-display text-headline-lg-mobile md:text-headline-lg text-ink-black">
-            Content Management
-          </h1>
-          <p className="text-body-lg text-on-surface-variant mt-2 max-w-2xl">
-            Manage whitepapers, project repositories, and event schedules for the research lab.
-          </p>
-        </div>
-        <div className="flex items-center gap-4 w-full md:w-auto">
-          <ActionButton 
-            className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-ink-black text-paper-white font-display text-button px-6 py-3 rounded-sm card-raise hover:bg-on-surface-variant transition-all active:translate-y-1 active:shadow-none"
-            title="Create New Content"
-            actionText="Are you sure you want to create a new content entry?"
-          >
-            <PlusIcon className="size-5" />
-            Create New
-          </ActionButton>
-        </div>
-      </div>
+    <FadeIn className="flex w-full grow flex-col" delay={0.1}>
+      <PanelMain>
+        <PageHeader
+          actions={<ButtonLink href="/">View public site</ButtonLink>}
+          eyebrow="Content"
+          icon={FolderIcon}
+          lead="Every collection the public site renders, what it feeds, and where it is edited."
+          title="Library"
+        />
 
-      {/* Utility Bar: Search & Filters */}
-      <div className="flex flex-col md:flex-row gap-4 items-center bg-paper-white p-4 border border-card-border rounded-sm card-raise">
-        {/* Search Input */}
-        <div className="relative w-full md:flex-1">
-          <SearchIcon className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-outline" />
-          <input
-            className="w-full bg-surface-container-lowest border-0 border-b-2 border-outline-variant focus:border-ink-black focus:ring-0 pl-12 pr-4 py-3 text-body-md text-ink-black placeholder-on-surface-variant transition-colors rounded-none outline-none"
-            placeholder="Search technical data, projects, or events..."
-            type="text"
-          />
-        </div>
-        {/* Filters */}
-        <div className="flex items-center gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
-          <button className="flex-shrink-0 flex items-center gap-2 bg-surface-container-low border-2 border-outline-variant hover:border-ink-black px-4 py-2 rounded-full font-code text-label-code text-ink-black transition-colors">
-            <FilterIcon className="size-[18px]" /> All Types
-          </button>
-          <button className="flex-shrink-0 bg-primary text-on-primary px-4 py-2 border-2 border-primary rounded-full font-code text-label-code transition-colors">
-            Whitepapers
-          </button>
-          <button className="flex-shrink-0 bg-surface-container-low border-2 border-outline-variant hover:border-ink-black px-4 py-2 rounded-full font-code text-label-code text-ink-black transition-colors">
-            Events
-          </button>
-          <button className="flex-shrink-0 bg-surface-container-low border-2 border-outline-variant hover:border-ink-black px-4 py-2 rounded-full font-code text-label-code text-ink-black transition-colors">
-            Projects
-          </button>
-        </div>
-      </div>
+        {/* ---------------------------------------------------------------- */}
+        {/* Collections with a panel                                          */}
+        {/* ---------------------------------------------------------------- */}
+        <section className="flex flex-col gap-gutter">
+          <SectionTitle icon={FolderIcon}>Managed here</SectionTitle>
 
-      {/* Content Grid (Bento Style Layout) */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter">
-        {/* Primary Content Area: Recent Whitepapers List */}
-        <div className="md:col-span-8 flex flex-col gap-6">
-          <h2 className="font-display text-headline-md flex items-center gap-2 text-ink-black">
-            <DocumentIcon className="size-6" /> Recent Publications
-          </h2>
-          <div className="bg-paper-white border border-card-border rounded-sm overflow-hidden flex flex-col card-raise">
-            {/* List Item 1 */}
-            <div className="group flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 border-b-2 border-outline-variant hover:bg-surface-container-lowest transition-colors relative">
-              <div className="flex-1 pr-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="bg-ink-black text-paper-white px-2 py-0.5 rounded-sm font-code text-[12px] uppercase">
-                    Whitepaper
-                  </span>
-                  <span className="text-outline font-code text-[12px]">Published 2h ago</span>
-                </div>
-                <h3 className="font-display text-[20px] font-bold leading-tight mb-1 group-hover:text-primary transition-colors text-ink-black">
-                  Quantum State Entanglement Protocols
-                </h3>
-                <p className="text-body-md text-on-surface-variant line-clamp-1">
-                  Analysis of multi-node quantum network synchronization techniques.
-                </p>
-              </div>
-              <div className="mt-4 sm:mt-0 flex items-center gap-3 shrink-0">
-                <ActionButton 
-                  className="text-on-surface-variant hover:text-primary p-2 rounded-sm border-2 border-transparent hover:border-primary hover:bg-surface-container transition-colors" 
-                  title="Edit Content"
-                  actionText="Do you want to edit this content entry?"
-                  aria-label="Edit “Quantum State Entanglement Protocols”"
+          <div className="grid grid-cols-1 gap-gutter sm:grid-cols-2 xl:grid-cols-4">
+            {MANAGED.map((collection) => {
+              const Icon = collection.icon;
+
+              return (
+                <Link
+                  key={collection.href}
+                  className="card-quiet flex flex-col bg-paper-white p-6 transition-colors hover:border-card-border-strong"
+                  href={collection.href}
                 >
-                  <EditIcon className="size-6" />
-                </ActionButton>
-                <ActionButton 
-                  className="text-on-surface-variant hover:text-error p-2 rounded-sm border-2 border-transparent hover:border-error hover:bg-error-container transition-colors" 
-                  title="Delete Content"
-                  actionText="Are you sure you want to delete this content entry?"
-                  aria-label="Delete “Quantum State Entanglement Protocols”"
+                  <span className="icon-tile mb-4 bg-primary-fixed text-on-primary-fixed">
+                    <Icon className="size-5" />
+                  </span>
+
+                  <h3 className="font-display text-headline-sm text-ink-black">
+                    {collection.label}
+                  </h3>
+                  <p className="mt-1 font-display text-headline-lg text-ink-black">
+                    {collection.count}
+                  </p>
+                  <p className="mt-2 grow text-body-md text-on-surface-variant">
+                    {collection.note}
+                  </p>
+                  <p className="mt-4 font-code text-xs text-outline">
+                    Feeds {collection.surfaces}
+                  </p>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ---------------------------------------------------------------- */}
+        {/* Everything else                                                   */}
+        {/* ---------------------------------------------------------------- */}
+        <Panel
+          description="No panel yet — these are edited in app/lib/site-data.ts and ship with a deploy."
+          flush
+          title="Edited in the repository"
+        >
+          <TableScroll>
+            <Table
+              caption="Collections without an admin panel"
+              minWidth="min-w-[640px]"
+            >
+              <Thead>
+                <Th>Collection</Th>
+                <Th>Records</Th>
+                <Th>Appears on</Th>
+                <Th>Note</Th>
+              </Thead>
+              <Tbody>
+                {UNMANAGED.map((collection) => (
+                  <Tr key={collection.label}>
+                    <Td header>{collection.label}</Td>
+                    <Td>
+                      <Badge>{collection.count}</Badge>
+                    </Td>
+                    <Td>
+                      <Link
+                        className="font-code text-sm text-primary hover:underline"
+                        href={collection.where}
+                      >
+                        {collection.where}
+                      </Link>
+                    </Td>
+                    <Td>{collection.note}</Td>
+                  </Tr>
+                ))}
+              </Tbody>
+            </Table>
+          </TableScroll>
+        </Panel>
+
+        {/* ---------------------------------------------------------------- */}
+        {/* Things worth acting on                                            */}
+        {/* ---------------------------------------------------------------- */}
+        <div className="grid grid-cols-1 gap-gutter lg:grid-cols-2">
+          <Panel icon={DocumentIcon} title="Content needing attention">
+            <ul className="flex flex-col gap-4">
+              <li className="flex items-start justify-between gap-4">
+                <span className="text-body-md text-on-surface-variant">
+                  Repositories and case studies held back from the public site
+                  by the verified gate.
+                </span>
+                <Badge tone={unverifiedCount > 0 ? "warm" : "primary"}>
+                  {unverifiedCount}
+                </Badge>
+              </li>
+              <li className="flex items-start justify-between gap-4">
+                <span className="text-body-md text-on-surface-variant">
+                  Team members rendering as an initials monogram because no
+                  portrait has been supplied.
+                </span>
+                <Badge
+                  tone={
+                    TEAM.filter((person) => person.image === null).length > 0
+                      ? "warm"
+                      : "primary"
+                  }
                 >
-                  <TrashIcon className="size-6" />
-                </ActionButton>
-              </div>
-            </div>
-            {/* List Item 2 */}
-            <div className="group flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 border-b-2 border-outline-variant hover:bg-surface-container-lowest transition-colors relative">
-              <div className="flex-1 pr-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="bg-primary text-paper-white px-2 py-0.5 rounded-sm font-code text-[12px] uppercase">
-                    Project Repo
-                  </span>
-                  <span className="text-outline font-code text-[12px]">Updated 1d ago</span>
-                </div>
-                <h3 className="font-display text-[20px] font-bold leading-tight mb-1 group-hover:text-primary transition-colors text-ink-black">
-                  Neural Mesh V2 Core
-                </h3>
-                <p className="text-body-md text-on-surface-variant line-clamp-1">
-                  Distributed training architecture for LLMs on edge devices.
-                </p>
-              </div>
-              <div className="mt-4 sm:mt-0 flex items-center gap-3 shrink-0">
-                <button aria-label="Edit “Neural Mesh V2 Core”" className="text-on-surface-variant hover:text-primary p-2 rounded-sm border-2 border-transparent hover:border-primary hover:bg-surface-container transition-colors" type="button">
-                  <EditIcon className="size-6" />
-                </button>
-                <button aria-label="Delete “Neural Mesh V2 Core”" className="text-on-surface-variant hover:text-error p-2 rounded-sm border-2 border-transparent hover:border-error hover:bg-error-container transition-colors" type="button">
-                  <TrashIcon className="size-6" />
-                </button>
-              </div>
-            </div>
-            {/* List Item 3 */}
-            <div className="group flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 hover:bg-surface-container-lowest transition-colors relative">
-              <div className="flex-1 pr-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="bg-ink-black text-paper-white px-2 py-0.5 rounded-sm font-code text-[12px] uppercase">
-                    Whitepaper
-                  </span>
-                  <span className="text-outline font-code text-[12px]">Draft</span>
-                </div>
-                <h3 className="font-display text-[20px] font-bold leading-tight mb-1 text-outline group-hover:text-primary transition-colors">
-                  Ethical Guidelines for AI Automation
-                </h3>
-                <p className="text-body-md text-on-surface-variant line-clamp-1">
-                  Internal review draft pending legal approval.
-                </p>
-              </div>
-              <div className="mt-4 sm:mt-0 flex items-center gap-3 shrink-0">
-                <button aria-label="Edit “Ethical Guidelines for AI Automation”" className="text-on-surface-variant hover:text-primary p-2 rounded-sm border-2 border-transparent hover:border-primary hover:bg-surface-container transition-colors" type="button">
-                  <EditIcon className="size-6" />
-                </button>
-                <button aria-label="Delete “Ethical Guidelines for AI Automation”" className="text-on-surface-variant hover:text-error p-2 rounded-sm border-2 border-transparent hover:border-error hover:bg-error-container transition-colors" type="button">
-                  <TrashIcon className="size-6" />
-                </button>
-              </div>
-            </div>
-          </div>
-          <div className="flex justify-center mt-4">
-            <button className="font-display text-button text-primary hover:text-on-primary-fixed-variant flex items-center gap-2 transition-colors hover:underline">
-              View All Publications <ArrowRightIcon className="size-6" />
-            </button>
-          </div>
-        </div>
+                  {TEAM.filter((person) => person.image === null).length}
+                </Badge>
+              </li>
+              <li className="flex items-start justify-between gap-4">
+                <span className="text-body-md text-on-surface-variant">
+                  Openings marked illustrative in site-data.ts, which should be
+                  replaced or hidden before launch.
+                </span>
+                <Badge tone="warm">
+                  {JOB_OPENINGS.length + INTERNSHIPS.length}
+                </Badge>
+              </li>
+            </ul>
+          </Panel>
 
-        {/* Secondary Content Area: Upcoming Events & Stats */}
-        <div className="md:col-span-4 flex flex-col gap-8">
-          {/* Events Widget */}
-          <div className="bg-paper-white border border-card-border p-6 rounded-sm relative overflow-hidden card-raise">
-            {/* Subtle background element */}
-            <div className="absolute -right-10 -top-10 opacity-[0.03] pointer-events-none">
-              <CalendarIcon className="size-[160px]" />
+          <Panel icon={SchoolIcon} title="Jump to a panel">
+            <div className="flex flex-wrap gap-3">
+              <ButtonLink href="/admin/events">
+                <CalendarIcon className="size-5" /> Events
+              </ButtonLink>
+              <ButtonLink href="/admin/projects">
+                <CubeIcon className="size-5" /> Projects
+              </ButtonLink>
+              <ButtonLink href="/admin/team">
+                <GroupsIcon className="size-5" /> Team
+              </ButtonLink>
+              <ButtonLink href="/admin/partners">
+                <HubIcon className="size-5" /> Partners
+              </ButtonLink>
+              <ButtonLink href="/admin/applications">
+                <RocketIcon className="size-5" /> Applications
+              </ButtonLink>
+              <ButtonLink href="/admin/settings">
+                <WorkIcon className="size-5" /> Settings
+              </ButtonLink>
             </div>
-            <div className="flex justify-between items-center mb-6 relative z-10">
-              <h2 className="font-display text-[20px] text-ink-black font-bold flex items-center gap-2">
-                <CalendarIcon className="size-6 text-primary" /> Events
-              </h2>
-              <ActionButton 
-                className="text-primary hover:bg-surface-container p-1 rounded-sm border-2 border-transparent hover:border-primary transition-colors"
-                title="Add Event"
-                actionText="Create a new event?"
-                aria-label="Add event"
-              >
-                <PlusIcon className="size-5" />
-              </ActionButton>
-            </div>
-            <div className="flex flex-col gap-4 relative z-10">
-              {/* Event Item */}
-              <div className="flex gap-4 p-3 hover:bg-surface-container-lowest rounded-sm border-2 border-transparent hover:border-ink-black transition-all cursor-pointer">
-                <div className="bg-surface-container text-center rounded-sm p-2 min-w-[60px] flex flex-col items-center justify-center border-2 border-transparent">
-                  <span className="font-code text-error text-[12px] uppercase font-semibold">Oct</span>
-                  <span className="font-display text-[24px] font-bold text-ink-black">24</span>
-                </div>
-                <div>
-                  <h4 className="font-display text-button text-ink-black font-bold leading-tight">AI Symposium 2024</h4>
-                  <span className="text-[14px] text-on-surface-variant flex items-center gap-1 mt-1">
-                    <ClockIcon className="size-3.5" /> 09:00 AM
-                  </span>
-                </div>
-              </div>
-              {/* Event Item */}
-              <div className="flex gap-4 p-3 hover:bg-surface-container-lowest rounded-sm border-2 border-transparent hover:border-ink-black transition-all cursor-pointer">
-                <div className="bg-surface-container text-center rounded-sm p-2 min-w-[60px] flex flex-col items-center justify-center border-2 border-transparent">
-                  <span className="font-code text-error text-[12px] uppercase font-semibold">Nov</span>
-                  <span className="font-display text-[24px] font-bold text-ink-black">02</span>
-                </div>
-                <div>
-                  <h4 className="font-display text-button text-ink-black font-bold leading-tight">Open Source Hackathon</h4>
-                  <span className="text-[14px] text-on-surface-variant flex items-center gap-1 mt-1">
-                    <ClockIcon className="size-3.5" /> 10:00 AM
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Stats Widget */}
-          <div className="grid grid-cols-2 gap-4">
-            <div className="bg-ink-black text-paper-white p-5 rounded-sm border border-card-border card-raise flex flex-col justify-between">
-              <FolderIcon className="mb-4 size-6 text-primary-fixed" />
-              <div>
-                <div className="font-display text-[32px] font-bold leading-none mb-1">142</div>
-                <div className="font-code text-[12px] text-outline-variant uppercase">Active Repos</div>
-              </div>
-            </div>
-            <div className="bg-primary text-paper-white p-5 rounded-sm border border-card-border card-raise flex flex-col justify-between">
-              <GroupsIcon className="mb-4 size-6 text-primary-fixed" />
-              <div>
-                <div className="font-display text-[32px] font-bold leading-none mb-1">89</div>
-                <div className="font-code text-[12px] text-primary-fixed-dim uppercase">Contributors</div>
-              </div>
-            </div>
-          </div>
+          </Panel>
         </div>
-      </div>
-      </main>
+      </PanelMain>
     </FadeIn>
   );
 }

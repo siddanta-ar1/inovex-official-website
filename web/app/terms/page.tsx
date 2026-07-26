@@ -30,7 +30,7 @@ export default function TermsPage() {
               <span className="bg-primary-fixed text-on-primary-fixed-variant font-code text-xs px-2 py-1 rounded-sm mb-6 inline-block">LEGAL</span>
               <h1 className="mb-8 font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">Terms of Service</h1>
               
-              <div className="space-y-6 text-on-surface-variant prose prose-p:text-body-md prose-h2:font-display prose-h2:text-headline-sm prose-h2:text-ink-black prose-h2:mt-10 prose-h2:mb-4">
+              <div className="legal-copy space-y-6 text-on-surface-variant">
                 <p>
                   Last updated: <time dateTime={LAST_UPDATED}>{LAST_UPDATED_LABEL}</time>
                 </p>
