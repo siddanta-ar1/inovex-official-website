@@ -117,7 +117,7 @@ export default function DataMeshProfilePage() {
             <div className="grid grid-cols-1 gap-gutter md:grid-cols-2">
               {METRICS.map((metric) => (
                 <div
-                  className="brutalist-border brutalist-shadow flex items-center justify-between bg-paper-white p-8"
+                  className="card-quiet flex items-center justify-between bg-paper-white p-8"
                   key={metric.label}
                 >
                   <div>
@@ -142,7 +142,7 @@ export default function DataMeshProfilePage() {
           <section className="grid grid-cols-1 gap-gutter md:grid-cols-2">
             {MILESTONES.map((milestone) => (
               <article
-                className="brutalist-border brutalist-shadow bg-paper-white p-8"
+                className="brutalist-border interactive-card bg-paper-white p-8"
                 key={milestone.title}
               >
                 <div className="mb-4 flex items-center gap-3">

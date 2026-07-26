@@ -8,6 +8,8 @@ import {
   ShieldIcon,
 } from "../components/icons";
 import { FadeIn } from "../components/fade-in";
+import { PageHeader } from "../components/page-header";
+import { SectionHeading } from "../components/section-heading";
 
 export const metadata: Metadata = {
   title: "Start Learning — Inovex",
@@ -90,27 +92,34 @@ export default function CareerPage() {
     <>
       <SiteHeader />
 
-      <main id="main" className="grid-pattern grow">
+      <main id="main" className="grow">
+        <PageHeader
+          eyebrow="#CURRICULUM_MAP"
+          lead="Choose your track and follow a structured roadmap from foundations to professional placement. Our curriculum is designed for technical excellence and real-world application."
+          title="Start Learning. Build the Future."
+          tone="ink"
+        />
+
         <FadeIn delay={0.1}>
+          <div className="grid-pattern">
           <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
-          <header className="mb-16">
-            <p className="brutalist-border mb-6 inline-block bg-ink-black px-3 py-1 font-code text-label-code uppercase tracking-widest text-paper-white">
-              #CURRICULUM_MAP
-            </p>
-            <h1 className="mb-4 max-w-3xl font-display text-headline-lg-mobile text-ink-black md:text-display">
-              Start Learning. Build the Future.
-            </h1>
-            <p className="max-w-2xl text-body-lg text-on-surface-variant">
-              Choose your track and follow a structured roadmap from foundations
-              to professional placement. Our curriculum is designed for technical
-              excellence and real-world application.
-            </p>
-          </header>
+          <SectionHeading
+            eyebrow="Tracks"
+            lead="Three routes through the same hub. Pick the one that matches where you are, not where you want to end up."
+            title="Choose Your Path"
+          />
 
           <div className="grid grid-cols-1 gap-gutter lg:grid-cols-3">
             {TRACKS.map((track) => (
+              /* The featured track carries the hero tier; the other two sit at
+                 the standard tier so the recommended route is visibly the
+                 recommended route rather than one of three identical boxes. */
               <article
-                className="brutalist-border brutalist-shadow flex flex-col bg-paper-white p-8"
+                className={`flex flex-col p-8 ${
+                  track.featured
+                    ? "card-hero bg-surface-warm"
+                    : "brutalist-border interactive-card bg-paper-white"
+                }`}
                 key={track.code}
               >
                 <div className="mb-6 flex items-center justify-between">
@@ -166,6 +175,7 @@ export default function CareerPage() {
                 </button>
               </article>
             ))}
+          </div>
           </div>
           </div>
         </FadeIn>

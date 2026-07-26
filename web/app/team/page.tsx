@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { RocketIcon } from "../components/icons";
+import { PageHeader } from "../components/page-header";
 import { initials } from "../lib/site-data";
 
 export const metadata: Metadata = {
@@ -74,22 +75,20 @@ export default function TeamPage() {
     <>
       <SiteHeader />
 
-      <main id="main" className="grid-pattern grow">
-        <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
-          <header className="mb-12 border-b-2 border-ink-black pb-4">
-            <h1 className="mb-4 font-display text-headline-lg-mobile md:text-display text-ink-black">
-              Meet the Innovators
-            </h1>
-            <p className="max-w-3xl text-body-lg text-on-surface-variant">
-              The minds behind Inovex. A network of dedicated researchers,
-              seasoned mentors, and passionate community builders.
-            </p>
-          </header>
+      <main id="main" className="grow">
+        <PageHeader
+          eyebrow="#THE_TEAM"
+          lead="The minds behind Inovex. A network of dedicated researchers, seasoned mentors, and passionate community builders."
+          title="Meet the Innovators"
+          tone="ink"
+        />
 
+        <div className="grid-pattern">
+        <div className="mx-auto w-full max-w-7xl px-margin-mobile py-section-gap md:px-margin-desktop">
           <div className="grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-4">
             {PEOPLE.map((person) => (
               <article
-                className="brutalist-border brutalist-shadow group flex flex-col bg-paper-white"
+                className="brutalist-border interactive-card group flex flex-col bg-paper-white"
                 key={person.name}
               >
                 <div className="relative aspect-square overflow-hidden border-b-2 border-ink-black">
@@ -136,7 +135,9 @@ export default function TeamPage() {
             ))}
           </div>
 
-          <div className="brutalist-border brutalist-shadow mt-gutter flex flex-col items-start justify-between gap-6 bg-ink-black p-8 text-paper-white md:flex-row md:items-center">
+          {/* The page's single call to action, and the only element on it at
+              hero tier — it should not weigh the same as a bio card. */}
+          <div className="card-hero mt-section-gap-tight flex flex-col items-start justify-between gap-6 bg-surface-warm-deep p-8 md:p-12 text-paper-white md:flex-row md:items-center">
             <div>
               <h2 className="mb-2 font-display text-headline-md">
                 Become a Mentor
@@ -152,6 +153,7 @@ export default function TeamPage() {
               Apply <RocketIcon className="size-4" />
             </Link>
           </div>
+        </div>
         </div>
       </main>
 

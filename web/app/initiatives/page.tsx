@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
+import { PageHeader } from "../components/page-header";
+import { SectionHeading } from "../components/section-heading";
 import {
   ArrowDownIcon,
   ArrowRightIcon,
@@ -23,57 +25,45 @@ export default function InitiativesPage() {
       <SiteHeader />
 
       <main id="main" className="grow">
-        <section className="mx-auto max-w-7xl px-margin-mobile py-16 md:px-margin-desktop md:py-24">
-          <div className="grid grid-cols-1 items-center gap-gutter lg:grid-cols-2">
-            <div>
-              <p className="brutalist-border mb-6 inline-block bg-primary-fixed px-3 py-1 font-code text-label-code uppercase text-on-primary-fixed">
-                #innovation_hub
-              </p>
-              <h1 className="mb-6 font-display text-headline-lg-mobile text-ink-black md:text-display">
-                Empowering the Next Generation of Tech Leaders.
-              </h1>
-              <p className="mb-8 max-w-lg text-body-lg text-on-surface-variant">
-                Explore our specialized tracks designed to transition you from
-                learner to innovator. Dive deep into Web Development,
-                Cybersecurity, AI Research, and more.
-              </p>
-              <a
-                className="brutalist-border brutalist-shadow flex sm:inline-flex justify-center items-center gap-2 bg-primary px-8 py-4 font-display text-button text-on-primary w-full sm:w-auto"
-                href="#tracks"
-              >
-                Explore Tracks <ArrowDownIcon className="size-4" />
-              </a>
-            </div>
-
+        <PageHeader
+          actions={
+            <a
+              className="brutalist-border brutalist-shadow flex sm:inline-flex justify-center items-center gap-2 bg-primary px-8 py-4 font-display text-button text-on-primary w-full sm:w-auto"
+              href="#tracks"
+            >
+              Explore Tracks <ArrowDownIcon className="size-4" />
+            </a>
+          }
+          eyebrow="#innovation_hub"
+          lead="Explore our specialized tracks designed to transition you from learner to innovator. Dive deep into Web Development, Cybersecurity, AI Research, and more."
+          media={
             <div className="brutalist-border relative hidden h-[400px] w-full bg-paper-white p-4 lg:block">
               <Image
                 alt="Illustration of students working with floating code brackets, gears, and a lightbulb in a workshop setting."
                 className="size-full border border-ink-black object-cover colorful-image"
                 height={279}
                 priority
-                sizes="(min-width: 1024px) 50vw, 1px"
+                sizes="(min-width: 1024px) 40vw, 1px"
                 src="/initiatives-hero.jpg"
                 width={512}
               />
             </div>
-          </div>
-        </section>
+          }
+          title="Empowering the Next Generation of Tech Leaders."
+        />
 
         <section
           className="mx-auto max-w-7xl scroll-mt-24 px-margin-mobile py-section-gap md:px-margin-desktop"
           id="tracks"
         >
-          <div className="mb-12 flex items-end justify-between border-b-2 border-ink-black pb-4">
-            <h2 className="font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">
-              Core Tracks &amp; Programs
-            </h2>
-            <p className="hidden font-code text-label-code text-on-surface-variant md:block">
-              {"// SELECT YOUR PATH"}
-            </p>
-          </div>
+          <SectionHeading
+            eyebrow="// Select your path"
+            lead="Four tracks, each with its own syllabus, mentors and output."
+            title="Core Tracks & Programs"
+          />
 
           <div className="grid grid-cols-1 gap-gutter md:grid-cols-2 lg:grid-cols-12">
-            <article className="brutalist-border brutalist-shadow group relative flex min-h-[320px] flex-col justify-between overflow-hidden bg-paper-white p-8 lg:col-span-8">
+            <article className="card-hero group relative flex min-h-[320px] flex-col justify-between overflow-hidden bg-surface-warm p-8 md:p-10 lg:col-span-8">
               <GlobeIcon
                 aria-hidden
                 className="pointer-events-none absolute right-8 top-8 size-32 text-ink-black opacity-10 transition-opacity group-hover:opacity-20"
@@ -111,7 +101,7 @@ export default function InitiativesPage() {
               </div>
             </article>
 
-            <article className="brutalist-border brutalist-shadow flex min-h-[320px] flex-col justify-between bg-paper-white p-8 lg:col-span-4">
+            <article className="brutalist-border interactive-card flex min-h-[320px] flex-col justify-between bg-paper-white p-8 lg:col-span-4">
               <div>
                 <span className="mb-4 inline-block border border-error bg-error-container px-3 py-1 font-code text-label-code text-on-error-container">
                   #security
@@ -133,7 +123,7 @@ export default function InitiativesPage() {
               </button>
             </article>
 
-            <article className="brutalist-border brutalist-shadow flex min-h-[320px] flex-col justify-between bg-linear-to-br from-paper-white to-surface-container p-8 lg:col-span-6">
+            <article className="brutalist-border interactive-card flex min-h-[320px] flex-col justify-between bg-linear-to-br from-paper-white to-surface-container p-8 lg:col-span-6">
               <div>
                 <span className="mb-4 inline-block border border-outline-variant bg-secondary-container px-3 py-1 font-code text-label-code text-on-secondary-container">
                   #research_lab
@@ -157,7 +147,7 @@ export default function InitiativesPage() {
               </div>
             </article>
 
-            <article className="brutalist-border brutalist-shadow flex min-h-[320px] flex-col justify-between bg-ink-black p-8 text-paper-white lg:col-span-6">
+            <article className="brutalist-border interactive-card flex min-h-[320px] flex-col justify-between bg-surface-warm-deep p-8 text-paper-white lg:col-span-6">
               <div>
                 <span className="mb-4 inline-block border border-outline bg-surface-variant px-3 py-1 font-code text-label-code text-ink-black">
                   #incubation
