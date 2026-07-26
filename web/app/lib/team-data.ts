@@ -12,13 +12,14 @@ export type Person = {
   image: string | null;
 };
 
-export type TeamCategory = "leadership" | "executive" | "engineer" | "support";
+export type TeamCategory = "leadership" | "executive" | "engineer" | "UI/UXDesigner" | "IT Team" ;
 
 export const TABS: { key: TeamCategory; label: string }[] = [
   { key: "leadership", label: "Leadership" },
   { key: "executive", label: "Executive" },
   { key: "engineer", label: "Engineer" },
-  { key: "support", label: "Support" },
+  { key: "UI/UXDesigner", label: "UI/UX Designer" },
+ {key: "IT Team", label: "IT Team" }
 ];
 
 export const TEAM: Record<TeamCategory, Person[]> = {
@@ -70,10 +71,19 @@ export const TEAM: Record<TeamCategory, Person[]> = {
       image: "/team-neerajan.jpg",
     },
   ],
-  support: [
+  "UI/UXDesigner": [
     {
       name: "Priya Basnet",
       role: "Community Coordinator",
+      body: "Keeping members connected and events running on schedule.",
+      tags: ["#community", "#events"],
+      image: null,
+    },
+  ],
+    "IT Team": [
+    {
+      name: "Chessman",
+      role: "IT Support Specialist",
       body: "Keeping members connected and events running on schedule.",
       tags: ["#community", "#events"],
       image: null,
