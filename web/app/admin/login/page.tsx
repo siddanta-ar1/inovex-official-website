@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRightIcon } from "../../components/icons";
 import { FadeIn } from "../../components/fade-in";
-import { login } from "./actions";
+import { login, loginAsDemo } from "./actions";
 import { DEMO_EMAIL, DEMO_PASSWORD, isDemoEnabled } from "../../lib/demo-access";
 
 export const metadata: Metadata = {
@@ -53,15 +53,29 @@ export default async function AdminLoginPage({
             ) : null}
 
             {demo ? (
-              <div className="card-edge mb-6 bg-primary-fixed px-4 py-3">
+              <div className="card-edge mb-6 bg-primary-fixed px-4 py-4">
                 <p className="font-code text-sm font-semibold text-on-primary-fixed">
                   DEMO ACCESS
                 </p>
                 <p className="mt-1 text-sm text-on-primary-fixed-variant">
-                  The fields below are pre-filled with a public walkthrough
-                  account. Just press Authenticate — the dashboard is populated
-                  with sample data and no action changes anything.
+                  Walk through the admin panel with sample data. Nothing you do
+                  changes anything.
                 </p>
+
+                {/* Its own form: this posts straight to `loginAsDemo` and mints
+                  * the session server-side, so the walkthrough needs no typing
+                  * and no credential round-trip. The fields below stay
+                  * pre-filled for anyone who would rather see the normal flow,
+                  * and remain the only route in for a real administrator. */}
+                <form action={loginAsDemo} className="mt-4">
+                  <input name="next" type="hidden" value={next ?? ""} />
+                  <button
+                    className="card-raise flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 font-display text-button text-on-primary transition-transform active:translate-y-px"
+                    type="submit"
+                  >
+                    Enter demo panel <ArrowRightIcon className="size-4" />
+                  </button>
+                </form>
               </div>
             ) : null}
 
