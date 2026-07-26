@@ -6,8 +6,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MenuIcon, CloseIcon } from "./icons";
 
-/* Mirrors the six-item nav introduced in the later Stitch screens. */
+/* Mirrors the six-item nav introduced in the later Stitch screens.
+ * Services sits first: it is the only commercial entry point, and the one a
+ * prospective client needs to find without hunting. */
 const NAV_LINKS = [
+  { label: "Services", href: "/services" },
   { label: "Initiatives", href: "/initiatives" },
   { label: "Research", href: "/research" },
   { label: "Projects", href: "/projects" },

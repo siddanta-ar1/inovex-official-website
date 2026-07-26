@@ -30,6 +30,7 @@ import {
   FUNDING_SECURED,
   IMPACT_STATS,
   PARTNERS,
+  SERVICES,
   VENTURES_LAUNCHED,
   eventDateParts,
 } from "./lib/site-data";
@@ -163,12 +164,50 @@ export default function Home() {
           </div>
         </section>
 
+        {/*
+          Services teaser. The homepage said nothing about the commercial side
+          of the hub, so a visitor with a budget had no route in. Three-up
+          summary only — the detail lives on /services.
+        */}
+        <section className={`${CONTAINER} mb-section-gap`}>
+          <SectionHeading
+            action={{ label: "All services", href: "/services" }}
+            className="fade-in-up"
+            eyebrow="02 / What we build"
+            lead="We take on client work, and it funds the training that brings the next cohort through."
+            title="Services"
+          />
+          <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
+            {SERVICES.slice(0, 3).map((service, index) => (
+              <Link
+                className={`group flex flex-col rounded-sm bg-paper-white p-8 brutalist-border interactive-card fade-in-up ${STAGGER[index] ?? ""}`}
+                href="/services"
+                key={service.code}
+              >
+                <span className="mb-4 self-start bg-ink-black px-2 py-1 font-code text-xs text-paper-white">
+                  {service.code}
+                </span>
+                <h3 className="mb-3 font-display text-headline-md text-ink-black">
+                  {service.title}
+                </h3>
+                <p className="grow text-body-md text-on-surface-variant">
+                  {service.body}
+                </p>
+                <span className="mt-6 inline-flex items-center gap-2 font-display text-button text-primary">
+                  Learn more
+                  <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* Research Highlights — asymmetric 7/5 so the pair isn't two equal boxes. */}
         <section className={`${CONTAINER} mb-section-gap-loose`}>
           <SectionHeading
             action={{ label: "All papers", href: "/research" }}
             className="fade-in-up"
-            eyebrow="02 / From the lab"
+            eyebrow="03 / From the lab"
             title="Research Highlights"
           />
           <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter">
@@ -223,7 +262,7 @@ export default function Home() {
           <div className={`${CONTAINER} relative z-10`}>
             <SectionHeading
               className="fade-in-up"
-              eyebrow="03 / By the numbers"
+              eyebrow="04 / By the numbers"
               title="Global Impact"
               tone="inverse"
             />
@@ -248,7 +287,7 @@ export default function Home() {
           <SectionHeading
             action={{ label: "View all events", href: "/events" }}
             className="fade-in-up"
-            eyebrow="04 / What's next"
+            eyebrow="05 / What's next"
             title="Upcoming Events"
           />
           <div className="space-y-4">
@@ -341,7 +380,7 @@ export default function Home() {
 
         {/* Voices — narrow editorial measure, quiet cards. A deliberate lull. */}
         <section className="mb-section-gap mx-auto w-full max-w-5xl px-margin-mobile md:px-margin-desktop fade-in-up anim-delay-100">
-          <SectionHeading eyebrow="05 / In their words" title="Voices of Innovation" />
+          <SectionHeading eyebrow="06 / In their words" title="Voices of Innovation" />
           <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
             {/* Testimonial 1 */}
             <div className="bg-paper-white card-quiet p-8 relative group rounded-sm">

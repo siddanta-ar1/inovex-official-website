@@ -86,6 +86,117 @@ export const PARTNERS: Partner[] = [
   { name: "Dream IT club", logo: "/partner-dream.jpg", width: 512, height: 512 },
 ];
 
+export type Service = {
+  /** Short code shown in the card's mono badge. */
+  code: string;
+  title: string;
+  body: string;
+  /** What a client actually receives. Keeps the cards concrete. */
+  deliverables: string[];
+  /** Icon name resolved against SERVICE_ICONS on the page. */
+  icon: string;
+  /** Grid span on the services bento. */
+  span: string;
+  featured?: boolean;
+};
+
+/*
+ * Commercial services. Inovex runs as a hub *and* takes client work, and the
+ * site previously said nothing about the second half — there was no page a
+ * prospective client could be sent to.
+ *
+ * "Xyz Management Systems" in the brief was a placeholder for bespoke
+ * back-office builds, so it is written out as Custom Management Systems with
+ * the common cases named.
+ */
+export const SERVICES: Service[] = [
+  {
+    code: "SVC_01",
+    title: "Web Development",
+    body: "Marketing sites, dashboards and web platforms built on a modern stack — responsive, accessible and fast by default.",
+    deliverables: ["Marketing & product sites", "Admin dashboards", "Web apps & portals"],
+    icon: "code",
+    span: "lg:col-span-8",
+    featured: true,
+  },
+  {
+    code: "SVC_02",
+    title: "App Development",
+    body: "Cross-platform mobile applications from first wireframe through store submission.",
+    deliverables: ["Android & iOS", "Store deployment"],
+    icon: "chip",
+    span: "lg:col-span-4",
+  },
+  {
+    code: "SVC_03",
+    title: "Custom Management Systems",
+    body: "Bespoke back-office systems built to how an organisation actually works, rather than bent around off-the-shelf software.",
+    deliverables: ["School management", "Inventory & stock", "Billing & invoicing", "Reporting"],
+    icon: "database",
+    span: "lg:col-span-6",
+  },
+  {
+    code: "SVC_04",
+    title: "Content Creation",
+    body: "Written, visual and social content that gives a technical organisation a voice people follow.",
+    deliverables: ["Brand & social content", "Technical writing"],
+    icon: "document",
+    span: "lg:col-span-3",
+  },
+  {
+    code: "SVC_05",
+    title: "Video Editing",
+    body: "Post-production for launch films, event recaps, course material and social cutdowns.",
+    deliverables: ["Promos & recaps", "Course material"],
+    icon: "analytics",
+    span: "lg:col-span-3",
+  },
+  {
+    code: "SVC_06",
+    title: "Something else?",
+    body: "The list above is where most engagements start, not where our capability stops. Bring the problem and we will scope it.",
+    deliverables: [],
+    icon: "hub",
+    span: "lg:col-span-12",
+  },
+];
+
+export type MicroDegree = {
+  code: string;
+  title: string;
+  body: string;
+  duration: string;
+  outcomes: string[];
+};
+
+/*
+ * TODO(content): durations are indicative and need confirming against the
+ * real programme schedule before launch, like the figures above.
+ */
+export const MICRO_DEGREES: MicroDegree[] = [
+  {
+    code: "MD_01",
+    title: "Full-Stack Web",
+    body: "From HTML fundamentals to deploying a database-backed application you built yourself.",
+    duration: "12 weeks",
+    outcomes: ["Portfolio project", "Deployment experience", "Certificate"],
+  },
+  {
+    code: "MD_02",
+    title: "Mobile Development",
+    body: "Build and ship a cross-platform application, ending with a real store submission.",
+    duration: "10 weeks",
+    outcomes: ["Published app", "Store workflow", "Certificate"],
+  },
+  {
+    code: "MD_03",
+    title: "Content & Video",
+    body: "Production skills for teams that need to tell their own story — shooting, editing and publishing.",
+    duration: "8 weeks",
+    outcomes: ["Showreel", "Publishing workflow", "Certificate"],
+  },
+];
+
 export type EventSpeaker = {
   name: string;
   role: string;
