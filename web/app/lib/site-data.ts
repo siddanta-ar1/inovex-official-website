@@ -730,3 +730,123 @@ export function initials(name: string): string {
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
 }
+
+/*
+ * ---------------------------------------------------------------------------
+ * Records that the admin panel and a public page both render.
+ *
+ * TEAM and SHOWCASE_PROJECTS previously lived as private consts inside
+ * app/team/page.tsx and app/projects/page.tsx. /admin/team and /admin/projects
+ * list the same records, and a second copy would have let the admin panel show
+ * a roster the public page had already changed. Same reasoning as
+ * VENTURES_LAUNCHED above: one metric, one place.
+ * ---------------------------------------------------------------------------
+ */
+
+export type TeamMember = {
+  name: string;
+  role: string;
+  body: string;
+  tags: string[];
+  /**
+   * Path under /public, or null to render an initials monogram instead.
+   *
+   * Two members previously reused a colleague's portrait file, which showed
+   * the wrong person's face next to their name. Alok is null on purpose: the
+   * file supplied for him was a generic grey silhouette avatar rather than a
+   * photograph of him. The branded monogram is both more honest and better
+   * looking than stock filler, so it stands until a real portrait exists.
+   */
+  image: string | null;
+};
+
+export const TEAM: TeamMember[] = [
+  {
+    name: "Aashutosh Devkota",
+    role: "Founder & CEO",
+    body: "Leading the vision and strategy for Inovex Innovation Hub.",
+    tags: ["#vision", "#leadership"],
+    image: "/team-aashutosh.jpg",
+  },
+  {
+    name: "Siddanta Sodari",
+    role: "Innovation Manager",
+    body: "Core contributor and early stage architect.",
+    tags: ["#core", "#architecture"],
+    image: "/team-siddanta.jpg",
+  },
+  {
+    name: "Dipesh Timilsina",
+    role: "Execution Manager",
+    body: "Driving the engineering and development ecosystem.",
+    tags: ["#engineering", "#dev"],
+    image: "/team-dipesh.jpg",
+  },
+  {
+    name: "Bibhid Dawadi",
+    role: "Outreach Manager",
+    body: "Managing operations and community growth.",
+    tags: ["#operations", "#community"],
+    image: "/team-bibhid.jpg",
+  },
+  {
+    name: "Alok Shrestha",
+    role: "Tech Manager",
+    body: "Spearheading tech initiatives and mentorship.",
+    tags: ["#mentorship", "#tech"],
+    image: null,
+  },
+  {
+    name: "Neerajan Subedi",
+    role: "Project Manager",
+    body: "Building scalable infrastructure and systems.",
+    tags: ["#infrastructure", "#systems"],
+    image: "/team-neerajan.jpg",
+  },
+];
+
+export type ShowcaseProject = {
+  /** Matches a filter id on /projects. */
+  category: "research" | "open-source" | "startups";
+  tag: string;
+  tagClass: string;
+  title: string;
+  body: string;
+  tags: string[];
+  image: string;
+  cta: string;
+  ctaClass: string;
+  /** null when no detail route exists yet — the card renders without a link. */
+  href: string | null;
+};
+
+export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
+  {
+    category: "research",
+    tag: "RESEARCH",
+    tagClass: "bg-primary text-on-primary",
+    title: "NeuralNet Topology Visualizer",
+    body: "An interactive tool for visualizing complex neural network architectures in real-time, designed to assist AI researchers in debugging model topologies.",
+    tags: ["#python", "#d3.js", "#tensorflow"],
+    image: "/project-neuralnet.jpg",
+    cta: "Repository",
+    ctaClass:
+      "card-edge bg-paper-white text-ink-black hover:bg-surface-container",
+    href: "/projects/neuralnet-topology-visualizer",
+  },
+  {
+    category: "startups",
+    tag: "INCUBATOR",
+    tagClass: "bg-ink-black text-paper-white",
+    title: "EcoChain Metrics",
+    body: "A blockchain-based supply chain transparency platform that allows consumers to verify the ecological footprint of everyday products.",
+    tags: ["#solidity", "#react", "#web3"],
+    image: "/project-ecochain.jpg",
+    cta: "Live Demo",
+    ctaClass: "bg-primary text-on-primary card-edge",
+    /* No EcoChain detail route exists yet. This previously pointed at
+     * /startups/datamesh-io — a different company's profile. Left without a
+     * destination until the real page lands. */
+    href: null,
+  },
+];

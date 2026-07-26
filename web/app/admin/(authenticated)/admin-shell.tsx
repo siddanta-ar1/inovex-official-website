@@ -40,7 +40,7 @@ export function AdminShell({
           aria-controls="admin-nav"
           aria-expanded={mobileMenuOpen}
           aria-label="Toggle navigation"
-          className="brutalist-border bg-surface-container p-2 text-ink-black"
+          className="card-edge bg-surface-container p-2 text-ink-black"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           type="button"
         >
@@ -72,7 +72,7 @@ export function AdminShell({
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`brutalist-border px-4 py-3 font-code text-sm transition-colors ${
+                className={`card-edge px-4 py-3 font-code text-sm transition-colors ${
                   isActive
                     ? "bg-ink-black text-paper-white"
                     : "bg-transparent text-ink-black hover:bg-surface-container-low"
@@ -110,12 +110,12 @@ export function AdminShell({
           </p>
           <div className="flex items-center gap-4">
             {isDemo ? (
-              <span className="brutalist-border bg-primary-fixed px-3 py-1 font-code text-xs font-bold uppercase tracking-wider text-on-primary-fixed">
+              <span className="card-edge bg-primary-fixed px-3 py-1 font-code text-xs font-semibold uppercase tracking-wider text-on-primary-fixed">
                 Demo session
               </span>
             ) : null}
             <div className="flex flex-col text-right">
-              <span className="font-code text-sm font-bold text-ink-black">
+              <span className="font-code text-sm font-semibold text-ink-black">
                 {isDemo ? "Demo Visitor" : "Admin User"}
               </span>
               <span className="font-code text-xs text-outline">
@@ -123,7 +123,7 @@ export function AdminShell({
               </span>
             </div>
             <div
-              className={`brutalist-border size-10 shrink-0 ${
+              className={`card-edge size-10 shrink-0 ${
                 isDemo ? "bg-primary-fixed-dim" : "bg-primary"
               }`}
             />

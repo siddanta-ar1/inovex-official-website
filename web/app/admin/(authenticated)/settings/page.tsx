@@ -21,7 +21,7 @@ export default function AdminSettingsPage() {
         </header>
 
         <div className="grid grid-cols-1 gap-gutter lg:grid-cols-2">
-          <section className="brutalist-border bg-paper-white p-6 md:p-8">
+          <section className="card-edge bg-paper-white p-6 md:p-8">
             <h3 className="mb-6 font-display text-headline-sm text-ink-black">
               General Configuration
             </h3>
@@ -49,7 +49,7 @@ export default function AdminSettingsPage() {
                 />
               </div>
               <ActionButton
-                className="brutalist-shadow bg-primary px-6 py-3 font-display text-button text-on-primary transition-transform active:translate-y-1 active:shadow-none"
+                className="card-raise bg-primary px-6 py-3 font-display text-button text-on-primary transition-transform active:translate-y-1 active:shadow-none"
                 type="button"
                 title="Save Changes"
                 actionText="Are you sure you want to save these system configuration changes?"
@@ -59,7 +59,7 @@ export default function AdminSettingsPage() {
             </form>
           </section>
 
-          <section className="brutalist-border bg-paper-white p-6 md:p-8">
+          <section className="card-edge bg-paper-white p-6 md:p-8">
             <h3 className="mb-6 font-display text-headline-sm text-ink-black">
               Maintenance Mode
             </h3>
@@ -69,7 +69,7 @@ export default function AdminSettingsPage() {
             
             <div className="flex items-center gap-4">
               <ActionButton 
-                className="brutalist-border bg-ink-black px-6 py-3 font-display text-button text-paper-white"
+                className="card-edge bg-ink-black px-6 py-3 font-display text-button text-paper-white"
                 title="Maintenance Mode"
                 actionText="Are you sure you want to toggle maintenance mode? The public site will be unavailable."
               >

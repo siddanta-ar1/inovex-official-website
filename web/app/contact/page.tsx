@@ -67,7 +67,7 @@ export default function ContactPage() {
         <PageHeader
           actions={
             <a
-              className="brutalist-border brutalist-shadow flex sm:inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
+              className="card-edge card-raise flex sm:inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
               href={CONTACT_MAILTO}
             >
               {CONTACT_EMAIL} <SendIcon className="size-4" />
@@ -92,7 +92,7 @@ export default function ContactPage() {
                 <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
                   {REASONS.map((reason) => (
                     <article
-                      className="brutalist-border interactive-card flex flex-col bg-paper-white p-8"
+                      className="card-edge interactive-card flex flex-col bg-paper-white p-8"
                       key={reason.title}
                     >
                       <reason.Icon aria-hidden className="mb-6 size-10 text-primary" />
@@ -125,7 +125,7 @@ export default function ContactPage() {
                   {/* Composes a mailto from the fields — see mailto-form.tsx
                     * for why there is no POST behind this. */}
                   <MailtoForm
-                    className="brutalist-border space-y-6 bg-paper-white p-8"
+                    className="card-edge space-y-6 bg-paper-white p-8"
                     subject="Website enquiry"
                   >
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
@@ -199,7 +199,7 @@ export default function ContactPage() {
                     </div>
 
                     <button
-                      className="brutalist-border brutalist-shadow flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary md:w-auto"
+                      className="card-edge card-raise flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary md:w-auto"
                       type="submit"
                     >
                       Send message <SendIcon className="size-4" />
@@ -223,7 +223,7 @@ export default function ContactPage() {
                     </p>
                   </div>
 
-                  <div className="brutalist-border bg-paper-white p-8">
+                  <div className="card-edge bg-paper-white p-8">
                     <h2 className="mb-4 font-display text-headline-md text-ink-black">
                       Elsewhere
                     </h2>
@@ -245,7 +245,7 @@ export default function ContactPage() {
                     </ul>
                   </div>
 
-                  <div className="brutalist-border bg-paper-white p-8">
+                  <div className="card-edge bg-paper-white p-8">
                     <h2 className="mb-4 font-display text-headline-md text-ink-black">
                       Community
                     </h2>

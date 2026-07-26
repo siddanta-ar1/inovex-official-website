@@ -42,7 +42,7 @@ export default function AdminDashboardPage() {
 
         <div className="mb-8 grid grid-cols-1 gap-gutter sm:grid-cols-2 lg:grid-cols-4">
           {STATS.map((stat) => (
-            <div key={stat.label} className="brutalist-border brutalist-shadow flex flex-col bg-paper-white p-6">
+            <div key={stat.label} className="card-edge card-raise flex flex-col bg-paper-white p-6">
               <div className="mb-4 flex items-center justify-between">
                 <stat.Icon className="size-6 text-primary" />
                 <span className="bg-surface-container px-2 py-1 font-code text-xs text-on-surface">
@@ -61,7 +61,7 @@ export default function AdminDashboardPage() {
 
         <div className="grid grid-cols-1 gap-gutter lg:grid-cols-3">
           <div className="lg:col-span-2">
-            <section className="brutalist-border bg-paper-white p-6 md:p-8">
+            <section className="card-edge bg-paper-white p-6 md:p-8">
               <h2 className="mb-6 font-display text-headline-md text-ink-black">
                 Recent Applications
               </h2>
@@ -101,7 +101,7 @@ export default function AdminDashboardPage() {
           </div>
 
           <div>
-            <section className="brutalist-border bg-paper-white p-6 md:p-8">
+            <section className="card-edge bg-paper-white p-6 md:p-8">
               <h2 className="mb-6 font-display text-headline-md text-ink-black">
                 Activity Log
               </h2>

@@ -89,7 +89,7 @@ function ServiceCard({ service }: { service: Service }) {
       className={`group relative flex min-h-[280px] scroll-mt-32 flex-col justify-between overflow-hidden rounded-sm p-8 ${service.span} ${
         service.featured
           ? "card-hero bg-surface-warm md:p-10"
-          : "brutalist-border interactive-card bg-paper-white"
+          : "card-edge interactive-card bg-paper-white"
       }`}
       id={service.slug}
     >
@@ -147,7 +147,7 @@ export default function ServicesPage() {
         <PageHeader
           actions={
             <a
-              className="brutalist-border brutalist-shadow flex sm:inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
+              className="card-edge card-raise flex sm:inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
               href={CONTACT_MAILTO}
             >
               Start a project <SendIcon className="size-4" />
@@ -298,7 +298,7 @@ export default function ServicesPage() {
                 </p>
               </div>
               <Link
-                className="brutalist-border flex w-full shrink-0 items-center justify-center gap-2 rounded-sm bg-ink-black px-8 py-4 font-display text-button text-paper-white transition-colors hover:bg-primary md:w-auto"
+                className="card-edge flex w-full shrink-0 items-center justify-center gap-2 rounded-sm bg-ink-black px-8 py-4 font-display text-button text-paper-white transition-colors hover:bg-primary md:w-auto"
                 href={CONTACT_MAILTO}
               >
                 {CONTACT_EMAIL} <SendIcon className="size-4" />

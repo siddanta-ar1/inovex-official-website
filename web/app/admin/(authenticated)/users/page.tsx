@@ -28,7 +28,7 @@ export default function AdminUsersPage() {
             </p>
           </div>
           <ActionButton 
-            className="brutalist-shadow bg-primary px-6 py-3 font-display text-button text-on-primary"
+            className="card-raise bg-primary px-6 py-3 font-display text-button text-on-primary"
             title="Add User"
             actionText="Are you sure you want to add a new user?"
           >
@@ -36,7 +36,7 @@ export default function AdminUsersPage() {
           </ActionButton>
         </header>
 
-        <section className="brutalist-border bg-paper-white p-6 md:p-8">
+        <section className="card-edge bg-paper-white p-6 md:p-8">
           <div className="overflow-x-auto">
             <table className="w-full text-left font-code text-sm min-w-[600px]">
               <thead>

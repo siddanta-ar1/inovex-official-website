@@ -38,7 +38,7 @@ export default function AdminContentPage() {
         </div>
         <div className="flex items-center gap-4 w-full md:w-auto">
           <ActionButton 
-            className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-ink-black text-paper-white font-display text-button px-6 py-3 rounded-sm brutalist-shadow hover:bg-on-surface-variant transition-all active:translate-y-1 active:shadow-none"
+            className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-ink-black text-paper-white font-display text-button px-6 py-3 rounded-sm card-raise hover:bg-on-surface-variant transition-all active:translate-y-1 active:shadow-none"
             title="Create New Content"
             actionText="Are you sure you want to create a new content entry?"
           >
@@ -49,7 +49,7 @@ export default function AdminContentPage() {
       </div>
 
       {/* Utility Bar: Search & Filters */}
-      <div className="flex flex-col md:flex-row gap-4 items-center bg-paper-white p-4 border border-card-border rounded-sm brutalist-shadow">
+      <div className="flex flex-col md:flex-row gap-4 items-center bg-paper-white p-4 border border-card-border rounded-sm card-raise">
         {/* Search Input */}
         <div className="relative w-full md:flex-1">
           <SearchIcon className="absolute left-4 top-1/2 size-5 -translate-y-1/2 text-outline" />
@@ -83,7 +83,7 @@ export default function AdminContentPage() {
           <h2 className="font-display text-headline-md flex items-center gap-2 text-ink-black">
             <DocumentIcon className="size-6" /> Recent Publications
           </h2>
-          <div className="bg-paper-white border border-card-border rounded-sm overflow-hidden flex flex-col brutalist-shadow">
+          <div className="bg-paper-white border border-card-border rounded-sm overflow-hidden flex flex-col card-raise">
             {/* List Item 1 */}
             <div className="group flex flex-col sm:flex-row items-start sm:items-center justify-between p-6 border-b-2 border-outline-variant hover:bg-surface-container-lowest transition-colors relative">
               <div className="flex-1 pr-4">
@@ -180,7 +180,7 @@ export default function AdminContentPage() {
         {/* Secondary Content Area: Upcoming Events & Stats */}
         <div className="md:col-span-4 flex flex-col gap-8">
           {/* Events Widget */}
-          <div className="bg-paper-white border border-card-border p-6 rounded-sm relative overflow-hidden brutalist-shadow">
+          <div className="bg-paper-white border border-card-border p-6 rounded-sm relative overflow-hidden card-raise">
             {/* Subtle background element */}
             <div className="absolute -right-10 -top-10 opacity-[0.03] pointer-events-none">
               <CalendarIcon className="size-[160px]" />
@@ -202,7 +202,7 @@ export default function AdminContentPage() {
               {/* Event Item */}
               <div className="flex gap-4 p-3 hover:bg-surface-container-lowest rounded-sm border-2 border-transparent hover:border-ink-black transition-all cursor-pointer">
                 <div className="bg-surface-container text-center rounded-sm p-2 min-w-[60px] flex flex-col items-center justify-center border-2 border-transparent">
-                  <span className="font-code text-error text-[12px] uppercase font-bold">Oct</span>
+                  <span className="font-code text-error text-[12px] uppercase font-semibold">Oct</span>
                   <span className="font-display text-[24px] font-bold text-ink-black">24</span>
                 </div>
                 <div>
@@ -215,7 +215,7 @@ export default function AdminContentPage() {
               {/* Event Item */}
               <div className="flex gap-4 p-3 hover:bg-surface-container-lowest rounded-sm border-2 border-transparent hover:border-ink-black transition-all cursor-pointer">
                 <div className="bg-surface-container text-center rounded-sm p-2 min-w-[60px] flex flex-col items-center justify-center border-2 border-transparent">
-                  <span className="font-code text-error text-[12px] uppercase font-bold">Nov</span>
+                  <span className="font-code text-error text-[12px] uppercase font-semibold">Nov</span>
                   <span className="font-display text-[24px] font-bold text-ink-black">02</span>
                 </div>
                 <div>
@@ -230,14 +230,14 @@ export default function AdminContentPage() {
 
           {/* Quick Stats Widget */}
           <div className="grid grid-cols-2 gap-4">
-            <div className="bg-ink-black text-paper-white p-5 rounded-sm border border-card-border brutalist-shadow flex flex-col justify-between">
+            <div className="bg-ink-black text-paper-white p-5 rounded-sm border border-card-border card-raise flex flex-col justify-between">
               <FolderIcon className="mb-4 size-6 text-primary-fixed" />
               <div>
                 <div className="font-display text-[32px] font-bold leading-none mb-1">142</div>
                 <div className="font-code text-[12px] text-outline-variant uppercase">Active Repos</div>
               </div>
             </div>
-            <div className="bg-primary text-paper-white p-5 rounded-sm border border-card-border brutalist-shadow flex flex-col justify-between">
+            <div className="bg-primary text-paper-white p-5 rounded-sm border border-card-border card-raise flex flex-col justify-between">
               <GroupsIcon className="mb-4 size-6 text-primary-fixed" />
               <div>
                 <div className="font-display text-[32px] font-bold leading-none mb-1">89</div>

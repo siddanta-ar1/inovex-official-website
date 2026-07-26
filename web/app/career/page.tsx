@@ -59,7 +59,7 @@ function OpeningRow({ opening }: { opening: Opening }) {
       </div>
 
       <a
-        className="brutalist-border flex shrink-0 items-center justify-center gap-2 rounded-sm bg-transparent px-6 py-3 font-display text-button text-ink-black transition-colors hover:bg-surface-container"
+        className="card-edge flex shrink-0 items-center justify-center gap-2 rounded-sm bg-transparent px-6 py-3 font-display text-button text-ink-black transition-colors hover:bg-surface-container"
         href={CONTACT_MAILTO}
       >
         Apply <ArrowRightIcon className="size-4" />
@@ -77,7 +77,7 @@ export default function CareerPage() {
         <PageHeader
           actions={
             <a
-              className="brutalist-border brutalist-shadow flex sm:inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
+              className="card-edge card-raise flex sm:inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
               href="#jobs"
             >
               See open roles <ArrowRightIcon className="size-4" />
@@ -102,7 +102,7 @@ export default function CareerPage() {
 
                 {openJobs.length > 0 ? (
                   <>
-                    <ul className="brutalist-border divide-y-2 divide-ink-black bg-paper-white">
+                    <ul className="card-edge divide-y-2 divide-ink-black bg-paper-white">
                       {openJobs.map((opening) => (
                         <OpeningRow key={opening.role} opening={opening} />
                       ))}
@@ -137,7 +137,7 @@ export default function CareerPage() {
                 />
 
                 {openInternships.length > 0 ? (
-                  <ul className="brutalist-border divide-y-2 divide-ink-black bg-paper-white">
+                  <ul className="card-edge divide-y-2 divide-ink-black bg-paper-white">
                     {openInternships.map((opening) => (
                       <OpeningRow key={opening.role} opening={opening} />
                     ))}
@@ -166,7 +166,7 @@ export default function CareerPage() {
                     </div>
                   </div>
                   <Link
-                    className="brutalist-border flex w-full shrink-0 items-center justify-center gap-2 rounded-sm bg-transparent px-6 py-3 font-display text-button text-ink-black transition-colors hover:bg-surface-container md:w-auto"
+                    className="card-edge flex w-full shrink-0 items-center justify-center gap-2 rounded-sm bg-transparent px-6 py-3 font-display text-button text-ink-black transition-colors hover:bg-surface-container md:w-auto"
                     href="/initiatives#learning-tracks"
                   >
                     View learning tracks <ArrowRightIcon className="size-4" />
@@ -219,7 +219,7 @@ export default function CareerPage() {
                 </p>
               </div>
               <Link
-                className="brutalist-border flex w-full shrink-0 items-center justify-center gap-2 rounded-sm bg-ink-black px-8 py-4 font-display text-button text-paper-white transition-colors hover:bg-primary md:w-auto"
+                className="card-edge flex w-full shrink-0 items-center justify-center gap-2 rounded-sm bg-ink-black px-8 py-4 font-display text-button text-paper-white transition-colors hover:bg-primary md:w-auto"
                 href="/contact"
               >
                 Get in touch <SendIcon className="size-4" />

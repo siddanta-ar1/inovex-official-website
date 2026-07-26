@@ -31,8 +31,8 @@ export default async function AdminLoginPage({
             </Link>
           </div>
 
-          <div className="brutalist-border brutalist-shadow relative bg-paper-white p-8">
-            <p className="brutalist-border absolute -left-4 -top-4 bg-accent-electric px-3 py-1 font-code text-label-code text-on-primary">
+          <div className="card-edge card-raise relative bg-paper-white p-8">
+            <p className="card-edge absolute -left-4 -top-4 bg-accent-electric px-3 py-1 font-code text-label-code text-on-primary">
               ADMIN PORTAL
             </p>
 
@@ -45,7 +45,7 @@ export default async function AdminLoginPage({
 
             {error ? (
               <p
-                className="brutalist-border mb-6 bg-error-container px-4 py-3 font-code text-sm text-on-error-container"
+                className="card-edge mb-6 bg-error-container px-4 py-3 font-code text-sm text-on-error-container"
                 role="alert"
               >
                 Incorrect email or password.
@@ -53,8 +53,8 @@ export default async function AdminLoginPage({
             ) : null}
 
             {demo ? (
-              <div className="brutalist-border mb-6 bg-primary-fixed px-4 py-3">
-                <p className="font-code text-sm font-bold text-on-primary-fixed">
+              <div className="card-edge mb-6 bg-primary-fixed px-4 py-3">
+                <p className="font-code text-sm font-semibold text-on-primary-fixed">
                   DEMO ACCESS
                 </p>
                 <p className="mt-1 text-sm text-on-primary-fixed-variant">
@@ -109,7 +109,7 @@ export default async function AdminLoginPage({
 
               <div className="pt-4">
                 <button
-                  className="brutalist-shadow flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary transition-transform active:translate-y-1 active:shadow-none"
+                  className="card-raise flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary transition-transform active:translate-y-1 active:shadow-none"
                   type="submit"
                 >
                   Authenticate <ArrowRightIcon className="size-5" />

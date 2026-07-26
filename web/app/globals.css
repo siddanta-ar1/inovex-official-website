@@ -412,17 +412,16 @@ body {
  * The hover offset gives buttons and cards a tactile "press" feel.
  */
 /*
- * NOTE ON THE NAMES. These five utilities carry the whole site — ~184 call
- * sites — so the client's move from the brutalist look to a soft, light style
- * is made by retuning them in place rather than renaming across every page.
- * The names are now historical: `brutalist-border` is a hairline, not a 2px
- * ink rule. Same approach as the theme tokens.
+ * Card primitives. Renamed from `brutalist-*` once the visual language moved:
+ * the names described a 2px ink rule and a hard offset shadow that no longer
+ * exist, so anyone reading the code was being told the wrong thing. These now
+ * sit alongside card-hero / card-quiet / interactive-card.
  */
-@utility brutalist-border {
+@utility card-edge {
   border: 1px solid var(--color-card-border);
 }
 
-@utility brutalist-shadow {
+@utility card-raise {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-1);
   transition:
@@ -504,12 +503,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .brutalist-shadow,
+  .card-raise,
   .interactive-card,
   .card-hero {
     transition: none;
   }
-  .brutalist-shadow:hover,
+  .card-raise:hover,
   .interactive-card:hover,
   .card-hero:hover {
     transform: none;
@@ -544,9 +543,9 @@ body {
 }
 
 /*
- * Card-scale version of `brutalist-shadow` — a taller lift and a deeper
+ * Card-scale version of `card-raise` — a taller lift and a deeper
  * offset than the button treatment. Self-contained on purpose: pairing it
- * with `brutalist-shadow` used to have both utilities declare `transform`
+ * with `card-raise` used to have both utilities declare `transform`
  * and `box-shadow` on `:hover`, so whichever Tailwind emitted last silently
  * won. Use one or the other, never both.
  */
@@ -572,7 +571,7 @@ body {
 
 
 /*
- * Card tiers. `brutalist-border` + `interactive-card` was the only card
+ * Card tiers. `card-edge` + `interactive-card` was the only card
  * treatment on the site (84 and 9 usages), so a headline venture panel and a
  * throwaway tech-stack tile were rendered with identical weight and the eye
  * had nothing to rank. These are the loud and quiet ends of that range.
@@ -580,7 +579,7 @@ body {
  * Self-contained like `interactive-card`, and for the same reason: each owns
  * its own border, shadow and transform, so pairing two tiers on one element
  * would have them fight over the same properties. Pick exactly one, and do
- * not add `brutalist-border` alongside them.
+ * not add `card-edge` alongside them.
  */
 @utility card-hero {
   border: 1px solid var(--color-card-border-strong);

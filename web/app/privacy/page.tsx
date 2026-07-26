@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       <main id="main" className="grid-pattern flex-grow py-section-gap">
         <FadeIn>
           <div className="mx-auto w-full max-w-4xl px-margin-mobile md:px-margin-desktop">
-            <article className="brutalist-border brutalist-shadow bg-paper-white p-8 md:p-12">
+            <article className="card-edge card-raise bg-paper-white p-8 md:p-12">
               <span className="bg-primary-fixed text-on-primary-fixed-variant font-code text-xs px-2 py-1 rounded-sm mb-6 inline-block">LEGAL</span>
               <h1 className="mb-8 font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">Privacy Policy</h1>
               
