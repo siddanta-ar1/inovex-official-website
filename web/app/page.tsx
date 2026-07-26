@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { SiteFooter } from "./components/site-footer";
 import { SiteHeader } from "./components/site-header";
-import { HeroCanvas } from "./components/hero-canvas";
 import { AnimatedCounter } from "./components/animated-counter";
 import { InfiniteMarquee } from "./components/infinite-marquee";
 import { InteractiveCard } from "./components/interactive-card";
@@ -52,9 +51,10 @@ export default function Home() {
     <>
       <SiteHeader />
 
-      {/* Hero Section with WebGL Background */}
+      {/* Hero. The WebGL shader backdrop that used to sit behind this was
+        * removed with the rest of the kinetic layer; the section is a plain
+        * surface now and the content carries it. */}
       <section className="relative w-full overflow-hidden min-h-[80vh] flex items-center mb-section-gap">
-        <HeroCanvas />
         <div className="flex-grow w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-16 relative z-10">
           <div className="grid grid-cols-1 items-center gap-gutter lg:grid-cols-2 lg:gap-16">
             <div className="space-y-8 relative z-10">
@@ -62,7 +62,11 @@ export default function Home() {
                 #TECH_LEADERS_TOMORROW
               </div>
               <HeroHeadline />
-              <p className="text-body-lg text-on-surface-variant max-w-lg fade-in-up anim-delay-200 bg-surface/80 p-4 rounded backdrop-blur-sm">
+              {/* The translucent blurred panel here existed only to keep this
+                * copy legible over the WebGL hero canvas. With the canvas gone
+                * it was a tinted box floating on a plain surface, so the text
+                * now sits directly on the section. */}
+              <p className="text-body-lg text-on-surface-variant max-w-lg fade-in-up anim-delay-200">
                 We bridge the gap between grassroots community initiatives and professional tech ecosystems. Learn, innovate, code, and hack your future with Inovex.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 pt-4 fade-in-up anim-delay-300 w-full sm:w-auto">
@@ -152,19 +156,19 @@ export default function Home() {
             <div className="md:col-span-12 min-h-[250px] md:min-h-[300px] bg-primary text-on-primary card-edge p-8 md:p-12 relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-8 interactive-card fade-in-up anim-delay-300 rounded-sm">
               <div className="absolute inset-0 noise-bg opacity-20 pointer-events-none group-hover:opacity-30 transition-opacity"></div>
               <div className="relative z-10 max-w-2xl">
-                <span className="bg-on-primary/15 text-on-primary font-code text-xs px-2 py-1 rounded-sm mb-4 inline-block backdrop-blur-sm">INCUBATOR</span>
+                <span className="bg-on-primary/15 text-on-primary font-code text-xs px-2 py-1 rounded-sm mb-4 inline-block">INCUBATOR</span>
                 <h3 className="font-display text-headline-md mb-2">Startup Ecosystem</h3>
                 <p className="text-body-md text-on-primary/85">From ideation to MVP. We provide the resources, workspace, and network to help young founders launch their first ventures.</p>
               </div>
               <div className="relative z-10 w-full md:w-auto grid grid-cols-2 gap-4">
-                <div className="bg-on-primary/10 p-4 border border-on-primary/25 text-center hover:bg-on-primary/20 transition-colors backdrop-blur-sm">
+                <div className="bg-on-primary/10 p-4 border border-on-primary/25 text-center hover:bg-on-primary/20 transition-colors">
                   <div className="font-display text-headline-md font-bold">
                     {VENTURES_LAUNCHED.value}
                     {VENTURES_LAUNCHED.suffix}
                   </div>
                   <div className="font-code text-xs mt-1 text-on-primary/85">Ventures Launched</div>
                 </div>
-                <div className="bg-on-primary/10 p-4 border border-on-primary/25 text-center hover:bg-on-primary/20 transition-colors backdrop-blur-sm">
+                <div className="bg-on-primary/10 p-4 border border-on-primary/25 text-center hover:bg-on-primary/20 transition-colors">
                   <div className="font-display text-headline-md font-bold">{FUNDING_SECURED}</div>
                   <div className="font-code text-xs mt-1 text-on-primary/85">Funding Secured</div>
                 </div>

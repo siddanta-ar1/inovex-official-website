@@ -49,7 +49,15 @@ export function HeroHeadline() {
                   * between the word and the outer wrapper depending on
                   * whether framer-motion had a transform applied, so the bar
                   * shifted mid-transition. */}
-                <span className="absolute bottom-[10%] left-[-2%] -z-10 h-[30%] w-[104%] -skew-x-12 bg-primary/20" />
+                {/* Squared off — the marker-pen slant this used to carry was
+                  * the last of the hand-drawn brutalist detailing. The
+                  * highlight stays, as a plain tint block.
+                  *
+                  * The retired class is deliberately not named here: Tailwind's
+                  * scanner is plain text and does not know what a comment is,
+                  * so writing it out kept generating the utility for a class
+                  * nothing used. */}
+                <span className="absolute bottom-[10%] left-[-2%] -z-10 h-[30%] w-[104%] bg-primary/20" />
               </motion.span>
             </AnimatePresence>
           </span>

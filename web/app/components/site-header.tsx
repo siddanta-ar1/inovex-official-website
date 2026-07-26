@@ -164,18 +164,32 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="fixed top-4 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
-        {/* The tree is seven top-level items, so the inline nav now appears at
-          * lg rather than md — at md it wrapped into the logo. */}
-        <nav className="pointer-events-auto flex w-full max-w-7xl items-center justify-between gap-4 rounded-full border border-card-border bg-surface/80 px-6 py-3 shadow-[var(--shadow-2)] backdrop-blur-lg transition-all duration-300 md:px-8 md:py-4">
+      {/*
+        A flat, full-bleed bar sitting on a hairline, rather than the floating
+        translucent pill this used to be. The pill was the single loudest piece
+        of chrome on the site — rounded-full, a blur, and a drop shadow, all
+        before any content. The reference anchors its nav to the top edge and
+        separates it with one hairline, which is what this now does.
+
+        The pointer-events-none/auto pair went with it: it existed so clicks
+        could pass through the empty margin either side of the floating pill,
+        and a full-width bar has no such margin.
+      */}
+      <header className="fixed top-0 left-0 right-0 z-50 border-b border-card-border bg-surface">
+        {/* The tree is seven top-level items, so the inline nav appears at lg
+          * rather than md — at md it wrapped into the logo. */}
+        <nav className="relative mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-margin-mobile py-3 md:px-margin-desktop md:py-4">
           <Link aria-label="Inovex — home" className="flex shrink-0 items-center gap-3" href="/">
             {/* Two files rather than a CSS filter: the mark is a hand-drawn
               * brushstroke and inverting it with `filter` muddies the edges.
               * Both are emitted and one is hidden, so the swap happens with
               * the theme and needs no JS. */}
+            {/* Stepped down from h-11/h-9. A 44px mark suited the tall
+              * floating pill; in a compact bar it was the loudest thing on the
+              * page. */}
             <Image
               alt=""
-              className="h-11 w-auto dark:hidden"
+              className="h-9 w-auto dark:hidden"
               height={167}
               priority
               src="/inovex-mark.png"
@@ -183,7 +197,7 @@ export function SiteHeader() {
             />
             <Image
               alt=""
-              className="hidden h-11 w-auto dark:block"
+              className="hidden h-9 w-auto dark:block"
               height={167}
               priority
               src="/inovex-mark-light.png"
@@ -191,7 +205,7 @@ export function SiteHeader() {
             />
             <Image
               alt="Inovex"
-              className="h-9 w-auto dark:hidden"
+              className="h-7 w-auto dark:hidden"
               height={93}
               priority
               src="/inovex-wordmark.png"
@@ -199,7 +213,7 @@ export function SiteHeader() {
             />
             <Image
               alt="Inovex"
-              className="hidden h-9 w-auto dark:block"
+              className="hidden h-7 w-auto dark:block"
               height={93}
               priority
               src="/inovex-wordmark-light.png"
@@ -217,13 +231,26 @@ export function SiteHeader() {
             ))}
           </ul>
 
-          {/* The CTA is the first thing to go when space runs out: it duplicates
-            * Initiatives > Community, which is in the nav proper. */}
+          {/*
+            Paired CTAs — a filled primary next to an outline secondary — which
+            is the reference's nav pattern and gives the two audiences separate
+            doors instead of funnelling both at one button.
+
+            Both are still the first thing to go when space runs out: they
+            duplicate Initiatives > Community and Company > Contact, which are
+            in the nav proper.
+          */}
           <div className="hidden shrink-0 items-center gap-3 lg:flex">
             <ThemeToggle />
             <Link
+              href="/contact"
+              className="hidden whitespace-nowrap rounded-md border border-card-border-strong px-4 py-2.5 font-display text-button text-on-surface transition-colors duration-200 hover:bg-surface-container xl:block"
+            >
+              Contact
+            </Link>
+            <Link
               href="/community"
-              className="card-raise shimmer-btn hidden overflow-hidden whitespace-nowrap rounded-full bg-primary px-5 py-3 font-display text-button text-on-primary xl:block"
+              className="hidden whitespace-nowrap rounded-md bg-primary px-4 py-2.5 font-display text-button text-on-primary transition-colors duration-200 hover:bg-primary-container xl:block"
             >
               Join Community
             </Link>
@@ -245,7 +272,10 @@ export function SiteHeader() {
 
           {isMobileMenuOpen && (
             <div
-              className="pointer-events-auto absolute left-4 right-4 top-24 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-xl border border-card-border bg-surface p-6 shadow-[var(--shadow-2)] lg:hidden"
+              /* Anchored to the bar's own bottom edge (top-full on the now
+                * `relative` nav) rather than a hardcoded top-24 measured
+                * against the old floating pill's height. */
+              className="absolute left-0 right-0 top-full max-h-[calc(100vh-5rem)] overflow-y-auto border-b border-card-border bg-surface p-6 shadow-[var(--shadow-2)] lg:hidden"
               id="site-nav-panel"
               ref={panelRef}
             >
@@ -309,12 +339,19 @@ export function SiteHeader() {
                   );
                 })}
 
-                <li>
+                {/* The desktop CTA pair, stacked. */}
+                <li className="mt-4 space-y-2">
                   <Link
                     href="/community"
-                    className="card-raise shimmer-btn mt-4 block w-full overflow-hidden rounded-sm bg-primary px-6 py-3 text-center font-display text-button text-on-primary"
+                    className="block w-full rounded-md bg-primary px-6 py-3 text-center font-display text-button text-on-primary"
                   >
                     Join Community
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="block w-full rounded-md border border-card-border-strong px-6 py-3 text-center font-display text-button text-on-surface"
+                  >
+                    Contact
                   </Link>
                 </li>
               </ul>
@@ -323,10 +360,14 @@ export function SiteHeader() {
         </nav>
       </header>
 
-      {/* Reserves the space the fixed header floats over. Lives here rather than
-        * as padding on <body> so routes without a SiteHeader — every /admin
-        * page — don't inherit a gap for a header they never render. */}
-      <div aria-hidden className="h-24 shrink-0 md:h-32" />
+      {/* Reserves the space the fixed header covers. Lives here rather than as
+        * padding on <body> so routes without a SiteHeader — every /admin page
+        * — don't inherit a gap for a header they never render.
+        *
+        * Shorter than the old h-24/h-32: the bar sits flush at top-0 instead of
+        * floating at top-4, and the logo stepped down, so the reserved strip
+        * shrank with it. */}
+      <div aria-hidden className="h-16 shrink-0 md:h-20" />
     </>
   );
 }

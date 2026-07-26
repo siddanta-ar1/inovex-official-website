@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Space_Grotesk, Hanken_Grotesk } from "next/font/google";
 import { SmoothScroller } from "./components/smooth-scroller";
-import { MouseFollower } from "./components/mouse-follower";
 import { THEME_KEY } from "./lib/theme";
 import { SITE_URL } from "./lib/site-url";
 import "./globals.css";
@@ -18,11 +17,10 @@ const hankenGrotesk = Hanken_Grotesk({
   weight: ["400", "500", "600", "700"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
+/* JetBrains Mono was loaded here for the `font-code` label motif. That motif
+ * is retired in the retheme — --font-code now resolves to the display sans —
+ * so the family had no remaining consumer and was three weights of webfont
+ * being served for nothing. */
 
 const TITLE = "Inovex — Empowering Youth Through Technology";
 const DESCRIPTION =
@@ -56,7 +54,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
+      className={`${spaceGrotesk.variable} ${hankenGrotesk.variable} antialiased`}
       /* The script below writes `class="dark"` onto this element before React
        * hydrates, so the server HTML and the live DOM legitimately differ. */
       suppressHydrationWarning
@@ -81,7 +79,6 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
-        <MouseFollower />
         <SmoothScroller />
         {children}
       </body>
