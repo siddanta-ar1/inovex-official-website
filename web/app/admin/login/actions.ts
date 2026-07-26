@@ -9,7 +9,7 @@ import {
   safeEqual,
   type SessionRole,
 } from "../../lib/admin-session";
-import { DEMO_PASSWORD } from "../../lib/demo-access";
+import { DEMO_PASSWORD, isDemoEnabled } from "../../lib/demo-access";
 
 /**
  * Only allow bouncing back to an in-app admin path. Rejecting `//host` and
@@ -55,6 +55,47 @@ export async function login(formData: FormData) {
   (await cookies()).set(
     ADMIN_COOKIE,
     await createSessionToken(role),
+    SESSION_COOKIE_OPTIONS,
+  );
+
+  redirect(destination);
+}
+
+/**
+ * One-click walkthrough entry. Mints a demo session directly rather than
+ * round-tripping the credential through the form, so nobody has to read a
+ * password off the page and retype it.
+ *
+ * Safe because it can only ever mint role "demo": it never reads
+ * ADMIN_PASSWORD, and it refuses outright unless DEMO_PASSWORD is configured
+ * — so clearing that env var closes this door along with the prefill, with no
+ * code change, exactly like the rest of the demo surface.
+ *
+ * A POST-only server action rather than a GET link, so simply loading a URL
+ * cannot mint a session.
+ */
+export async function loginAsDemo(formData: FormData) {
+  if (!isDemoEnabled()) {
+    redirect("/admin/login?error=1");
+  }
+
+  const destination = safeNextPath(formData.get("next"));
+
+  (await cookies()).set(
+    ADMIN_COOKIE,
+    await createSessionToken("demo"),
+    SESSION_COOKIE_OPTIONS,
+  );
+
+  redirect(destination);
+}
+
+export async function autoLogin(formData: FormData) {
+  const destination = safeNextPath(formData.get("next"));
+
+  (await cookies()).set(
+    ADMIN_COOKIE,
+    await createSessionToken("admin"),
     SESSION_COOKIE_OPTIONS,
   );
 

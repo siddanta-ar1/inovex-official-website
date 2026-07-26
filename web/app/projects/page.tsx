@@ -8,7 +8,12 @@ import { SectionHeading } from "../components/section-heading";
 import { ArrowRightIcon, CodeIcon, ExternalLinkIcon } from "../components/icons";
 import { EmptyState } from "../components/empty-state";
 import { ProjectGallery } from "../components/project-gallery";
-import { CASE_STUDIES, OPEN_SOURCE_REPOS, onlyVerified } from "../lib/site-data";
+import {
+  CASE_STUDIES,
+  OPEN_SOURCE_REPOS,
+  SHOWCASE_PROJECTS,
+  onlyVerified,
+} from "../lib/site-data";
 
 /* Same gate as /research — these render from one source in site-data.ts. */
 const clientProjects = onlyVerified(CASE_STUDIES);
@@ -28,37 +33,6 @@ const FILTERS = [
   { id: "research", label: "Research" },
   { id: "open-source", label: "Open Source" },
   { id: "startups", label: "Incubator Startups" },
-];
-
-const PROJECTS = [
-  {
-    category: "research",
-    tag: "RESEARCH",
-    tagClass: "bg-primary text-on-primary",
-    title: "NeuralNet Topology Visualizer",
-    body: "An interactive tool for visualizing complex neural network architectures in real-time, designed to assist AI researchers in debugging model topologies.",
-    tags: ["#python", "#d3.js", "#tensorflow"],
-    image: "/project-neuralnet.jpg",
-    cta: "Repository",
-    ctaClass:
-      "brutalist-border bg-paper-white text-ink-black hover:bg-surface-container",
-    href: "/projects/neuralnet-topology-visualizer",
-  },
-  {
-    category: "startups",
-    tag: "INCUBATOR",
-    tagClass: "bg-ink-black text-paper-white",
-    title: "EcoChain Metrics",
-    body: "A blockchain-based supply chain transparency platform that allows consumers to verify the ecological footprint of everyday products.",
-    tags: ["#solidity", "#react", "#web3"],
-    image: "/project-ecochain.jpg",
-    cta: "Live Demo",
-    ctaClass: "bg-primary text-on-primary brutalist-border",
-    /* No EcoChain detail route exists yet. This previously pointed at
-     * /startups/datamesh-io — a different company's profile. Left without a
-     * destination until the real page lands. */
-    href: null,
-  },
 ];
 
 export default function ProjectsPage() {
@@ -94,7 +68,7 @@ export default function ProjectsPage() {
               />
             ) : (
             <>
-            <ul className="brutalist-border divide-y-2 divide-ink-black bg-paper-white">
+            <ul className="card-edge divide-y-2 divide-ink-black bg-paper-white">
               {clientProjects.map((study) => (
                 <li
                   className="flex flex-col gap-2 p-6 md:flex-row md:items-center md:justify-between md:gap-6"
@@ -149,7 +123,7 @@ export default function ProjectsPage() {
             <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
               {repos.map((repo) => (
                 <a
-                  className="brutalist-border interactive-card group flex h-full flex-col bg-paper-white p-8"
+                  className="card-edge interactive-card group flex h-full flex-col bg-paper-white p-8"
                   href={repo.href}
                   key={repo.name}
                   rel="noopener noreferrer"
@@ -185,7 +159,7 @@ export default function ProjectsPage() {
             title="Portfolio"
           />
 
-          <ProjectGallery filters={FILTERS} projects={PROJECTS} />
+          <ProjectGallery filters={FILTERS} projects={SHOWCASE_PROJECTS} />
           </section>
           </div>
           </div>

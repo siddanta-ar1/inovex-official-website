@@ -109,7 +109,7 @@ export default function NeuralNetProjectPage() {
             <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
               {STATS.map((stat) => (
                 <div
-                  className="brutalist-border bg-paper-white p-4"
+                  className="card-edge bg-paper-white p-4"
                   key={stat.label}
                 >
                   <dt className="font-code text-xs text-outline">
@@ -125,7 +125,7 @@ export default function NeuralNetProjectPage() {
 
           <div className="grid grid-cols-1 gap-gutter lg:grid-cols-3">
             <div className="space-y-gutter lg:col-span-2">
-              <section className="brutalist-border bg-paper-white p-8">
+              <section className="card-edge bg-paper-white p-8">
                 <h2 className="mb-4 flex items-center gap-2 font-display text-headline-md text-ink-black">
                   <ScienceIcon className="size-6 text-primary" /> Abstract
                 </h2>
@@ -141,7 +141,7 @@ export default function NeuralNetProjectPage() {
                 </p>
               </section>
 
-              <section className="brutalist-border overflow-hidden bg-ink-black">
+              <section className="card-edge overflow-hidden bg-ink-black">
                 <div className="flex items-center gap-2 border-b border-outline px-4 py-2">
                   <TerminalIcon className="size-4 text-primary-fixed-dim" />
                   <span className="font-code text-xs text-surface-variant">
@@ -155,7 +155,7 @@ export default function NeuralNetProjectPage() {
                 </pre>
               </section>
 
-              <section className="brutalist-border bg-paper-white p-8">
+              <section className="card-edge bg-paper-white p-8">
                 <h2 className="mb-4 font-display text-headline-md text-ink-black">
                   Methodology
                 </h2>
@@ -169,7 +169,7 @@ export default function NeuralNetProjectPage() {
                 <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <Image
                     alt="Visualization of a neural network topology graph."
-                    className="brutalist-border w-full object-cover colorful-image"
+                    className="card-edge w-full object-cover colorful-image"
                     height={1600}
                     sizes="(min-width: 640px) 33vw, 100vw"
                     src="/neuralnet-detail-a.jpg"
@@ -177,7 +177,7 @@ export default function NeuralNetProjectPage() {
                   />
                   <Image
                     alt="Detail view of sparse activation pathways."
-                    className="brutalist-border w-full object-cover colorful-image"
+                    className="card-edge w-full object-cover colorful-image"
                     height={894}
                     sizes="(min-width: 640px) 33vw, 100vw"
                     src="/neuralnet-detail-b.jpg"
@@ -188,7 +188,7 @@ export default function NeuralNetProjectPage() {
             </div>
 
             <aside className="space-y-gutter">
-              <section className="brutalist-border bg-paper-white p-6">
+              <section className="card-edge bg-paper-white p-6">
                 <h2 className="mb-4 font-display text-headline-md text-ink-black">
                   Technologies
                 </h2>
@@ -204,7 +204,7 @@ export default function NeuralNetProjectPage() {
                 </div>
               </section>
 
-              <section className="brutalist-border bg-paper-white p-6">
+              <section className="card-edge bg-paper-white p-6">
                 <h2 className="mb-4 flex items-center gap-2 font-display text-headline-md text-ink-black">
                   <GroupsIcon className="size-5 text-primary" /> Core Team
                 </h2>
@@ -222,7 +222,7 @@ export default function NeuralNetProjectPage() {
                 </ul>
               </section>
 
-              <section className="brutalist-border bg-paper-white p-6">
+              <section className="card-edge bg-paper-white p-6">
                 <h2 className="mb-4 font-display text-headline-md text-ink-black">
                   Related Publications
                 </h2>
@@ -243,7 +243,7 @@ export default function NeuralNetProjectPage() {
               {/* Was href="#repository" — no such element, so it jumped to the
                 * top of the page. Inert until the real repo URL is wired in. */}
               <a href="https://github.com/inovex-ar1" rel="noopener noreferrer" target="_blank"
-                className="brutalist-border brutalist-shadow flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 font-display text-button text-on-primary"
+                className="card-edge card-raise flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 font-display text-button text-on-primary"
               >
                 Repository <ExternalLinkIcon className="size-4" />
               </a>

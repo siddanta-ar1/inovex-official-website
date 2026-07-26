@@ -18,7 +18,7 @@ export default function NotFound() {
         className="grid-pattern flex grow items-center justify-center px-margin-mobile py-section-gap md:px-margin-desktop"
         id="main"
       >
-        <div className="brutalist-border brutalist-shadow w-full max-w-xl bg-paper-white p-8 md:p-12">
+        <div className="card-edge card-raise w-full max-w-xl bg-paper-white p-8 md:p-12">
           <p className="mb-6 inline-block bg-ink-black px-3 py-1 font-code text-label-code uppercase tracking-widest text-paper-white">
             ERROR_404
           </p>
@@ -31,13 +31,13 @@ export default function NotFound() {
           </p>
           <div className="flex flex-col gap-4 sm:flex-row">
             <Link
-              className="brutalist-shadow flex items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
+              className="card-raise flex items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
               href="/"
             >
               Back to home <ArrowRightIcon className="size-5" />
             </Link>
             <Link
-              className="brutalist-border flex items-center justify-center gap-2 rounded-sm px-8 py-4 font-display text-button text-ink-black transition-colors hover:bg-surface-container"
+              className="card-edge flex items-center justify-center gap-2 rounded-sm px-8 py-4 font-display text-button text-ink-black transition-colors hover:bg-surface-container"
               href="/projects"
             >
               Browse projects

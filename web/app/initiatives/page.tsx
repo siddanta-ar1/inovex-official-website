@@ -49,7 +49,7 @@ export default function InitiativesPage() {
         <PageHeader
           actions={
             <a
-              className="brutalist-border brutalist-shadow flex sm:inline-flex justify-center items-center gap-2 bg-primary px-8 py-4 font-display text-button text-on-primary w-full sm:w-auto"
+              className="card-edge card-raise flex sm:inline-flex justify-center items-center gap-2 bg-primary px-8 py-4 font-display text-button text-on-primary w-full sm:w-auto"
               href="#learning-tracks"
             >
               Explore Tracks <ArrowDownIcon className="size-4" />
@@ -58,7 +58,7 @@ export default function InitiativesPage() {
           eyebrow="#innovation_hub"
           lead="Explore our specialized tracks designed to transition you from learner to innovator. Dive deep into Web Development, Cybersecurity, AI Research, and more."
           media={
-            <div className="brutalist-border relative hidden h-[400px] w-full bg-paper-white p-4 lg:block">
+            <div className="card-edge relative hidden h-[400px] w-full bg-paper-white p-4 lg:block">
               <Image
                 alt="Illustration of students working with floating code brackets, gears, and a lightbulb in a workshop setting."
                 className="size-full border border-ink-black object-cover colorful-image"
@@ -122,7 +122,7 @@ export default function InitiativesPage() {
               </div>
             </article>
 
-            <article className="brutalist-border interactive-card flex min-h-[320px] flex-col justify-between bg-paper-white p-8 lg:col-span-4">
+            <article className="card-edge interactive-card flex min-h-[320px] flex-col justify-between bg-paper-white p-8 lg:col-span-4">
               <div>
                 <span className="mb-4 inline-block border border-error bg-error-container px-3 py-1 font-code text-label-code text-on-error-container">
                   #security
@@ -144,7 +144,7 @@ export default function InitiativesPage() {
               </a>
             </article>
 
-            <article className="brutalist-border interactive-card flex min-h-[320px] flex-col justify-between bg-linear-to-br from-paper-white to-surface-container p-8 lg:col-span-6">
+            <article className="card-edge interactive-card flex min-h-[320px] flex-col justify-between bg-linear-to-br from-paper-white to-surface-container p-8 lg:col-span-6">
               <div>
                 <span className="mb-4 inline-block border border-outline-variant bg-secondary-container px-3 py-1 font-code text-label-code text-on-secondary-container">
                   #research_lab
@@ -168,7 +168,7 @@ export default function InitiativesPage() {
               </div>
             </article>
 
-            <article className="brutalist-border interactive-card flex min-h-[320px] flex-col justify-between bg-surface-warm-deep p-8 text-on-dark lg:col-span-6">
+            <article className="card-edge interactive-card flex min-h-[320px] flex-col justify-between bg-surface-warm-deep p-8 text-on-dark lg:col-span-6">
               <div>
                 <span className="mb-4 inline-block border border-outline bg-surface-variant px-3 py-1 font-code text-label-code text-ink-black">
                   #incubation
@@ -211,7 +211,7 @@ export default function InitiativesPage() {
                     className={`flex flex-col p-8 ${
                       track.featured
                         ? "card-hero bg-surface-warm"
-                        : "brutalist-border interactive-card bg-paper-white"
+                        : "card-edge interactive-card bg-paper-white"
                     }`}
                     key={track.code}
                   >
@@ -259,8 +259,8 @@ export default function InitiativesPage() {
                     <a
                       className={`flex w-full items-center justify-center gap-2 rounded-sm px-6 py-3 font-display text-button transition-colors ${
                         track.featured
-                          ? "brutalist-shadow bg-primary text-on-primary"
-                          : "brutalist-border bg-transparent text-ink-black hover:bg-surface-container"
+                          ? "card-raise bg-primary text-on-primary"
+                          : "card-edge bg-transparent text-ink-black hover:bg-surface-container"
                       }`}
                       href="/contact"
                     >
@@ -288,7 +288,7 @@ export default function InitiativesPage() {
             <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
               {WORKSHOPS.map((workshop) => (
                 <article
-                  className="brutalist-border interactive-card flex flex-col bg-paper-white p-8"
+                  className="card-edge interactive-card flex flex-col bg-paper-white p-8"
                   key={workshop.title}
                 >
                   <div className="mb-6 flex items-center justify-between">
@@ -315,7 +315,7 @@ export default function InitiativesPage() {
         {/* Hackathons — full-bleed dark band so the build events read as their
             own thing rather than a third card grid. */}
         <section
-          className="relative w-full scroll-mt-24 overflow-hidden bg-surface-warm-deep py-24 tech-grid md:py-32"
+          className="relative w-full scroll-mt-24 overflow-hidden bg-surface-warm-deep band-glow py-24 tech-grid md:py-32"
           id="hackathons"
         >
           <div className="pointer-events-none absolute inset-0 opacity-20 noise-bg" />
@@ -383,7 +383,7 @@ export default function InitiativesPage() {
               </p>
             </div>
             <a
-              className="brutalist-border flex w-full shrink-0 items-center justify-center gap-2 rounded-sm bg-ink-black px-8 py-4 font-display text-button text-paper-white transition-colors hover:bg-primary md:w-auto"
+              className="card-edge flex w-full shrink-0 items-center justify-center gap-2 rounded-sm bg-ink-black px-8 py-4 font-display text-button text-paper-white transition-colors hover:bg-primary md:w-auto"
               href="/contact"
             >
               Apply to the programme <ArrowRightIcon className="size-4" />
@@ -405,7 +405,7 @@ export default function InitiativesPage() {
               </p>
             </div>
             <a
-              className="brutalist-border brutalist-shadow flex w-full shrink-0 items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary md:w-auto"
+              className="card-edge card-raise flex w-full shrink-0 items-center justify-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary md:w-auto"
               href="/community"
             >
               Join the community <ArrowRightIcon className="size-4" />

@@ -72,7 +72,7 @@ export default function AboutPage() {
                   title="The Loop"
                 />
 
-                <div className="brutalist-border bg-paper-white p-8 md:p-12">
+                <div className="card-edge bg-paper-white p-8 md:p-12">
                   <p className="max-w-3xl text-body-lg text-on-surface-variant">
                     We built Inovex around a single loop: take on real client
                     work, staff it with people we are training, and let the
@@ -98,7 +98,7 @@ export default function AboutPage() {
                 <div className="grid grid-cols-1 gap-gutter md:grid-cols-3">
                   {PILLARS.map((pillar) => (
                     <article
-                      className="brutalist-border interactive-card flex flex-col bg-paper-white p-8"
+                      className="card-edge interactive-card flex flex-col bg-paper-white p-8"
                       key={pillar.title}
                     >
                       <pillar.Icon aria-hidden className="mb-6 size-10 text-primary" />
@@ -125,7 +125,7 @@ export default function AboutPage() {
 
         {/* Impact figures. Same IMPACT_STATS the home page reads, so the two
             cannot drift apart. */}
-        <section className="relative w-full overflow-hidden bg-surface-warm-deep py-24 tech-grid md:py-32">
+        <section className="relative w-full overflow-hidden bg-surface-warm-deep band-glow py-24 tech-grid md:py-32">
           <div className="pointer-events-none absolute inset-0 opacity-20 noise-bg" />
           <div className="relative z-10 mx-auto w-full max-w-7xl px-margin-mobile md:px-margin-desktop">
             <SectionHeading
@@ -167,14 +167,14 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <Link
-                  className="brutalist-border flex w-fit items-center gap-2 rounded-sm bg-ink-black px-8 py-4 font-display text-button text-paper-white transition-colors hover:bg-primary"
+                  className="card-edge flex w-fit items-center gap-2 rounded-sm bg-ink-black px-8 py-4 font-display text-button text-paper-white transition-colors hover:bg-primary"
                   href="/team"
                 >
                   Meet the team <ArrowRightIcon className="size-4" />
                 </Link>
               </div>
 
-              <div className="brutalist-border flex flex-col justify-between gap-6 bg-paper-white p-8 md:p-12">
+              <div className="card-edge flex flex-col justify-between gap-6 bg-paper-white p-8 md:p-12">
                 <div>
                   <h2 className="mb-2 font-display text-headline-lg text-ink-black">
                     Work with us
@@ -185,7 +185,7 @@ export default function AboutPage() {
                   </p>
                 </div>
                 <Link
-                  className="brutalist-border brutalist-shadow flex w-fit items-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
+                  className="card-edge card-raise flex w-fit items-center gap-2 rounded-sm bg-primary px-8 py-4 font-display text-button text-on-primary"
                   href="/contact"
                 >
                   Get in touch <ArrowRightIcon className="size-4" />
