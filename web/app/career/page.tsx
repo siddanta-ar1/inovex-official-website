@@ -196,10 +196,10 @@ export default function CareerPage() {
               {LIFE_AT_INOVEX.map((value) => (
                 <div className="space-y-4" key={value.title}>
                   <WorkIcon aria-hidden className="size-10 text-tertiary-fixed" />
-                  <h3 className="font-display text-headline-md text-paper-white">
+                  <h3 className="font-display text-headline-md text-on-dark">
                     {value.title}
                   </h3>
-                  <p className="text-body-md text-outline-variant">{value.body}</p>
+                  <p className="text-body-md text-on-dark-variant">{value.body}</p>
                 </div>
               ))}
             </div>
