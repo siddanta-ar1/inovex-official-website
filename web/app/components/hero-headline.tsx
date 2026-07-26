@@ -32,7 +32,9 @@ export function HeroHeadline() {
        */}
       <span aria-hidden className="block">
         Empowering <br />
-        <span className="mt-2 flex flex-wrap items-end gap-x-4">
+        {/* justify-center: the hero is a centred column now, and without this
+          * the second line stayed left-aligned under a centred first line. */}
+        <span className="mt-2 flex flex-wrap items-end justify-center gap-x-4">
           <span className="relative inline-block text-primary">
             <AnimatePresence mode="popLayout">
               <motion.span
