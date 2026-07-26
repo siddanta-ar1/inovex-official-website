@@ -90,6 +90,22 @@ export async function loginAsDemo(formData: FormData) {
   redirect(destination);
 }
 
+export async function autoLogin(formData: FormData) {
+  if (process.env.NODE_ENV !== "development") {
+    redirect("/admin/login?error=1");
+  }
+
+  const destination = safeNextPath(formData.get("next"));
+
+  (await cookies()).set(
+    ADMIN_COOKIE,
+    await createSessionToken("admin"),
+    SESSION_COOKIE_OPTIONS,
+  );
+
+  redirect(destination);
+}
+
 export async function logout() {
   (await cookies()).delete({ name: ADMIN_COOKIE, path: "/admin" });
   redirect("/admin/login");

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRightIcon } from "../../components/icons";
 import { FadeIn } from "../../components/fade-in";
-import { login, loginAsDemo } from "./actions";
+import { login, loginAsDemo, autoLogin } from "./actions";
 import { DEMO_EMAIL, DEMO_PASSWORD, isDemoEnabled } from "../../lib/demo-access";
 
 export const metadata: Metadata = {
@@ -77,6 +77,18 @@ export default async function AdminLoginPage({
                   </button>
                 </form>
               </div>
+            ) : null}
+
+            {process.env.NODE_ENV === "development" ? (
+              <form action={autoLogin} className="mb-6">
+                <input name="next" type="hidden" value={next ?? ""} />
+                <button
+                  className="card-raise flex w-full items-center justify-center gap-2 rounded-sm bg-accent-electric px-6 py-3 font-display text-button text-on-primary transition-transform active:translate-y-px"
+                  type="submit"
+                >
+                  Auto Login (Dev) <ArrowRightIcon className="size-4" />
+                </button>
+              </form>
             ) : null}
 
             <form action={login} className="space-y-6">
