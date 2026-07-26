@@ -7,17 +7,24 @@ import { RocketIcon } from "../components/icons";
 import { PageHeader } from "../components/page-header";
 import { initials } from "../lib/site-data";
 
+import { ogImage } from "../lib/og-image";
+
 export const metadata: Metadata = {
   title: "Team & Mentors — Inovex",
   description:
     "The minds behind Inovex: researchers, mentors, and community builders driving the hub forward.",
-  openGraph: { title: "Team & Mentors — Inovex", description: "The minds behind Inovex: researchers, mentors, and community builders driving the hub forward." },
+  openGraph: { images: [ogImage("Team & Mentors", "People")], title: "Team & Mentors — Inovex", description: "The minds behind Inovex: researchers, mentors, and community builders driving the hub forward." },
 };
 
 /*
  * `image: null` renders an initials monogram instead. Two members previously
  * reused a colleague's portrait file, which showed the wrong person's face
  * next to their name.
+ *
+ * Alok is null on purpose: the file supplied for him was a generic grey
+ * silhouette avatar rather than a photograph of him. The branded monogram is
+ * both more honest and better looking than stock filler, so it stands until a
+ * real portrait exists.
  */
 const PEOPLE: {
   name: string;
@@ -28,45 +35,45 @@ const PEOPLE: {
 }[] = [
   {
     name: "Aashutosh Devkota",
-    role: "Founder",
+    role: "Founder & CEO",
     body: "Leading the vision and strategy for Inovex Innovation Hub.",
     tags: ["#vision", "#leadership"],
-    image: "/team-1.jpg",
+    image: "/team-aashutosh.jpg",
   },
   {
     name: "Siddanta Sodari",
-    role: "Founding Member",
+    role: "Innovation Manager",
     body: "Core contributor and early stage architect.",
     tags: ["#core", "#architecture"],
-    image: "/team-2.jpg",
+    image: "/team-siddanta.jpg",
   },
   {
     name: "Dipesh Timilsina",
-    role: "Founding Member",
+    role: "Execution Manager",
     body: "Driving the engineering and development ecosystem.",
     tags: ["#engineering", "#dev"],
-    image: "/team-3.jpg",
+    image: "/team-dipesh.jpg",
   },
   {
     name: "Bibhid Dawadi",
-    role: "Founding Member",
+    role: "Outreach Manager",
     body: "Managing operations and community growth.",
     tags: ["#operations", "#community"],
-    image: "/team-4.jpg",
+    image: "/team-bibhid.jpg",
   },
   {
     name: "Alok Shrestha",
-    role: "Founding Member",
+    role: "Tech Manager",
     body: "Spearheading tech initiatives and mentorship.",
     tags: ["#mentorship", "#tech"],
     image: null,
   },
   {
     name: "Neerajan Subedi",
-    role: "Founding Member",
+    role: "Project Manager",
     body: "Building scalable infrastructure and systems.",
     tags: ["#infrastructure", "#systems"],
-    image: null,
+    image: "/team-neerajan.jpg",
   },
 ];
 
@@ -91,7 +98,7 @@ export default function TeamPage() {
                 className="brutalist-border interactive-card group flex flex-col bg-paper-white"
                 key={person.name}
               >
-                <div className="relative aspect-square overflow-hidden border-b-2 border-ink-black">
+                <div className="relative aspect-square overflow-hidden border-b border-card-border">
                   {person.image ? (
                     <Image
                       alt={`Portrait of ${person.name}.`}
@@ -137,12 +144,12 @@ export default function TeamPage() {
 
           {/* The page's single call to action, and the only element on it at
               hero tier — it should not weigh the same as a bio card. */}
-          <div className="card-hero mt-section-gap-tight flex flex-col items-start justify-between gap-6 bg-surface-warm-deep p-8 md:p-12 text-paper-white md:flex-row md:items-center">
+          <div className="card-hero mt-section-gap-tight flex flex-col items-start justify-between gap-6 bg-surface-warm-deep p-8 md:p-12 text-on-dark md:flex-row md:items-center">
             <div>
               <h2 className="mb-2 font-display text-headline-md">
                 Become a Mentor
               </h2>
-              <p className="text-body-md text-surface-variant">
+              <p className="text-body-md text-on-dark-variant">
                 Share your expertise with the next generation of researchers.
               </p>
             </div>

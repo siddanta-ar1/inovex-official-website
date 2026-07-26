@@ -91,12 +91,12 @@ export default function NeuralNetProjectPage() {
             </p>
           </nav>
 
-          <header className="mb-12 border-b-2 border-ink-black pb-8">
+          <header className="mb-12 border-b border-card-border pb-8">
             <div className="mb-4 flex flex-wrap items-center gap-4">
               <h1 className="font-display text-headline-lg-mobile text-ink-black md:text-headline-lg">
                 NeuralNet Topology Visualizer
               </h1>
-              <span className="bg-accent-electric px-2 py-1 font-code text-xs uppercase tracking-wider text-white">
+              <span className="bg-accent-electric px-2 py-1 font-code text-xs uppercase tracking-wider text-on-primary">
                 Active
               </span>
             </div>
@@ -170,18 +170,18 @@ export default function NeuralNetProjectPage() {
                   <Image
                     alt="Visualization of a neural network topology graph."
                     className="brutalist-border w-full object-cover colorful-image"
-                    height={512}
+                    height={1600}
                     sizes="(min-width: 640px) 33vw, 100vw"
                     src="/neuralnet-detail-a.jpg"
-                    width={512}
+                    width={1600}
                   />
                   <Image
                     alt="Detail view of sparse activation pathways."
                     className="brutalist-border w-full object-cover colorful-image"
-                    height={286}
+                    height={894}
                     sizes="(min-width: 640px) 33vw, 100vw"
                     src="/neuralnet-detail-b.jpg"
-                    width={512}
+                    width={1600}
                   />
                 </div>
               </section>
@@ -242,12 +242,11 @@ export default function NeuralNetProjectPage() {
 
               {/* Was href="#repository" — no such element, so it jumped to the
                 * top of the page. Inert until the real repo URL is wired in. */}
-              <button
+              <a href="https://github.com/inovex-ar1" rel="noopener noreferrer" target="_blank"
                 className="brutalist-border brutalist-shadow flex w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 py-3 font-display text-button text-on-primary"
-                type="button"
               >
                 Repository <ExternalLinkIcon className="size-4" />
-              </button>
+              </a>
             </aside>
           </div>
           </div>

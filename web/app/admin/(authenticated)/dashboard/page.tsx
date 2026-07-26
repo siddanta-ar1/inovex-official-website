@@ -68,7 +68,7 @@ export default function AdminDashboardPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left font-code text-sm min-w-[500px]">
                   <thead>
-                    <tr className="border-b-2 border-ink-black text-outline">
+                    <tr className="border-b border-card-border text-outline">
                       <th className="pb-4 font-normal uppercase tracking-wider">Project</th>
                       <th className="pb-4 font-normal uppercase tracking-wider">Applicant</th>
                       <th className="pb-4 font-normal uppercase tracking-wider">Date</th>
@@ -80,7 +80,7 @@ export default function AdminDashboardPage() {
                       <td className="py-4 font-bold text-ink-black">NextGen Compute</td>
                       <td className="py-4">Jane Doe</td>
                       <td className="py-4">Oct 24, 2023</td>
-                      <td className="py-4"><span className="bg-accent-electric px-2 py-1 text-xs text-white">Pending</span></td>
+                      <td className="py-4"><span className="bg-accent-electric px-2 py-1 text-xs text-on-primary">Pending</span></td>
                     </tr>
                     <tr className="border-b border-outline-variant">
                       <td className="py-4 font-bold text-ink-black">SecureFlow</td>

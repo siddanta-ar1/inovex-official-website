@@ -32,19 +32,21 @@ const TONE: Record<PageHeaderTone, {
   lead: string;
 }> = {
   paper: {
-    band: "bg-background grid-pattern border-b-2 border-ink-black",
+    band: "bg-background grid-pattern border-b border-card-border",
     eyebrow: "border-ink-black bg-ink-black text-paper-white",
     title: "text-ink-black",
     lead: "text-on-surface-variant",
   },
+  /* `bg-ink-black` would flip to near-white and turn this band into a glaring
+   * light slab; a band that is already dark has no reason to invert. */
   ink: {
-    band: "bg-ink-black tech-grid border-b-2 border-ink-black",
-    eyebrow: "border-paper-white bg-transparent text-paper-white",
-    title: "text-paper-white",
-    lead: "text-outline-variant",
+    band: "bg-band-ink tech-grid border-b-2 border-band-ink",
+    eyebrow: "border-on-dark bg-transparent text-on-dark",
+    title: "text-on-dark",
+    lead: "text-on-dark-variant",
   },
   warm: {
-    band: "bg-surface-warm border-b-2 border-ink-black",
+    band: "bg-surface-warm border-b border-card-border",
     eyebrow: "border-tertiary bg-tertiary text-on-tertiary",
     title: "text-ink-black",
     lead: "text-on-surface-variant",

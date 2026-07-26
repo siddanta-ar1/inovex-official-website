@@ -2,14 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
+import { MailtoForm } from "../components/mailto-form";
 import { FadeIn } from "../components/fade-in";
 import { HubIcon, ScienceIcon, BiotechIcon } from "../components/icons";
+
+import { ogImage } from "../lib/og-image";
 
 export const metadata: Metadata = {
   title: "Join the Movement — Inovex",
   description:
     "Register for access to Inovex lab resources, mentorship programs, and a network of innovators.",
-  openGraph: { title: "Join the Movement — Inovex", description: "Register for access to Inovex lab resources, mentorship programs, and a network of innovators." },
+  openGraph: { images: [ogImage("Community", "Join the hub")], title: "Join the Movement — Inovex", description: "Register for access to Inovex lab resources, mentorship programs, and a network of innovators." },
 };
 
 const BENEFITS = [
@@ -41,7 +44,7 @@ export default function CommunityPage() {
     <>
       <SiteHeader />
 
-      <main id="main" className="grow w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 min-h-[calc(100vh-80px)] bg-surface-container-low border-x-2 border-ink-black">
+      <main id="main" className="grow w-full max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 min-h-[calc(100vh-80px)] bg-surface-container-low border-x border-card-border">
         {/* Left Side: Application Form */}
         <section className="p-margin-mobile md:p-margin-desktop bg-paper-white flex flex-col justify-center border-b-2 md:border-b-0 md:border-r-2 border-ink-black relative">
           <FadeIn delay={0.1}>
@@ -56,7 +59,8 @@ export default function CommunityPage() {
                 We&rsquo;re looking for driven individuals to build the next generation of tech solutions. Apply now to get access to our resources.
               </p>
 
-              <form className="space-y-6">
+              {/* Composes a mailto from the fields — see mailto-form.tsx. */}
+              <MailtoForm className="space-y-6" subject="Community application">
                 <div>
                   <label className="block font-code text-label-code text-ink-black mb-2" htmlFor="fullName">
                     FULL_NAME
@@ -64,7 +68,9 @@ export default function CommunityPage() {
                   <input
                     className="w-full bg-transparent border-0 border-b-2 border-outline focus:border-ink-black focus:ring-0 px-0 py-2 transition-colors font-code text-body-md text-ink-black placeholder-outline"
                     id="fullName"
+                    name="fullName"
                     placeholder="Jane Doe"
+                    required
                     type="text"
                   />
                 </div>
@@ -75,7 +81,9 @@ export default function CommunityPage() {
                   <input
                     className="w-full bg-transparent border-0 border-b-2 border-outline focus:border-ink-black focus:ring-0 px-0 py-2 transition-colors font-code text-body-md text-ink-black placeholder-outline"
                     id="email"
+                    name="email"
                     placeholder="jane@example.com"
+                    required
                     type="email"
                   />
                 </div>
@@ -86,6 +94,8 @@ export default function CommunityPage() {
                   <select
                     className="w-full bg-transparent border-0 border-b-2 border-outline focus:border-ink-black focus:ring-0 px-0 py-2 transition-colors font-code text-body-md text-ink-black"
                     id="skillset"
+                    name="skillset"
+                    required
                   >
                     <option value="">Select Domain</option>
                     <option value="web">Web Development</option>
@@ -101,18 +111,20 @@ export default function CommunityPage() {
                   <textarea
                     className="w-full bg-transparent border-2 border-outline focus:border-ink-black focus:ring-0 p-3 transition-colors text-body-md text-ink-black resize-none"
                     id="reason"
+                    name="reason"
                     placeholder="Why do you want to join?"
+                    required
                     rows={4}
                   ></textarea>
                 </div>
                 <button
-                  className="w-full bg-primary text-paper-white font-display text-button py-4 px-6 rounded-sm relative overflow-hidden group hover:bg-primary-container hover:shadow-[4px_4px_0_0_var(--color-ink-black)] transition-all active:translate-y-0.5 active:shadow-[2px_2px_0_0_var(--color-ink-black)]"
-                  type="button"
+                  className="w-full bg-primary text-paper-white font-display text-button py-4 px-6 rounded-sm relative overflow-hidden group hover:bg-primary-container hover:shadow-[var(--shadow-2)] transition-all active:translate-y-0.5 active:shadow-[var(--shadow-1)]"
+                  type="submit"
                 >
                   <span className="relative z-10">Submit Application</span>
                   <div className="absolute top-[-50%] left-[-50%] w-[200%] h-[200%] bg-[linear-gradient(to_right,transparent_0%,rgba(255,255,255,0.3)_50%,transparent_100%)] rotate-[30deg] animate-[shimmer_3s_infinite_linear]"></div>
                 </button>
-              </form>
+              </MailtoForm>
             </div>
           </FadeIn>
         </section>
@@ -135,7 +147,7 @@ export default function CommunityPage() {
               <div className="space-y-6">
                 {BENEFITS.map((benefit, i) => (
                   <div key={i} className="card-quiet flex items-start gap-4 p-6 bg-paper-white">
-                    <div className={`w-12 h-12 ${benefit.bgClass} flex items-center justify-center border-2 border-ink-black rounded-sm shrink-0`}>
+                    <div className={`w-12 h-12 ${benefit.bgClass} flex items-center justify-center border border-card-border rounded-sm shrink-0`}>
                       <benefit.Icon className={`size-6 ${benefit.textClass}`} />
                     </div>
                     <div>
@@ -151,7 +163,7 @@ export default function CommunityPage() {
               </div>
             </div>
 
-            <div className="mt-12 h-48 w-full border-2 border-ink-black bg-surface-variant relative overflow-hidden group">
+            <div className="mt-12 h-48 w-full border border-card-border bg-surface-variant relative overflow-hidden group">
               <Image
                 alt="A modern, high-contrast photograph of a collaborative technology workshop space."
                 className="size-full object-cover colorful-image"

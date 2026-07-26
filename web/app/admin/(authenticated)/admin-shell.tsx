@@ -30,7 +30,7 @@ export function AdminShell({
   return (
     <div className="grid-pattern flex min-h-screen flex-col md:flex-row">
       {/* Mobile Header */}
-      <header className="flex items-center justify-between border-b-2 border-ink-black bg-paper-white p-4 md:hidden">
+      <header className="flex items-center justify-between border-b border-card-border bg-paper-white p-4 md:hidden">
         <Link className="flex items-center gap-2" href="/">
           <Image alt="" className="h-6 w-auto" height={167} src="/inovex-mark.png" width={211} />
           <Image alt="Inovex" className="h-5 w-auto" height={93} src="/inovex-wordmark.png" width={383} />
@@ -52,10 +52,10 @@ export function AdminShell({
       <aside
         className={`${
           mobileMenuOpen ? "flex" : "hidden"
-        } w-full flex-col border-b-2 border-ink-black bg-paper-white md:flex md:w-80 md:border-b-0 md:border-r-2`}
+        } w-full flex-col border-b border-card-border bg-paper-white md:flex md:w-80 md:border-b-0 md:border-r-2`}
         id="admin-nav"
       >
-        <div className="hidden border-b-2 border-ink-black p-6 md:block">
+        <div className="hidden border-b border-card-border p-6 md:block">
           <Link className="flex items-center gap-3" href="/">
             <Image alt="" className="h-8 w-auto" height={167} src="/inovex-mark.png" width={211} />
             <Image alt="Inovex" className="h-6 w-auto" height={93} src="/inovex-wordmark.png" width={383} />
@@ -84,7 +84,7 @@ export function AdminShell({
           })}
         </nav>
 
-        <div className="flex flex-col gap-3 border-t-2 border-ink-black p-6">
+        <div className="flex flex-col gap-3 border-t border-card-border p-6">
           <Link
             href="/"
             className="font-code text-sm text-outline hover:text-primary hover:underline"
@@ -104,7 +104,7 @@ export function AdminShell({
 
       {/* Main Content Area */}
       <div className="flex grow flex-col">
-        <header className="hidden items-center justify-between border-b-2 border-ink-black bg-paper-white px-8 py-6 md:flex">
+        <header className="hidden items-center justify-between border-b border-card-border bg-paper-white px-8 py-6 md:flex">
           <p className="font-display text-headline-md text-ink-black">
             {LINKS.find((l) => l.href === pathname)?.label ?? "Dashboard"}
           </p>
